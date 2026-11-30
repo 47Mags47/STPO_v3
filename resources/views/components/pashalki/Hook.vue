@@ -114,7 +114,7 @@ export default {
 
             if (!this.canvas) return;
 
-            const dpr = window.devicePixelRatio || 1;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
             this.canvas.width = this.width * dpr;
             this.canvas.height = this.height * dpr;
@@ -363,12 +363,23 @@ export default {
 
             if (!this.isActive) return;
 
+            // Наклоняем крюк в направлении цепи
+            this.updateHookAngle();
+
             this.drawRope();
             this.drawHook();
 
             this.animationFrame = requestAnimationFrame(() => {
                 this.animate();
             });
+        },
+
+        // Вычисление угла крюка относительно цепи
+        updateHookAngle() {
+            const dx = this.origin.x - this.hook.x;
+            const dy = this.origin.y - this.hook.y;
+
+            this.hook.angle = Math.atan2(dy, dx) - Math.PI / 2;
         },
 
         updateEmerge(now) {
@@ -382,8 +393,7 @@ export default {
             const eased = 1 - Math.pow(1 - progress, 3);
 
             this.hook.x = this.origin.x;
-            this.hook.y =
-                this.origin.y - 110 * eased;
+            this.hook.y = this.origin.y - 110 * eased;
 
             if (progress >= 1) {
                 this.phase = 'flight';
@@ -504,14 +514,21 @@ export default {
             }
         },
 
+        // Цепь соединяется с основанием повёрнутого крюка
         drawRope() {
             const ctx = this.ctx;
+
+            const attachmentX = -Math.sin(this.hook.angle) * 44;
+            const attachmentY = Math.cos(this.hook.angle) * 44;
+
+            const endX = this.hook.x + attachmentX;
+            const endY = this.hook.y + attachmentY;
 
             ctx.save();
 
             ctx.beginPath();
             ctx.moveTo(this.origin.x, this.origin.y);
-            ctx.lineTo(this.hook.x, this.hook.y);
+            ctx.lineTo(endX, endY);
 
             ctx.strokeStyle = '#292929';
             ctx.lineWidth = 5;
@@ -520,16 +537,17 @@ export default {
 
             ctx.beginPath();
             ctx.moveTo(this.origin.x, this.origin.y);
-            ctx.lineTo(this.hook.x, this.hook.y);
+            ctx.lineTo(endX, endY);
 
             ctx.strokeStyle = '#777';
             ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
             ctx.stroke();
 
             ctx.restore();
         },
 
-        // Старый значок крюка
+        // Крюк
         drawHook() {
             const ctx = this.ctx;
 
@@ -541,22 +559,30 @@ export default {
 
             ctx.beginPath();
 
+            // Начало крюка — продолжение цепи
             ctx.moveTo(0, -22);
-            ctx.lineTo(0, 8);
 
             ctx.bezierCurveTo(
-                0, 28,
-                28, 28,
-                28, 9
+                0, -10,
+                0, 2,
+                0, 12
             );
 
+            // Плавный переход в нижнюю дугу
             ctx.bezierCurveTo(
-                28, 0,
-                20, -5,
-                13, 1
+                0, 30,
+                28, 34,
+                30, 13
             );
 
-            ctx.lineTo(19, -8);
+            // Верхний изгиб и острие
+            ctx.bezierCurveTo(
+                31, 2,
+                23, -5,
+                14, 1
+            );
+
+            ctx.lineTo(20, -8);
 
             ctx.strokeStyle = '#d1d5db';
             ctx.lineWidth = 4;

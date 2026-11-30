@@ -2,21 +2,21 @@
 import Header from "../includes/Header.vue";
 import BaseLayout from "./BaseLayout.vue";
 import SubHeader from '../includes/SubHeader.vue';
-import Hook from "../components/pashalki/Hook.vue";
+import Pashalka from '../components/pashalki/Pashalka.vue'
 
 export default {
     components: {
         BaseLayout,
         Header,
         SubHeader,
-        Hook,
+        Pashalka,
     },
 };
 </script>
 
 <template>
     <BaseLayout name="auth-layout">
-        <Hook />
+        <Pashalka type="hook" />
         <Header />
         <SubHeader />
         <div class="content">
