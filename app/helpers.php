@@ -97,15 +97,6 @@ if (! function_exists('clearString')) {
     }
 }
 
-if (! function_exists('waitDisabledFile')) {
-    function waitDisabledFile(FileModel $file)
-    {
-        if ($file->file->is_disabled) {
-            sleep(1);
-            waitDisabledFile($file->fresh());
-        }
-    }
-}
 
 if (! function_exists('random_str')) {
     function random_str(int $length = 40)
@@ -151,13 +142,13 @@ if (! function_exists('openFile')) {
     {
         $fromPath = $file->fullPath;
 
-        if (!is_file($fromPath)) {
+        if (!is_file($fromPath) and in_array($mod, ['rb', 'r'])) {
             $file->setStatus('error');
             $file->addError('Ошибка чтения файла');
             throw new \RuntimeException('Исходный файл не найден: ' . $fromPath);
         }
 
-        if (!is_readable($fromPath)) {
+        if (!is_readable($fromPath) and in_array($mod, ['rb', 'r'])) {
             $file->setStatus('error');
             $file->addError('Ошибка чтения файла');
             throw new \RuntimeException('Исходный файл недоступен для чтения: ' . $fromPath);

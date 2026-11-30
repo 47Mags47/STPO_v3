@@ -29,7 +29,7 @@ abstract class FileModel extends BaseModel
     public static function booted()
     {
         self::creating(function ($model) {
-            if ($model->file_id === null){
+            if ($model->file_id === null) {
                 $file = File::createForOwner($model::class);
                 $model->file_id = $file->id;
                 $model->setRelation('file', $file);
@@ -128,8 +128,7 @@ abstract class FileModel extends BaseModel
         $this->file->mergeParts();
 
         return $this;
-}
-
+    }
 
     /**
      * Adds an error to the record
@@ -163,21 +162,10 @@ abstract class FileModel extends BaseModel
     {
         $result = $this->file->setStatus($status);
 
-        if($result and $this::$channel !== null)
+        if ($result and $this::$channel !== null)
             FileChangeStatusEvent::dispatch($this);
 
         return $result;
-    }
-
-    /**
-     * Set file disabled
-     *
-     * @param bool $disabled
-     * @return bool
-     */
-    public function setDisabled(bool $disabled = true): bool
-    {
-        return $this->file->setDisabled($disabled);
     }
 
     ### Методы хранилища
@@ -192,7 +180,11 @@ abstract class FileModel extends BaseModel
      */
     public function move(?string $newName = null, ?string $newPath = null, ?string $newDisk = null): bool
     {
-        return $this->file->move($newName, $newPath, $newDisk);
+        $this->setStatus('moving');
+        $this->file->move($newName, $newPath, $newDisk);
+        $this->setStatus('ok');
+
+        return true;
     }
 
     /**

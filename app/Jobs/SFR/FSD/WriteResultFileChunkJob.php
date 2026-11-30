@@ -7,8 +7,10 @@ use App\Models\SFR\FSD\Payment;
 use App\Models\SFR\FSD\ResultFile;
 use App\Models\SFR\FSD\TransitCategory;
 use App\Models\SFR\FSD\TransitRecipient;
+use Carbon\CarbonImmutable;
 use Illuminate\Bus\Batchable;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Carbon;
 
@@ -87,17 +89,16 @@ class WriteResultFileChunkJob implements ShouldQueue
             if (!preg_match("/^[0-9]{3}-[0-9]{3}-[0-9]{3} [0-9]{2}$/", $snils))
                 continue;
 
-            // Пишем данные
+            // Проверяем наличие снилса в массиве
             if (!array_key_exists($snils, $persons))
                 continue;
 
-            // Выплаты
+            // Пишем выплаты
             foreach ($persons[$snils]['payments'] as $payment) {
-                if ($payment->file_in_date->between($persons[$snils]['period_start'], $persons[$snils]['period_end']))
-                    $this->writePayment($payment);
+                $this->writePayments($payment);
             }
 
-            // Проезд
+            // Пишем проезд
             foreach ($persons[$snils]['period_start']->toPeriod($persons[$snils]['period_end'])->month() as $month) {
                 $monthStart = $month->copy()->startOfMonth();
 
@@ -135,7 +136,37 @@ class WriteResultFileChunkJob implements ShouldQueue
             ->orderBy('file_in_date')
             ->orderBy('financing_type_id')
             ->get()
-            ->groupBy('SNILS');
+            ->groupBy('SNILS')
+            ->map(function (Collection $payments, string $snils) use ($persons) {
+                $payments = $payments->filter(fn($payment) => $payment->file_in_date->between($persons[$snils]['period_start'], $persons[$snils]['period_end']));
+                $payments = $payments->groupBy([
+                    'file_in_date',
+                    'financingType.sfr_fsd_code',
+                    'ASPPaymentCategory.SFRCategory.pay_number'
+                ]);
+
+                $data = [$snils => []];
+                foreach ($payments as $in_date => $in_dates) {
+                    $in_date_carbon = CarbonImmutable::make($in_date);
+
+                    foreach ($in_dates as $SFR_code => $SFRCodes) {
+                        foreach ($SFRCodes as $pay_number => $pay_numbers) {
+                            foreach ($pay_numbers as $payment) {
+                                $data[$snils][] = [
+                                    'in_date' => $in_date_carbon->format('Y/m/d'),
+                                    'start_of_month' => $in_date_carbon->startOfMonth()->format('Y/m/d'),
+                                    'end_of_month' => $in_date_carbon->endOfMonth()->format('Y/m/d'),
+                                    'SFR_code' => $SFR_code,
+                                    'pay_number' => $pay_number,
+                                    'amount' => ($data[$snils]['amount'] ?? 0) + $payment->amount
+                                ];
+                            }
+                        }
+                    }
+                }
+
+                return collect($data);
+            });
 
         $transits = TransitRecipient::query()
             ->with('equivalent')
@@ -198,20 +229,22 @@ class WriteResultFileChunkJob implements ShouldQueue
         return $person;
     }
 
-    private function writePayment(Payment $payment)
+    private function writePayments(array $payments)
     {
-        $line =
-            'М' .
-            $payment->paymentFile->in_date->startOfMonth()->format('Y/m/d') .
-            $payment->ASPPaymentCategory->SFRCategory->pay_number .
-            mb_str_pad($payment->financingType->sfr_fsd_code, 4) .
-            mb_str_pad(number_format(0.00, 2, '.', ''), '10', '0', STR_PAD_LEFT) .
-            mb_str_pad(number_format($payment->amount, 2, '.', ''), '10', '0', STR_PAD_LEFT) .
-            $payment->paymentFile->in_date->startOfMonth()->format('Y/m/d') .
-            $payment->paymentFile->in_date->endOfMonth()->format('Y/m/d') .
-            "\n";
+        foreach ($payments as $payment) {
+            $line =
+                'М' .
+                $payment['in_date'] .
+                $payment['pay_number'] .
+                mb_str_pad($payment['SFR_code'], 4) .
+                mb_str_pad(number_format(0.00, 2, '.', ''), 10, '0', STR_PAD_LEFT) .
+                mb_str_pad(number_format($payment['amount'], 2, '.', ''), 10, '0', STR_PAD_LEFT) .
+                $payment['start_of_month'] .
+                $payment['end_of_month'] .
+                "\n";
 
-        fwrite($this->toFileCursor, mb_convert_encoding($line, 'CP-866', 'UTF-8'));
+            fwrite($this->toFileCursor, mb_convert_encoding($line, 'CP-866', 'UTF-8'));
+        }
     }
 
     public function writeDefault(Carbon $month, Carbon $birth)
@@ -223,8 +256,8 @@ class WriteResultFileChunkJob implements ShouldQueue
             $month->startOfMonth()->format('Y/m/d') .
             '3' .
             'ДЭР ' .
-            mb_str_pad(number_format($isAdult ? $this->defaultEquivalent : 00.00, 2, '.', ''), '10', '0', STR_PAD_LEFT) .
-            mb_str_pad(number_format(00.00, 2, '.', ''), '10', '0', STR_PAD_LEFT) .
+            mb_str_pad(number_format($isAdult ? $this->defaultEquivalent : 00.00, 2, '.', ''), 10, '0', STR_PAD_LEFT) .
+            mb_str_pad(number_format(00.00, 2, '.', ''), 10, '0', STR_PAD_LEFT) .
             $month->startOfMonth()->format('Y/m/d') .
             $month->endOfMonth()->format('Y/m/d') .
             "\n";
@@ -239,8 +272,8 @@ class WriteResultFileChunkJob implements ShouldQueue
             $month->startOfMonth()->format('Y/m/d') .
             '3' .
             'ДЭР ' .
-            mb_str_pad(number_format($transit->equivalent->equivalent, 2, '.', ''), '10', '0', STR_PAD_LEFT) .
-            mb_str_pad(number_format(00.00, 2, '.', ''), '10', '0', STR_PAD_LEFT) .
+            mb_str_pad(number_format($transit->equivalent->equivalent, 2, '.', ''), 10, '0', STR_PAD_LEFT) .
+            mb_str_pad(number_format(00.00, 2, '.', ''), 10, '0', STR_PAD_LEFT) .
             $month->startOfMonth()->format('Y/m/d') .
             $month->endOfMonth()->format('Y/m/d') .
             "\n";

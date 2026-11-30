@@ -82,6 +82,7 @@ return new class extends Migration
             $table->string('middle_name', 100)->nullable()->default(null);
             $table->decimal('amount', 8, 2)->nullable()->default(null);
             $table->string('SNILS', 14)->nullable()->default(null);
+            $table->string('PKU', 13)->nullable()->default(null);
             $table->date('file_in_date');
 
             $table->foreignId('asp_payment_category_id')
@@ -99,7 +100,7 @@ return new class extends Migration
 
             // Проверка уникальности перед вставкой
             $table->string('hash', 64)->nullable();
-            // $table->unique('hash', 'uq_payments_hash');
+            $table->unique('hash', 'uq_payments_hash');
         });
 
         Schema::create('sfr__fsd__transit_categories', function (Blueprint $table) {

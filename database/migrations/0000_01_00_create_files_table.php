@@ -29,8 +29,6 @@ return new class extends Migration
             $table->string('name');
             $table->string('origin_name');
 
-            $table->boolean('is_disabled')->default(false);
-
             $table->foreignId('status_id')->constrained(FileStatus::getTableName());
 
             $table->timestamps();

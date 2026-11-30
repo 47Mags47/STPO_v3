@@ -16,18 +16,22 @@ class ReadPaymentFileChunkJob implements ShouldQueue
 {
     use Queueable, Batchable;
 
+    public $tries = 3;
+    public $backoff = 30;
+
     public $ROW_KEYS = [];
     public Collection $ASPPaymentCategories;
     public Collection $financingTypes;
 
     const CSV_SEPARATOR = ';';
 
-    public function __construct(
-        public PaymentFile $paymentFile,
-        public array $lines
-    ) {
+    public function __construct(public PaymentFile $paymentFile, public array $lines)
+    {
         $this->onQueue('SFR-FSD');
+    }
 
+    public function handle(): void
+    {
         $this->ROW_KEYS = [
             'LAST_NAME'         => [
                 'row_number' => 0,
@@ -69,14 +73,15 @@ class ReadPaymentFileChunkJob implements ShouldQueue
                 'pattern'       => '.*',
                 'name'          => 'Тип финансирования',
             ],
+            // 'PKU'            => [ // HACK расскоментировать в новой версии
+            //     'row_number' => 8,
+            //     'pattern'       => '[0-9]{2}:[0-9]{2}:[0-9]{7}',
+            //     'name'          => 'ПКУ',
+            // ],
         ];
-
         $this->ASPPaymentCategories = ASPPaymentCategory::get(['id', 'name'])->groupBy('name')->map(fn($value) => $value[0]);
         $this->financingTypes = FinancingType::get(['id', 'asp_name'])->groupBy('asp_name')->map(fn($value) => $value[0]);
-    }
 
-    public function handle(): void
-    {
         $errors = [];
         $batches = [];
         foreach ($this->lines as $line) {
@@ -94,8 +99,10 @@ class ReadPaymentFileChunkJob implements ShouldQueue
             $data = [
                 'last_name'                 => $row[$this->ROW_KEYS['LAST_NAME']['row_number']],
                 'first_name'                => $row[$this->ROW_KEYS['FIRST_NAME']['row_number']],
+                'middle_name'               => $row[$this->ROW_KEYS['MIDDLE_NAME']['row_number']],
                 'SNILS'                     => $row[$this->ROW_KEYS['SNILS']['row_number']],
                 'amount'                    => $row[$this->ROW_KEYS['AMOUNT']['row_number']],
+                // 'PKU'                       => $row[$this->ROW_KEYS['PKU']['row_number']], // HACK расскоментировать в новой версии
                 'file_in_date'              => $this->paymentFile->in_date,
 
                 'asp_payment_category_id'   => $this->ASPPaymentCategories[$row[$this->ROW_KEYS['ASP_CATEGORY']['row_number']]]->id,

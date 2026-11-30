@@ -8,13 +8,15 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\Middleware\WithoutOverlapping;
-use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 class MoveUploadFileJob implements ShouldQueue
 {
     use Queueable, InteractsWithQueue;
 
-    public $timeout = 999;
+    public $tries = 30;
+    public $backoff = 15;
+    public $maxExceptions = 3;
 
     public function __construct(
         public UploadFile $uploadFile,
@@ -26,34 +28,32 @@ class MoveUploadFileJob implements ShouldQueue
     public function middleware(): array
     {
         return [
-            (new WithoutOverlapping("file:" . $this->uploadFile->file_id))->shared()
+            (new WithoutOverlapping("file:" . $this->uploadFile->file_id))
+                ->expireAfter(600)
+                ->releaseAfter(15)
+                ->shared()
         ];
     }
 
     public function handle(): void
     {
-        $this->fileModel->setStatus('moving');
-        $this->fileModel->setDisabled();
-        $this->fileModel = $this->fileModel->fresh();
+        $toDisk = $this->fileModel::$storage_file_disk;
+        $toPath = $this->fileModel::$storage_file_path;
+        if($toPath == '')
+            $toPath = null;
+        $toName = $this->uploadFile->name;
 
-        $oldPath = $this->uploadFile->fullPath;
-
-        $newPath = Storage::disk($this->fileModel::$storage_file_disk)->path(
-            $this->fileModel::$storage_file_path !== ''
-                ? $this->fileModel::$storage_file_path . '/' . $this->fileModel->name
-                : $this->uploadFile->name
-        );
-
-        rename($oldPath, $newPath);
-
-        $this->fileModel->file->update([
-            'disk' => $this->fileModel::$storage_file_disk,
-            'path' => $this->fileModel::$storage_file_path,
-        ]);
-
-        $this->fileModel->setStatus('ok');
-        $this->fileModel->setDisabled(false);
-
+        $this->uploadFile->move(newName: $toName, newPath: $toPath, newDisk: $toDisk);
         $this->uploadFile->forceDelete();
+    }
+
+    /**
+     * Снимаем блокировку и фиксируем ошибку, чтобы зависимые задачи
+     * и пользователь не ждали файл бесконечно.
+     */
+    public function failed(Throwable $e): void
+    {
+        $this->fileModel->setStatus('error');
+        $this->fileModel->addError('Ошибка перемещения файла: ' . $e->getMessage());
     }
 }
