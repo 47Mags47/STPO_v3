@@ -124,6 +124,4 @@ export default {
 </template>
 
 <style lang="sass" scoped>
-.test
-    color: white !important
 </style>

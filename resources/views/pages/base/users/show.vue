@@ -51,18 +51,12 @@ export default {
                 readonly: true,
             },
             {
-                type: 'string',
+                type: 'phone',
                 name: 'phone',
                 label: 'Телефон',
                 value: user.phone,
                 readonly: true,
-            },
-            {
-                type: 'string',
-                name: 'phone_dob',
-                label: 'Доп. телефон',
-                value: user.phone_dob,
-                readonly: true,
+                hasDob: true
             },
         ]"
     >

@@ -19,18 +19,15 @@ export default {
         isChristmas() {
             const now = new Date();
             const month = now.getMonth();
-            const day = now.getDate();
 
-            return month >= 11 || (month === 0 && day <= 10);
+            return month >= 11 || (month === 0);
         },
 
         getYear() {
             const now = new Date();
             const month = now.getMonth();
 
-            return this.isChristmas
-                ? now.getFullYear() + (month >= 11 ? 1 : 0)
-                : now.getFullYear();
+            return now.getFullYear() + (month >= 11 ? 1 : 0)
         },
     },
 };

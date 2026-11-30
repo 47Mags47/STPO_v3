@@ -39,7 +39,7 @@ export default {
     methods: {
         linkClickHandler(){
             if (this.onPaginate === null)
-                router.get(this.url, {}, { preserveState: true })
+                router.get(this.url, {}, { preserveState: true, replace: true })
             else
                 this.onPaginate(this.page)
         }

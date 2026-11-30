@@ -154,7 +154,7 @@ export default {
                 })
             })
 
-            // Кнопки
+            // Actions
             values.push(...[
                 this.hasShowButton,
                 this.hasEditButton,

@@ -43,6 +43,7 @@ export default {
                         },
                         {
                             preserveState: true,
+                            replace: true
                         }
                     );
             }, 1000)

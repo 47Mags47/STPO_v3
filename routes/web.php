@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Administrate\Division;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -29,7 +30,7 @@ Route::name('files.')->prefix('/files')->group(function () {
 
 ### HTTP ERRORS
 ##################################################
-Route::get('/403',        fn() => Inertia::render('httpErrors/403'))->name('forbidden');
+Route::get('/403',        fn() => Inertia::render('httpError/index'))->name('forbidden');
 
 
 ### GUEST

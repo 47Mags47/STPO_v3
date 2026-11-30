@@ -52,6 +52,9 @@ export default {
         },
         fileShowClickHandler(file) {
             window.open(route('files.download', { file: file.id }), '_blank')
+        },
+        routeTo() {
+            router.get(route('base.users.show', { user: this.message.sender.id }))
         }
     }
 }
@@ -68,7 +71,7 @@ export default {
         <template v-else>
             <div class="message-wrapper">
                 <div class="message-sender" v-if="message.sender !== null">
-                    <a class="flex items-center gap-3 pr-10!" :href="route('base.users.show', { user: message.sender.id })">
+                    <button class="flex items-center cursor-pointer gap-3 pr-10!" @click="routeTo">
                         <img
                             v-if="![null, undefined].includes(message.sender.avatar?.url)"
                             :src="message.sender.avatar?.url"
@@ -79,7 +82,7 @@ export default {
                             type="circle-user"
                         />
                         <span>{{ message.sender.name }}</span>
-                    </a>
+                    </button>
                 </div>
 
                 <div v-if="imageAttachments.length > 0" class="message-attachment-images-wrapper" :class="['grid-type-' + ((imageAttachments.length + 3) % 3)]">
@@ -134,7 +137,6 @@ export default {
 
     margin-top: 10px
 
-    color: var(--text-color)
     .message-wrapper
         width: fit-content
         max-width: 40%
@@ -156,13 +158,16 @@ export default {
             img, .avatar-mock-ico
                 width: 40px
                 border-radius: 100%
-            a
-                color: var(--text-color)
-                transition: .5s
-
-                font-weight: bold
+            button
                 &:hover
-                    color: var(--text-hover-color)
+                    span
+                        color: var(--text-hover-color)
+
+                span
+                    color: var(--text-color)
+
+                    font-weight: bold
+
         .message-attachment-images-wrapper
             width: fit-content
 
