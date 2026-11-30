@@ -23,9 +23,7 @@ class ReadpaymentFileJob implements ShouldQueue
 
     public function handle(): void
     {
-        waitDisabledFile($this->paymentFile);
         $this->paymentFile->setStatus('reading');
-        $this->paymentFile->setDisabled();
         $this->paymentFile = $this->paymentFile->fresh();
 
         $file = fopen($this->paymentFile->fullPath, 'r');
@@ -67,7 +65,6 @@ class ReadpaymentFileJob implements ShouldQueue
         $file = $this->paymentFile->fresh();
         Bus::batch($jobs)->then(function (Batch $batch) use ($file) {
             $file->setStatus('ok');
-            $file->setDisabled(false);
         })
             ->onQueue('Payment')
             ->dispatch();

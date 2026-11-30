@@ -22,7 +22,6 @@ class WriteArchiveJob implements ShouldQueue
 
     public function handle(): void
     {
-        $this->archive->setDisabled();
         $this->archive = $this->archive->fresh();
 
         $bank_ids = $this->archive->event->paymentFiles()->get('bank_id')->pluck('bank_id')->unique();
@@ -47,6 +46,5 @@ class WriteArchiveJob implements ShouldQueue
         $zip->close();
 
         $this->archive->setStatus('ok');
-        $this->archive->setDisabled(false);
     }
 }

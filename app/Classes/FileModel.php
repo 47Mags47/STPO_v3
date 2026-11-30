@@ -4,6 +4,7 @@ namespace App\Classes;
 
 use App\Events\Base\FileChangeStatusEvent;
 use App\Models\Base\File;
+use App\Models\Base\FilePart;
 use App\Models\Base\FileStatus;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -28,7 +29,7 @@ abstract class FileModel extends BaseModel
     public static function booted()
     {
         self::creating(function ($model) {
-            if ($model->file_id === null){
+            if ($model->file_id === null) {
                 $file = File::createForOwner($model::class);
                 $model->file_id = $file->id;
                 $model->setRelation('file', $file);
@@ -114,6 +115,22 @@ abstract class FileModel extends BaseModel
     ### Методы модели
     ##################################################
     /**
+     * create part to file
+     * @param ?int $npp - номер части по порядку
+     */
+    public function createPart(?int $npp = null): FilePart
+    {
+        return $this->file->createPart($npp);
+    }
+
+    public function mergeParts(): self
+    {
+        $this->file->mergeParts();
+
+        return $this;
+    }
+
+    /**
      * Adds an error to the record
      * @param string $error
      */
@@ -145,21 +162,10 @@ abstract class FileModel extends BaseModel
     {
         $result = $this->file->setStatus($status);
 
-        if($result and $this::$channel !== null)
+        if ($result and $this::$channel !== null)
             FileChangeStatusEvent::dispatch($this);
 
         return $result;
-    }
-
-    /**
-     * Set file disabled
-     *
-     * @param bool $disabled
-     * @return bool
-     */
-    public function setDisabled(bool $disabled = true): bool
-    {
-        return $this->file->setDisabled($disabled);
     }
 
     ### Методы хранилища
@@ -174,7 +180,11 @@ abstract class FileModel extends BaseModel
      */
     public function move(?string $newName = null, ?string $newPath = null, ?string $newDisk = null): bool
     {
-        return $this->file->move($newName, $newPath, $newDisk);
+        $this->setStatus('moving');
+        $this->file->move($newName, $newPath, $newDisk);
+        $this->setStatus('ok');
+
+        return true;
     }
 
     /**
