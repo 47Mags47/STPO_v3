@@ -82,8 +82,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('base__file_chunks');
+        Schema::dropIfExists('base__file_parts');
+        Schema::dropIfExists('base__file_upload_chunks');
         Schema::dropIfExists('base__file_uploads');
+        Schema::dropIfExists('base__file_errors');
         Schema::dropIfExists('base__files');
         Schema::dropIfExists('base__file_statuses');
     }
