@@ -14,6 +14,23 @@ initTheme();
 initSeason();
 
 createInertiaApp({
+    defaults: {
+        visitOptions: (href, options) => {
+            const socketId = window.socketId?.();
+
+            if (!socketId)
+                return options;
+
+            return {
+                ...options,
+                headers: {
+                    ...options.headers,
+                    'X-Socket-ID': socketId,
+                },
+            };
+        },
+    },
+
     resolve: async (name) => {
         const pages = import.meta.glob("../views/pages/**/*.vue");
 

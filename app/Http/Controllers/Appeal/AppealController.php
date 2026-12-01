@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Appeal;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Appeal\AppealStoreRequest;
-use App\Http\Resources\Appeal\AppealResource;
 use App\Models\Appeal\Appeal;
 use App\Models\Appeal\Status;
 use App\Models\Appeal\Theme;
