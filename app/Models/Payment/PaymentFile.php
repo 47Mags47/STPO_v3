@@ -24,16 +24,13 @@ class PaymentFile extends FileModel
         'division_id',
     ];
 
+    protected $casts = [
+        'amount' => 'float',
+    ];
+
     public static string|null $storage_file_disk = 'payments';
     public static string|null $storage_file_path = 'payment-files';
     public static string|null $channel = 'payment.payment-files';
-
-    protected function casts(): array
-    {
-        return [
-            'amount' => 'float',
-        ];
-    }
 
     ### Методы
     ##################################################

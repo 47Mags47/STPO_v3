@@ -21,12 +21,9 @@ class FileChunk extends FileModel
         'npp',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'uploaded' => 'bool',
-        ];
-    }
+    protected $casts = [
+        'uploaded' => 'bool',
+    ];
 
     public static string|null $storage_file_disk = 'uploads';
     public static string|null $storage_file_path = 'chunks';
