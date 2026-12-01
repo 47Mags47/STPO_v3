@@ -64,11 +64,14 @@ export default {
                 <div class="column-indicators">
                     <Ico
                         v-if="thValue.isFiltered"
+                        fill
                         type="funnel"
                     />
                     <Ico
                         v-if="thValue.sortName"
-                        :type="getCurrentSort(thValue.sortName) === 'asc' ? 'arrow-up-a-z' : 'arrow-down-z-a'"
+                        type="triangle"
+                        fill
+                        :class="getCurrentSort(thValue.sortName) === 'asc' ? 'rotate-180' : ''"
                     />
                 </div>
             </div>
@@ -80,9 +83,8 @@ export default {
 .column-indicators
     display: flex
     gap: 5px
-    flex-shrink: 0
 
     .ico-container
-        width: fit-content
-        color: var(--color-amber-600)
+        width: 1.1rem
+        color: var(--table-head-indicator)
 </style>

@@ -15,6 +15,7 @@ export {
     RotateCcw                   as 'arrow-rotate-left',
     ArrowBigUp                  as 'arrow-big-up',
 
+    Triangle                    as triangle,
     TriangleAlert               as 'triangle-alert',
 
     Circle                      as circle,

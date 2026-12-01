@@ -52,12 +52,10 @@ export default {
                 const savedFilters = localStorage.getItem(this.filtersStorageKey);
 
                 if (savedFilters) {
-                    // this.cachedFilters = JSON.parse(savedFilters);
                     this.onCachedFiltersChange(JSON.parse(savedFilters))
                 }
             } catch (error) {
                 console.error('Не удалось восстановить фильтры:', error);
-                // this.cachedFilters = {};
                 this.onCachedFiltersChange({})
             }
         },
