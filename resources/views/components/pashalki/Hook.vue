@@ -1,6 +1,13 @@
 
 <script>
 export default {
+    props: {
+        onFinish: {
+            type: Function,
+            default: null,
+        },
+    },
+
     data() {
         return {
             canvas: null,
@@ -511,6 +518,8 @@ export default {
                     cancelAnimationFrame(this.animationFrame);
                     this.animationFrame = null;
                 }
+
+                this.onFinish();
             }
         },
 

@@ -30,5 +30,5 @@ export default {
     <Meteor     v-if="type === 'meteor'"        :on-finish />
     <Infection  v-if="type === 'infection'"     :on-finish />
     <Kitty      v-if="type === 'kitty'"         :on-finish />
-    <Hook      v-if="type === 'hook'"           :on-finish />
+    <Hook       v-if="type === 'hook'"          :on-finish />
 </template>
