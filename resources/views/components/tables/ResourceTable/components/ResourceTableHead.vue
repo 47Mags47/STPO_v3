@@ -71,7 +71,7 @@ export default {
                         v-if="thValue.sortName"
                         type="triangle"
                         fill
-                        :class="getCurrentSort(thValue.sortName) === 'asc' ? 'rotate-180' : ''"
+                        :class="getCurrentSort(thValue.sortName) === 'asc' ? '' : 'rotate-180'"
                     />
                 </div>
             </div>
