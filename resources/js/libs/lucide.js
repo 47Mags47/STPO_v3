@@ -88,8 +88,9 @@ export {
     ArrowUpAZ                   as 'arrow-up-a-z',
     ArrowDownZA                 as 'arrow-down-z-a',
 
-    Bot                         as 'bot',
     Bird                        as 'bird',
+
+    Lock                        as lock,
 
     CircleQuestionMark,
 } from '@lucide/vue';
