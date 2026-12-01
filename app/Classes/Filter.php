@@ -22,6 +22,9 @@ class Filter
     public function search(string $search)
     {
         $this->builder->where(function ($query) use ($search) {
+            if (!in_array($search, $this->model->searchColumns))
+                throw new \RuntimeException("Поле $search не указано в доступных для сортировки");
+
             foreach ($this->model->searchColumns as $column) {
                 // Если существует кастомный метод, используем его
                 $methodName = 'search' . Str::camel($column);
@@ -74,11 +77,11 @@ class Filter
 
                 // Если нет такого оператора, пропускаем
                 if (!array_key_exists($operator, $operatorMethods))
-                    continue; // HACK по хорошему обрабатывать исключением
+                    throw new \RuntimeException("Оператор $operator не поддерживается");
 
                 // Проверяем, что по этой колонке можно фильтровать
                 if (!in_array($column, $this->model->filterableColumns))
-                    continue; // HACK по хорошему обрабатывать исключением
+                    throw new \RuntimeException("Поле $column не указано в доступных для фильтрации");
 
                 // Если существует кастомный метод, используем его
                 $methodName = 'filter' . Str::camel($column);
@@ -140,14 +143,14 @@ class Filter
                     $sorts[$value] = 'asc';
             }
         } else
-            return $this->builder; // HACK по хорошему обрабатывать исключением
+            throw new \RuntimeException("Неподдерживаемый формат сортировки");
+
 
         // Применияем сортировку
         foreach ($sorts as $column => $direction) {
             // Проверяем, что по этой колонке можно фильтровать
-            if (!in_array($column, $this->model->sortableColumns)) {
-                continue;
-            }
+            if (!in_array($column, $this->model->sortableColumns))
+                throw new \RuntimeException("Поле $column не указано в доступных для сортировки");
 
             // Если существует кастомный метод, используем его
             $methodName = 'sort' . Str::camel($column);
@@ -165,6 +168,7 @@ class Filter
             // Если это простая колонка
             if ($this->model->hasColumn($column)) {
                 $this->builder->orderBy($this->model->qualifyColumn($column), $direction);
+                continue;
             }
         }
 
@@ -186,6 +190,12 @@ class Filter
             ->newQuery()
             ->select($related->qualifyColumn($relationColumn));
 
+        if (!(
+            $relationObject instanceof \Illuminate\Database\Eloquent\Relations\BelongsTo
+            or $relationObject instanceof \Illuminate\Database\Eloquent\Relations\HasOne
+        ))
+            throw new \RuntimeException('Сортировка для связи ' . $relation::class . ' не поддерживается');
+
         if ($relationObject instanceof \Illuminate\Database\Eloquent\Relations\BelongsTo)
             $subQuery->whereColumn(
                 $related->qualifyColumn($relationObject->getOwnerKeyName()),
@@ -198,7 +208,6 @@ class Filter
                 $this->model->qualifyColumn($relationObject->getLocalKeyName())
             );
 
-        // HACK добавить исключение если связь не BelongsTo или HasOne
         $query->orderBy($subQuery, $direction);
     }
 }

@@ -28,9 +28,12 @@ abstract class BaseModel extends Model
     /**
      * Возвращает отфильтрованный и отсортированный ресурс
      *
-     * @param Builder $query
      * @param string|array|null $sort
-     * @param boolean|null $withTrashed
+     * @param ?string $search
+     * @param ?array $filters
+     * @param ?bool $withTrashed
+     * @param ?int $paginate
+     * @param ?string $resourceClass
      * @return ResourceCollection Отфильтрованный и отсортированный ресурс
      */
     public static function scopeGetResource(
@@ -40,7 +43,7 @@ abstract class BaseModel extends Model
         ?array $filters = null,
         ?bool $withTrashed = false,
         ?int $paginate = 25,
-        ?string $resource = null
+        ?string $resourceClass = null
     ): ResourceCollection {
         if ($withTrashed)
             $query = $query->withTrashed();
@@ -66,12 +69,16 @@ abstract class BaseModel extends Model
             : $query->get();
 
         // resource
-        if ($resource !== null)
-            return $resource::collection($queryResult);
-        else
-            return self::getGuessNames('resource')
-                ? self::getGuessNames('resource')::collection($queryResult)
-                : $queryResult->toResourceCollection();
+        if ($resourceClass !== null) {
+            if (!class_exists($resourceClass))
+                throw new \RuntimeException("Класс ресурса $resourceClass не найден");
+
+            return $resourceClass::collection($queryResult);
+        }
+
+        return self::getGuessNames('resource')
+            ? self::getGuessNames('resource')::collection($queryResult)
+            : $queryResult->toResourceCollection();
     }
 
     public static function scopeSearch(Builder $builder, string $search): Builder
