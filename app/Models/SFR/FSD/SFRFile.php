@@ -24,20 +24,17 @@ class SFRFile extends FileModel
         'date_end',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'in_date'       => 'datetime:Y-m',
-            'date_start'    => 'date',
-            'date_end'      => 'date',
-        ];
-    }
+    protected $casts = [
+        'in_date'       => 'datetime:Y-m',
+        'date_start'    => 'date',
+        'date_end'      => 'date',
+    ];
 
     protected function inDate(): Attribute
     {
         return Attribute::make(
-            get: fn (string $value) => Carbon::make($value),
-            set: fn (string $value) => Carbon::make($value)->startOfMonth()->format('Y-m-d'),
+            get: fn(string $value) => Carbon::make($value),
+            set: fn(string $value) => Carbon::make($value)->startOfMonth()->format('Y-m-d'),
         );
     }
 

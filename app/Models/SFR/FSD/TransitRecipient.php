@@ -20,13 +20,10 @@ class TransitRecipient extends BaseModel
         'file_id',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'date_start' => 'date',
-            'date_end' => 'date',
-        ];
-    }
+    protected $casts = [
+        'date_start' => 'date',
+        'date_end' => 'date',
+    ];
 
     ### Связи
     ##################################################

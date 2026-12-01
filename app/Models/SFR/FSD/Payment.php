@@ -32,12 +32,9 @@ class Payment extends BaseModel
         'hash'
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'file_in_date' => 'date',
-        ];
-    }
+    protected $casts = [
+        'file_in_date' => 'date',
+    ];
 
     protected function fileInDate(): Attribute
     {

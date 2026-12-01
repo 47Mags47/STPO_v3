@@ -22,12 +22,9 @@ class PaymentFile extends FileModel
         'file_id',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'in_date' => 'datetime:Y-m',
-        ];
-    }
+    protected $casts = [
+        'in_date' => 'datetime:Y-m',
+    ];
 
     protected function inDate(): Attribute
     {

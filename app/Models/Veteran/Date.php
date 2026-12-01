@@ -20,13 +20,10 @@ class Date extends BaseModel
         'is_active',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'in_date'   => 'date',
-            'is_active' => 'boolean',
-        ];
-    }
+    protected $casts = [
+        'in_date'   => 'date',
+        'is_active' => 'boolean',
+    ];
 
     ### Методы
     ##################################################

@@ -20,13 +20,10 @@ class TransitFile extends FileModel
         'date_end',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'date_start' => 'date',
-            'date_end' => 'date',
-        ];
-    }
+    protected $casts = [
+        'date_start' => 'date',
+        'date_end' => 'date',
+    ];
 
     public static string|null $storage_file_disk = 'fsd';
     public static string|null $storage_file_path = 'transit';

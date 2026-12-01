@@ -31,13 +31,11 @@ class ChatMessage extends BaseModel
         'sender_id',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'readed' => 'boolean',
-            'context' => 'json'
-        ];
-    }
+    protected $casts = [
+        'readed' => 'boolean',
+        'context' => 'json'
+    ];
+
 
     public static function booted()
     {
