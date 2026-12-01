@@ -28,6 +28,25 @@ class Appeal extends BaseModel
         'theme_id',
     ];
 
+    public array $searchColumns = [
+        'id',
+        'comment',
+    ];
+
+    public array $filterableColumns = [
+        'created_at',
+        'sender_id',
+        'theme_id',
+        'status_id',
+    ];
+
+    public array $sortableColumns = [
+        'id',
+        'created_at',
+        'theme.name',
+        'status.name',
+    ];
+
     public static function booted()
     {
         self::created(function (self $appeal) {
@@ -54,8 +73,7 @@ class Appeal extends BaseModel
 
                 if (user()->hasPermission('appeal_work'))
                     $query->orWhereNot('sender_id', user()->id);
-            })
-            ->orderBy('created_at', 'desc');
+            });
     }
 
     ### Связи
@@ -64,6 +82,7 @@ class Appeal extends BaseModel
     {
         return $this->belongsTo(Chat::class, 'chat_id');
     }
+
     public function sender(): BelongsTo
     {
         return $this->belongsTo(User::class, 'sender_id');

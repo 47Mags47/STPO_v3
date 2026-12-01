@@ -4,81 +4,201 @@ namespace App\Classes;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 class Filter
 {
     protected Request $request;
     protected Builder $builder;
+    protected BaseModel $model;
 
     public function __construct(Builder $builder)
     {
-        $this->builder = $builder;
-        $this->request = request();
+        $this->builder  = $builder;
+        $this->model    = $builder->getModel();
+        $this->request  = request();
     }
 
-    public function search()
+    public function search(string $search)
     {
-        if (!$this->request->has('search') or $this->request->input('search') === null or $this->request->input('search') === '')
-            return $this->builder;
-
-        return $this->builder->where(function ($query) {
-            $model = $query->getModel();
-
-            foreach ($model->searchCollumns as $collumn) {
-                if (Schema::hasColumn($model->getTableName(), $collumn))
-                    $query->orWhereLike($collumn, '%' . $this->request->input('search') . '%');
-            }
-        });
-    }
-
-    public function sort()
-    {
-        if (request()->has('sort')) {
-            $this->builder->reorder();
-            $sort = request()->input('sort');
-            if (is_string($sort))
-                $this->builder = $this->builder->reorder($sort);
-            if (is_array($sort))
-                foreach ($sort as $collumn => $desk) {
-                    $this->builder = $this->builder->reorder($collumn, $desk);
-                }
-        }
-    }
-
-    public function filter()
-    {
-        $this->builder->where(function () {
-            foreach ($this->request->input('filters') as $method => $value) {
-                $methodName = Str::camel($method);
-
+        $this->builder->where(function ($query) use ($search) {
+            foreach ($this->model->searchColumns as $column) {
+                // Если существует кастомный метод, используем его
+                $methodName = 'search' . Str::camel($column);
                 if (method_exists($this, $methodName)) {
-                    $this->{$methodName}($value);
-                } else {
-                    if (Schema::hasColumn($this->builder->getModel()->getTableName(), $method))
-                        if (is_string($value))
-                            $this->builder->whereLike($method, $value);
-                        else if (is_array($value))
-                            $this->builder->whereIn($method, $value);
-                        else
-                            $this->builder->where($method, $value);
+                    $this->{$methodName}($query, $search);
+                    continue;
+                }
+
+                // Если это связь
+                if (str_contains($column, '.')) {
+                    $relation = $this->model->splitRelation($column)['relation'];
+                    $column = $this->model->splitRelation($column)['column'];
+
+                    $query->orWhereHas($relation, function ($query) use ($column, $search) {
+                        $query->whereLike($column, '%' . $search . '%');
+                    });
+
+                    continue;
+                }
+
+                // Если это простая колонка
+                if (!str_contains($column, '.') and $this->model->hasColumn($column)) {
+                    $query->orWhereLike($column, '%' . $search . '%');
+
+                    continue;
                 }
             }
         });
-    }
-
-    public function apply(): Builder
-    {
-        if ($this->request->has('search'))
-            $this->search();
-
-        if ($this->request->has('filters'))
-            $this->filter();
-
-        if ($this->request->has('sort'))
-            $this->sort();
 
         return $this->builder;
+    }
+
+    public function filter(array $filters)
+    {
+        $this->builder->where(function (Builder $query) use ($filters) {
+            $operatorMethods = [
+                '='             => 'where',
+                'in'            => 'whereIn',
+                'not_in'        => 'whereNotIn',
+                'like'          => 'whereLike',
+                'not_like'      => 'whereNotLike',
+                'between'       => 'whereBetween',
+                'not_between'   => 'whereNotBetween'
+            ];
+
+            foreach ($filters as $filter) {
+                $column = $filter['column'];
+                $operator = array_key_exists('operator', $filter) ? $filter['operator'] : '=';
+                $value = $filter['value'];
+
+                // Если нет такого оператора, пропускаем
+                if (!array_key_exists($operator, $operatorMethods))
+                    continue; // HACK по хорошему обрабатывать исключением
+
+                // Проверяем, что по этой колонке можно фильтровать
+                if (!in_array($column, $this->model->filterableColumns))
+                    continue; // HACK по хорошему обрабатывать исключением
+
+                // Если существует кастомный метод, используем его
+                $methodName = 'filter' . Str::camel($column);
+                if (method_exists($this, $methodName)) {
+                    $this->{$methodName}($query, $value);
+                    continue;
+                }
+
+                // Нормализируем value
+                $operatorMethod = $operatorMethods[$operator];
+                if ($operator === 'like')
+                    $value = '%' . $value . '%';
+
+                if ($operator === 'not_like')
+                    $value = '%' . $value . '%';
+
+                if ($operator === 'between')
+                    $value = [$value['from'], $value['to']];
+
+                if ($operator === 'not_between')
+                    $value = [$value['from'], $value['to']];
+
+                // Если это связь
+                if (str_contains($column, '.')) {
+                    $relation = $this->model->splitRelation($column)['relation'];
+                    $column = $this->model->splitRelation($column)['column'];
+
+                    $query->whereHas($relation, function ($query) use ($column, $operatorMethod, $value) {
+                        $query->{$operatorMethod}($column, $value);
+                    });
+
+                    continue;
+                }
+
+                // Если это простая колонка
+                if (!str_contains($column, '.') and $this->model->hasColumn($column)) {
+                    $query->{$operatorMethod}($column, $value);
+                    continue;
+                }
+            }
+        });
+
+        return $this->builder;
+    }
+
+    public function sort(string|array $sort)
+    {
+        // Преобразуем в массив ['column' => 'asc']
+        $sorts = [];
+
+        if (is_string($sort))
+            $sorts = [$sort => 'asc'];
+
+        elseif (is_array($sort)) {
+            foreach ($sort as $key => $value) {
+                if (is_string($key))
+                    $sorts[$key] = $value;
+                else
+                    $sorts[$value] = 'asc';
+            }
+        } else
+            return $this->builder; // HACK по хорошему обрабатывать исключением
+
+        // Применияем сортировку
+        foreach ($sorts as $column => $direction) {
+            // Проверяем, что по этой колонке можно фильтровать
+            if (!in_array($column, $this->model->sortableColumns)) {
+                continue;
+            }
+
+            // Если существует кастомный метод, используем его
+            $methodName = 'sort' . Str::camel($column);
+            if (method_exists($this, $methodName)) {
+                $this->{$methodName}($this->builder, $direction);
+                continue;
+            }
+
+            // Если это связь
+            if (str_contains($column, '.')) {
+                $this->sortRelation($this->builder, $column, $direction);
+                continue;
+            }
+
+            // Если это простая колонка
+            if ($this->model->hasColumn($column)) {
+                $this->builder->orderBy($this->model->qualifyColumn($column), $direction);
+            }
+        }
+
+        return $this->builder;
+    }
+
+    private function sortRelation(Builder $query, string $column, string $direction): void
+    {
+        $relations = explode('.', $column);
+        $relationColumn = array_pop($relations);
+
+        $relation = $this->model->splitRelation($column)['relation'];
+        $relationColumn = $this->model->splitRelation($column)['column'];
+
+        $relationObject = $this->model->{$relation}();
+
+        $related = $relationObject->getRelated();
+        $subQuery = $related
+            ->newQuery()
+            ->select($related->qualifyColumn($relationColumn));
+
+        if ($relationObject instanceof \Illuminate\Database\Eloquent\Relations\BelongsTo)
+            $subQuery->whereColumn(
+                $related->qualifyColumn($relationObject->getOwnerKeyName()),
+                $this->model->qualifyColumn($relationObject->getForeignKeyName())
+            );
+
+        if ($relationObject instanceof \Illuminate\Database\Eloquent\Relations\HasOne)
+            $subQuery->whereColumn(
+                $related->qualifyColumn($relationObject->getForeignKeyName()),
+                $this->model->qualifyColumn($relationObject->getLocalKeyName())
+            );
+
+        // HACK добавить исключение если связь не BelongsTo или HasOne
+        $query->orderBy($subQuery, $direction);
     }
 }

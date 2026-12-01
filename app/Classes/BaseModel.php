@@ -2,21 +2,26 @@
 
 namespace App\Classes;
 
+use App\Classes\Filter;
 use App\Traits\ModelMethods;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Resources\Json\ResourceCollection;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 abstract class BaseModel extends Model
 {
     use ModelMethods;
 
-    public array $searchCollumns = [
+    public array $searchColumns = [
         'code',
         'name',
         'number'
     ];
+
+    public array $filterableColumns = [];
+    public array $sortableColumns = [];
 
     ### SCOPES
     ##################################################
@@ -24,13 +29,15 @@ abstract class BaseModel extends Model
      * Возвращает отфильтрованный и отсортированный ресурс
      *
      * @param Builder $query
-     * @param string $order
+     * @param string|array|null $sort
      * @param boolean|null $withTrashed
      * @return ResourceCollection Отфильтрованный и отсортированный ресурс
      */
     public static function scopeGetResource(
         Builder $query,
-        string|array|null $order = 'id',
+        null|string|array $sort = ['id' => 'desc'],
+        ?string $search = null,
+        ?array $filters = null,
         ?bool $withTrashed = false,
         ?int $paginate = 25,
         ?string $resource = null
@@ -38,9 +45,20 @@ abstract class BaseModel extends Model
         if ($withTrashed)
             $query = $query->withTrashed();
 
-        // search, filters and sort
-        $query = $query->sort($order);
-        $query = $query->filter();
+        // search
+        $search = request()->input('search') ?? $search;
+        if ($search !== null)
+            $query = $query->search(request()->input('search'));
+
+        // filter
+        $filters = request()->input('filters') ?? $filters;
+        if ($filters !== null)
+            $query = $query->filter(request()->input('filters'));
+
+        // sort
+        $sort = request()->input('sort') ?? $sort;
+        if ($sort !== null)
+            $query = $query->sort($sort);
 
         // paginate
         $queryResult = $paginate !== null
@@ -56,27 +74,25 @@ abstract class BaseModel extends Model
                 : $queryResult->toResourceCollection();
     }
 
-    public static function scopeFilter(Builder $builder): Builder
+    public static function scopeSearch(Builder $builder, string $search): Builder
     {
         return self::getGuessNames('filter')
-            ? new (self::getGuessNames('filter'))($builder)->apply()
-            : new \App\Classes\Filter($builder)->apply();
+            ? new (self::getGuessNames('filter'))($builder)->search($search)
+            : new Filter($builder)->search($search);
     }
 
-    public static function scopeSort(Builder $builder, string|array|null $order = 'id'): Builder
+    public static function scopeFilter(Builder $builder, array $filters): Builder
     {
-        if(is_array($order))
-            foreach ($order as $column => $value) {
-                if(is_string($column))
-                    $builder->orderBy($column, $value);
-                else
-                    $builder->orderBy($value);
-            }
+        return self::getGuessNames('filter')
+            ? new (self::getGuessNames('filter'))($builder)->filter($filters)
+            : new Filter($builder)->filter($filters);
+    }
 
-        if(is_string($order))
-            $builder->orderBy($order);
-
-        return $builder;
+    public static function scopeSort(Builder $builder, string|array|null $sort = ['id' => 'desc']): Builder
+    {
+        return self::getGuessNames('filter')
+            ? new (self::getGuessNames('filter'))($builder)->sort($sort)
+            : new Filter($builder)->sort($sort);
     }
 
     ### Методы
@@ -136,5 +152,21 @@ abstract class BaseModel extends Model
             return $namespace . '\\' . $class;
 
         return false;
+    }
+
+    public function hasColumn(string $column): bool
+    {
+        return Schema::hasColumn($this->getTable(), $column);
+    }
+
+    public function splitRelation(string $key): array
+    {
+        $parts = explode('.', $key);
+        $column = array_pop($parts);
+
+        return [
+            'relation' => implode('.', $parts),
+            'column' => $column
+        ];
     }
 }
