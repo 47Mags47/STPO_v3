@@ -1,3 +1,5 @@
+import { http } from './http';
+
 // EVENTS:
 // onAllFileUploaded
 // onFileUploaded
@@ -24,7 +26,7 @@ export async function uploadFile(file, events = {}) {
         : () => {}
 
     try {
-        const response = await axios.post(route("upload.startUpload"), {
+        const response = await http.post(route("upload.startUpload"), {
             origin_name: file.name,
             file_size: file.size,
         });
@@ -77,7 +79,7 @@ async function uploadChunk(chunk, content, attempt = 0, events = {}) {
     }
 
     try {
-        await axios.postForm(route("upload.writeChunk", { chunk: chunk.id }), {
+        await http.postForm(route("upload.writeChunk", { chunk: chunk.id }), {
             file: content,
         });
 

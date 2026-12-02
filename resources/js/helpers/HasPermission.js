@@ -6,7 +6,7 @@ export function hasPermission(code) {
         return false
     }
 
-    const current_user__permissions = usePage().props?.current_user.data.permissions;
+    const current_user__permissions = usePage().props?.current_user?.data?.permissions;
 
     return current_user__permissions?.some(permission => permission.code === code) ?? false
 }

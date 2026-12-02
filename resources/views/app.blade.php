@@ -10,15 +10,17 @@
         'resources/css/main.css',
         'resources/js/app.js'
     ])
-    
 
-    @inertiaHead
+    <x-inertia::head>
+        <title>{{ config('app.name') }}</title>
+    </x-inertia::head>
+
     @routes
 </head>
 
 <body class="text-(--text-color) bg-(--background-color)">
 
-    @inertia
+    <x-inertia::app />
 
 </body>
 

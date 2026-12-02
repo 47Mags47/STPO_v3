@@ -20,7 +20,7 @@ export default {
     props: {
         url: {
             type: String,
-            default: () => location.href
+            default: () => typeof location !== 'undefined' ? location.href : ''
         },
         icoType: {
             type: String,

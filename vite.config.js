@@ -22,9 +22,12 @@ export default defineConfig({
                 'resources/sass/app.sass',
                 'resources/js/app.js'
             ],
+            refresh: true,
         }),
         inertia({
-            ssr: false,
+            ssr: {
+                entry: 'resources/js/ssr.js',
+            },
         }),
         vue(),
         tailwindcss()

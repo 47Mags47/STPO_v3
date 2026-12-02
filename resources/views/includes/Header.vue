@@ -121,6 +121,7 @@ export default {
         align-items: center
         gap: 10px
         width: fit-content
+        white-space: nowrap
 
         padding: 7px 10px
         border: 2px solid white
