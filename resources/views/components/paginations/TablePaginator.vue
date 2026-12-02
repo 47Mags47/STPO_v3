@@ -67,7 +67,7 @@ export default {
 
     computed:{
         getURL(){
-            return new URL(location.href);
+            return new URL(typeof location !== 'undefined' ? location.href : 'http://localhost');
         },
     },
 

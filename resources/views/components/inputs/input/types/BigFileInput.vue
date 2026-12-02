@@ -1,4 +1,5 @@
 <script>
+import { http } from '@/helpers/http';
 import BlueButton from '../../../buttons/BlueButton.vue';
 import Ico from '../../../Ico.vue';
 import ProgressBar from '../../../ProgressBar.vue';
@@ -40,7 +41,7 @@ export default {
         },
         async serverHandshake() {
             try {
-                const response = await axios.post(route('upload.startUpload'), {
+                const response = await http.post(route('upload.startUpload'), {
                     origin_name: this.file.name,
                     file_size: this.file.size
                 })
@@ -68,7 +69,7 @@ export default {
                 return
             }
 
-            axios.postForm(route('upload.writeChunk', { chunk: chunkId }), {
+            http.postForm(route('upload.writeChunk', { chunk: chunkId }), {
                 file: content
             })
                 .then(() => {

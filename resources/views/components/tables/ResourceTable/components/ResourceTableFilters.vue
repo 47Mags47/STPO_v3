@@ -22,7 +22,9 @@ export default {
         },
         filtersStorageKey: {
             type: String,
-            default: `resource-table-filters:${window.location.pathname}`
+            default: () => typeof window !== 'undefined'
+                ? `resource-table-filters:${window.location.pathname}`
+                : 'resource-table-filters:'
         },
         onCachedFiltersChange: {
             type: Function,

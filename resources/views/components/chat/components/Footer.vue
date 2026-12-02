@@ -1,4 +1,5 @@
 <script>
+import { http } from '@/helpers/http';
 import BlueButton from '../../buttons/BlueButton.vue';
 import Investment from './Investment.vue'
 import Ico from '../../Ico.vue';
@@ -43,7 +44,7 @@ export default {
                 if(this.files.length > 0)
                     data.files = this.files.filter((file) => 'file_id' in file && file.is_uploaded).map((file) => file.file_id)
 
-                let response = await axios.post(route('chat.messages.store', { chat: this.chatId }), data)
+                let response = await http.post(route('chat.messages.store', { chat: this.chatId }), data)
 
                 this.onSended(response.data.data)
 

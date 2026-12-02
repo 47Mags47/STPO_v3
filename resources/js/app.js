@@ -13,7 +13,18 @@ import LoadingOverlay from '../views/components/LoadingOverlay.vue';
 initTheme();
 initSeason();
 
+const layoutExceptions = ['httpError/', 'NoEmail'];
+
 createInertiaApp({
+    // Резолвинг страниц генерируется плагином @inertiajs/vite
+    pages: {
+        path: '../views/pages',
+        extension: '.vue',
+    },
+
+    // Штатный механизм layout'ов Inertia v3 вместо мутации page.default.layout
+    layout: (name) => layoutExceptions.some(n => name.startsWith(n)) ? null : MainLayout,
+
     defaults: {
         visitOptions: (href, options) => {
             const socketId = window.socketId?.();
@@ -31,23 +42,6 @@ createInertiaApp({
         },
     },
 
-    resolve: async (name) => {
-        const pages = import.meta.glob("../views/pages/**/*.vue");
-
-        const importPage = pages[`../views/pages/${name}.vue`];
-
-        const page = await importPage();
-
-        const exceptions = ['httpError/', 'NoEmail']
-        const isException = exceptions.some(n => name.startsWith(n))
-
-        if (!isException) {
-            page.default.layout ??= MainLayout;
-        }
-
-        return page;
-    },
-
     setup({ el, App, props, plugin }) {
         const app = createApp({ render: () => [
             h(App, props),
@@ -55,7 +49,7 @@ createInertiaApp({
         ]});
 
         app.use(plugin);
-        app.use(ZiggyVue, Ziggy);
+        app.use(ZiggyVue);
         app.directive("outsideClick", derectives.outsideClick);
         app.directive("tooltip",      derectives.tooltip);
         app.mount(el);
