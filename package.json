@@ -4,7 +4,10 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "prebuild:ssr": "php artisan ziggy:generate",
+        "build:ssr": "vite build --ssr",
+        "dev": "vite",
+        "ziggy": "php artisan ziggy:generate"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.2.2",
