@@ -1,8 +1,14 @@
+import { ref } from 'vue';
 import { http as inertiaHttp } from '@inertiajs/vue3';
 
 let activeRequests = 0;
 
+// Реактивное состояние, чтобы оверлеи, смонтированные позже старта запроса,
+// всё равно увидели актуальный статус загрузки
+const isLoading = ref(false);
+
 export const httpLoading = {
+    isLoading,
     onStart: null,
     onFinish: null,
 };
@@ -10,15 +16,19 @@ export const httpLoading = {
 function startRequest() {
     activeRequests += 1;
 
-    if (activeRequests === 1)
+    if (activeRequests === 1) {
+        isLoading.value = true;
         httpLoading.onStart?.();
+    }
 }
 
 function finishRequest() {
     activeRequests = Math.max(0, activeRequests - 1);
 
-    if (activeRequests === 0)
+    if (activeRequests === 0) {
+        isLoading.value = false;
         httpLoading.onFinish?.();
+    }
 }
 
 function parseResponse(response) {
