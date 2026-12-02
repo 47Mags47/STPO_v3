@@ -1,4 +1,5 @@
 <script>
+import { http } from '@/helpers/http';
 import Ico from '../../../../Ico.vue';
 import ResourceTable from '../../../../tables/ResourceTable/ResourceTable.vue';
 import Input from '../../Input.vue';
@@ -109,8 +110,8 @@ export default {
     },
 
     methods: {
-        axiosQuery(params = {}) {
-            axios
+        httpQuery(params = {}) {
+            http
                 .get(this.url, {
                     params: {
                         ...this.urlParams,
@@ -127,10 +128,10 @@ export default {
         searchInputHandler(e) {
             const page = e.target?.value
 
-            this.axiosQuery({ page: page })
+            this.httpQuery({ page: page })
         },
         paginateClickHandler(page) {
-            this.axiosQuery({ page: page })
+            this.httpQuery({ page: page })
         },
         rowClickHandler(e, row) {
             // Если клик по инпуту
@@ -144,7 +145,7 @@ export default {
     },
 
     created() {
-        this.axiosQuery()
+        this.httpQuery()
     }
 }
 </script>

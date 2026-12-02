@@ -1,5 +1,6 @@
 <script>
 import { DateTime } from 'luxon';
+import { http } from '@/helpers/http';
 import Ico from '../Ico.vue';
 import Message from './components/Message.vue';
 import Footer from './components/Footer.vue';
@@ -41,7 +42,7 @@ export default {
 
 
             try {
-                let response = await axios.get(
+                let response = await http.get(
                     route('chat.messages.index', { chat: this.chatId }),
                     {
                         params: {

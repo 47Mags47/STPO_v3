@@ -1,6 +1,6 @@
 <script>
 import { router } from '@inertiajs/vue3';
-import { axiosLoading } from '@/helpers/axiosLoading';
+import { httpLoading } from '@/helpers/http';
 import Ico from './Ico.vue';
 import { silentRoutes } from '@/silentRoutes';
 
@@ -71,12 +71,12 @@ export default {
                 this.stopTimer()
             });
         } else {
-            axiosLoading.onStart = () => {
+            httpLoading.onStart = () => {
                 this.isLoading = true;
                 this.startTimer()
             };
 
-            axiosLoading.onFinish = () => {
+            httpLoading.onFinish = () => {
                 this.isLoading = false;
                 this.stopTimer()
             };
@@ -86,11 +86,11 @@ export default {
     unmounted() {
         this.unsubscribeStart?.();
         this.unsubscribeFinish?.();
-        clearInterval(this.timeInterval);
+        clearInterval(this.timerInterval);
 
         if (!this.isGlobal) {
-            axiosLoading.onStart = null;
-            axiosLoading.onFinish = null;
+            httpLoading.onStart = null;
+            httpLoading.onFinish = null;
         }
     },
 };

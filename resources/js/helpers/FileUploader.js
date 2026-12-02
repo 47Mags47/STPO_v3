@@ -1,3 +1,5 @@
+import { http } from './http';
+
 export default class FileUploader {
     #events;
 
@@ -44,7 +46,7 @@ export default class FileUploader {
 
     async uploadFile(file) {
         try {
-            const response = await axios.post(route('upload.startUpload'), {
+            const response = await http.post(route('upload.startUpload'), {
                 origin_name: file.name,
                 file_size: file.size,
             });
@@ -93,7 +95,7 @@ export default class FileUploader {
         }
 
         try {
-            await axios.postForm(
+            await http.postForm(
                 route('upload.writeChunk', { chunk: chunk.id }),
                 { file: content },
             );

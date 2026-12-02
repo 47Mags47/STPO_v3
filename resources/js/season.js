@@ -1,4 +1,4 @@
-import axios from "axios";
+import { http } from './helpers/http';
 
 let enabled = false;
 let gameEnabled = false;
@@ -258,7 +258,7 @@ function endGame() {
     removeBucket();
     removeEndGameButton();
 
-    axios.post(route('update-score'), {
+    http.post(route('update-score'), {
         score: score
     })
 }
