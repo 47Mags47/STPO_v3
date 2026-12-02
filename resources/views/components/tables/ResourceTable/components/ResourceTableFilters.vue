@@ -81,8 +81,8 @@ export default {
 
                     case 'date':
                         value = {
-                            from: formData.get(`filters[${name}]_from`) ?? '',
-                            to: formData.get(`filters[${name}]_to`) ?? '',
+                            from: formData.get(`filters[${name}][from]`) ?? '',
+                            to: formData.get(`filters[${name}][to]`) ?? '',
                         };
                         break;
 
