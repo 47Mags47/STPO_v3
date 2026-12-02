@@ -331,11 +331,13 @@ export default {
                 @mousedown="startDrag"
             />
 
+            <!-- Оверлей вынесен из скроллируемой области, чтобы не зависеть от прокрутки контента -->
+            <LoadingOverlay :is-global="false"/>
+
             <div
                 class="w-full flex-1 overflow-y-auto"
                 :class="isDragging ? 'pointer-events-none select-none' : 'pointer-events-auto select-auto'"
             >
-                <LoadingOverlay :is-global="false"/>
                 <slot />
             </div>
 
