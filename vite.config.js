@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from 'vite';
 import laravel from 'laravel-vite-plugin';
 import tailwindcss from '@tailwindcss/vite';
+import inertia from '@inertiajs/vite'
 
 import vue from "@vitejs/plugin-vue";
 
@@ -21,6 +22,12 @@ export default defineConfig({
                 'resources/sass/app.sass',
                 'resources/js/app.js'
             ],
+            refresh: true,
+        }),
+        inertia({
+            ssr: {
+                entry: 'resources/js/ssr.js',
+            },
         }),
         vue(),
         tailwindcss()
@@ -41,7 +48,12 @@ export default defineConfig({
             port: env.VITE_ASSET_PORT,
         },
         watch: {
-            ignored: ['**/storage/framework/views/**'],
+            ignored: [
+                '**/vendor/**',
+                '**/node_modules/**',
+                '**/storage/**',
+                '**/tests/**',
+            ],
         },
     },
 });

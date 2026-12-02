@@ -70,14 +70,11 @@ class User extends BaseModel implements AuthenticatableContract, AuthorizableCon
         'email_verified_at',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'password' => 'hashed',
-            'password_expired' => 'boolean',
-            'email_verified_at' => 'datetime',
-        ];
-    }
+    protected $casts = [
+        'password' => 'hashed',
+        'password_expired' => 'boolean',
+        'email_verified_at' => 'datetime',
+    ];
 
     public array $searchCollumns = [
         'first_name',

@@ -22,12 +22,9 @@ class Event extends BaseModel
         'payment_id'
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'in_date' => 'date',
-        ];
-    }
+    protected $casts = [
+        'in_date' => 'date',
+    ];
 
     ### Методы
     ##################################################

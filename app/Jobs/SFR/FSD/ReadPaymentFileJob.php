@@ -15,17 +15,13 @@ class ReadPaymentFileJob implements ShouldQueue
 {
     use Queueable, InteractsWithQueue;
 
+    public $tries = 3;
+    public $backoff = 30;
+
     const CHUNK_SIZE = 2000;
 
-    /**
-     * @var integer
-     */
-    private $paymentFileId;
-
-    /**
-     * @var paymentFile|null
-     */
-    private $paymentFile;
+    private int $paymentFileId;
+    private ?paymentFile $paymentFile;
 
     /**
      * @var resource|null
@@ -44,7 +40,9 @@ class ReadPaymentFileJob implements ShouldQueue
         $paymentFile = PaymentFile::findOrFail($this->paymentFileId);
 
         return [
-            (new WithoutOverlapping("file:" . $paymentFile->file_id))->shared()
+            (new WithoutOverlapping("file:" . $paymentFile->file_id))
+                ->expireAfter(600)
+                ->shared()
         ];
     }
 

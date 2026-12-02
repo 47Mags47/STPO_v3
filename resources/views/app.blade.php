@@ -5,17 +5,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    @vite('resources/sass/app.sass')
-    @vite('resources/css/main.css')
-    @vite('resources/js/app.js')
+    @vite([
+        'resources/sass/app.sass',
+        'resources/css/main.css',
+        'resources/js/app.js'
+    ])
 
-    @inertiaHead
+    <x-inertia::head>
+        <title>{{ config('app.name') }}</title>
+    </x-inertia::head>
+
     @routes
 </head>
 
 <body class="text-(--text-color) bg-(--background-color)">
 
-    @inertia
+    <x-inertia::app />
 
 </body>
 

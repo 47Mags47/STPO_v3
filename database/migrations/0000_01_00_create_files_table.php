@@ -29,8 +29,6 @@ return new class extends Migration
             $table->string('name');
             $table->string('origin_name');
 
-            $table->boolean('is_disabled')->default(false);
-
             $table->foreignId('status_id')->constrained(FileStatus::getTableName());
 
             $table->timestamps();
@@ -55,7 +53,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('base__file_chunks', function (Blueprint $table) {
+        Schema::create('base__file_upload_chunks', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('file_id')->constrained(File::getTableName())
@@ -67,6 +65,16 @@ return new class extends Migration
 
             $table->timestamps();
         });
+
+        Schema::create('base__file_parts', function (Blueprint $table) {
+            $table->id();
+
+            $table->integer('npp');
+            $table->foreignId('file_id')->constrained(File::getTableName())->cascadeOnDelete();
+            $table->foreignId('parent_id')->constrained(File::getTableName())->cascadeOnDelete();
+
+            $table->timestamps();
+        });
     }
 
     /**
@@ -74,8 +82,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('base__file_chunks');
+        Schema::dropIfExists('base__file_parts');
+        Schema::dropIfExists('base__file_upload_chunks');
         Schema::dropIfExists('base__file_uploads');
+        Schema::dropIfExists('base__file_errors');
         Schema::dropIfExists('base__files');
         Schema::dropIfExists('base__file_statuses');
     }

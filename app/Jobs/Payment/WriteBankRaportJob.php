@@ -19,13 +19,11 @@ class WriteBankRaportJob implements ShouldQueue
 
     public function handle(): void
     {
-        $this->raport->setDisabled();
         $this->raport = $this->raport->fresh();
 
         $writer = new ($this->raport->bank->payment_template->writer)($this->raport);
         $writer->write();
 
         $this->raport->setStatus('ok');
-        $this->raport->setDisabled(false);
     }
 }

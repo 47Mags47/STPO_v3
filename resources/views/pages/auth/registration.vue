@@ -95,7 +95,7 @@ export default {
                 required: true,
             },
             {
-                type: 'string',
+                type: 'login',
                 label: 'Логин',
                 name: 'login',
                 required: true,

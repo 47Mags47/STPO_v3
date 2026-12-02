@@ -126,7 +126,9 @@ export default {
 
     data() {
         return {
-            filtersStorageKey: `resource-table-filters:${window.location.pathname}`,
+            filtersStorageKey: typeof window !== 'undefined'
+                ? `resource-table-filters:${window.location.pathname}`
+                : 'resource-table-filters:',
             cachedFilters: {}
         }
     },
@@ -154,7 +156,7 @@ export default {
                 })
             })
 
-            // Кнопки
+            // Actions
             values.push(...[
                 this.hasShowButton,
                 this.hasEditButton,

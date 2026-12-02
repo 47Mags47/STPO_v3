@@ -9,6 +9,7 @@ export default {
         PhoneInput:             defineAsyncComponent(() => import('./types/PhoneInput.vue')),
         EmailInput:             defineAsyncComponent(() => import('./types/EmailInput.vue')),
         PasswordInput:          defineAsyncComponent(() => import('./types/PasswordInput.vue')),
+        LoginInput:             defineAsyncComponent(() => import('./types/LoginInput.vue')),
         NumberInput:            defineAsyncComponent(() => import('./types/NumberInput.vue')),
         SearchInput:            defineAsyncComponent(() => import('./types/SearchInput.vue')),
 
@@ -37,7 +38,7 @@ export default {
             default: 'string',
             validator(value) {
                 const validTypes = [
-                    'string', 'text', 'number', 'phone', 'email', 'search', 'password',
+                    'string', 'text', 'number', 'phone', 'email', 'search', 'password', 'login',
                     'checkbox', 'radio', 'switcher',
                     'bigFile', 'bigFiles',
                     'date', 'month',
@@ -65,6 +66,7 @@ export default {
     <PhoneInput             v-if="type === 'phone'"                                 v-bind="$attrs" />
     <EmailInput             v-if="type === 'email'"                                 v-bind="$attrs" />
     <PasswordInput          v-if="type === 'password'"                              v-bind="$attrs" />
+    <LoginInput             v-if="type === 'login'"                                 v-bind="$attrs" />
     <SearchInput            v-if="type === 'search'"                                v-bind="$attrs" />
 
     <Checkbox               v-if="type === 'checkbox'"                              v-bind="$attrs" />

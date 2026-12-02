@@ -26,14 +26,11 @@ class Notification extends BaseModel
         'type_id',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'context'   => 'array',
-            'is_readed' => 'boolean',
-            'is_system' => 'boolean',
-        ];
-    }
+    protected $casts = [
+        'context'   => 'array',
+        'is_readed' => 'boolean',
+        'is_system' => 'boolean',
+    ];
 
     /**
      * Perform any actions required after the model boots.

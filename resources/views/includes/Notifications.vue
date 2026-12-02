@@ -1,7 +1,7 @@
 <script>
 import { usePage } from '@inertiajs/vue3';
 import { Ico, BlueButton } from '@components';
-import axios from 'axios';
+import { http } from '@/helpers/http';
 import Notification from '../components/Notifications/Notification.vue';
 
 export default {
@@ -56,7 +56,7 @@ export default {
 
             // Помечаем оповещения прочитанными
             if(newVal && this.numberNots > 0)
-                axios.post(route('notifications-readAll'))
+                http.post(route('notifications-readAll'))
 
             // Обновляем список непрочитаных
             if(!newVal && this.numberNots > 0)
@@ -76,7 +76,7 @@ export default {
                     data.notification.type.code === 'new_message' &&
                     Number(route().params.appeal) === data.notification.context.appeal_id
                 ) {
-                    axios.post(route('notification-read'), { id: data.notification.id })
+                    http.post(route('notification-read'), { id: data.notification.id })
                     data.notification.is_readed = true
                 }
             });

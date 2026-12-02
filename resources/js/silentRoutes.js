@@ -1,9 +1,9 @@
 export const silentRoutes = [
     // CHAT
-    {
-        url:    route('chat.messages.index',    { chat: ':chat' }).replace(':chat', '\\d+'),
-        method: 'post'
-    },
+    // {
+    //     url:    route('chat.messages.index',    { chat: ':chat' }).replace(':chat', '\\d+'),
+    //     method: 'post'
+    // },
 
     // APPEALS
     // {

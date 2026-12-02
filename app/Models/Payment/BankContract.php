@@ -20,12 +20,9 @@ class BankContract extends BaseModel
         'template_id',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'signed_at' => 'date',
-        ];
-    }
+    protected $casts = [
+        'signed_at' => 'date',
+    ];
 
     ### Методы
     ##################################################

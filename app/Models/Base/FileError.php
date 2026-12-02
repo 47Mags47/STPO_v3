@@ -16,4 +16,8 @@ class FileError extends BaseModel
         'file_id',
         'error'
     ];
+
+    public array $searchCollumns = [
+        'error',
+    ];
 }

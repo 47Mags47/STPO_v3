@@ -49,6 +49,7 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::dropIfExists('administrate__module_pivot_permission');
         Schema::dropIfExists('administrate__modules');
         Schema::dropIfExists('administrate__modul_groups');
     }

@@ -20,7 +20,7 @@ export default {
     props: {
         url: {
             type: String,
-            default: () => location.href
+            default: () => typeof location !== 'undefined' ? location.href : ''
         },
         icoType: {
             type: String,
@@ -39,7 +39,7 @@ export default {
     methods: {
         linkClickHandler(){
             if (this.onPaginate === null)
-                router.get(this.url, {}, { preserveState: true })
+                router.get(this.url, {}, { preserveState: true, replace: true })
             else
                 this.onPaginate(this.page)
         }

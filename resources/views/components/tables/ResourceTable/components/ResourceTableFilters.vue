@@ -22,7 +22,9 @@ export default {
         },
         filtersStorageKey: {
             type: String,
-            default: `resource-table-filters:${window.location.pathname}`
+            default: () => typeof window !== 'undefined'
+                ? `resource-table-filters:${window.location.pathname}`
+                : 'resource-table-filters:'
         },
         onCachedFiltersChange: {
             type: Function,
@@ -52,12 +54,10 @@ export default {
                 const savedFilters = localStorage.getItem(this.filtersStorageKey);
 
                 if (savedFilters) {
-                    // this.cachedFilters = JSON.parse(savedFilters);
                     this.onCachedFiltersChange(JSON.parse(savedFilters))
                 }
             } catch (error) {
                 console.error('Не удалось восстановить фильтры:', error);
-                // this.cachedFilters = {};
                 this.onCachedFiltersChange({})
             }
         },

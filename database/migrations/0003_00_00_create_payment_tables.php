@@ -128,7 +128,7 @@ return new class extends Migration
     {
         Schema::dropIfExists('payment__archive_files');
         Schema::dropIfExists('payment__archives');
-        Schema::dropIfExists('payment__bank_files');
+        Schema::dropIfExists('payment__bank_raport_files');
         Schema::dropIfExists('payment__bank_raports');
         Schema::dropIfExists('payment__recipients');
         Schema::dropIfExists('payment__payment_files');

@@ -37,14 +37,16 @@ return Application::configure(basePath: dirname(__DIR__))
                 ]);
             }
 
-            // 403
             if (
                 $e instanceof AuthorizationException ||
-                ($e instanceof HttpException && $e->getStatusCode() === 403)
+                ($e instanceof HttpException)
             ) {
-                return Inertia::render('httpErrors/403')
+                return Inertia::render('httpError/index', [
+                    'statusCode' => $e->getStatusCode(),
+                    'message'    => $e->getMessage()
+                ])
                     ->toResponse($request)
-                    ->setStatusCode(403);
+                    ->setStatusCode($e->getStatusCode());
             }
 
             return null;

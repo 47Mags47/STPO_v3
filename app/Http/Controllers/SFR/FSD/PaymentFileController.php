@@ -31,11 +31,13 @@ class PaymentFileController extends Controller
     public function store(PaymentFileStoreRequest $request)
     {
         foreach ($request->input('file_ids') as $uploadFileId) {
-            $paymentFile = UploadFile::moveToModel($uploadFileId, PaymentFile::class, array_merge($request->validated(), [
+            $data = array_merge($request->validated(), [
                 'division_id' => user()->getCurrentDivision()?->id
-            ]));
+            ]);
 
-            ReadPaymentFileJob::dispatch($paymentFile->id);
+            $after = fn(PaymentFile $paymentFile) => new ReadPaymentFileJob($paymentFile->id);
+
+            UploadFile::moveToModel($uploadFileId, PaymentFile::class, $data, [$after]);
         }
 
         return redirect()->route('sfr.fsd.payment-files.index')->with('success', 'Запись успешно создана');

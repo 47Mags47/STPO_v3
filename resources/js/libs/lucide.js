@@ -15,6 +15,7 @@ export {
     RotateCcw                   as 'arrow-rotate-left',
     ArrowBigUp                  as 'arrow-big-up',
 
+    Triangle                    as triangle,
     TriangleAlert               as 'triangle-alert',
 
     Circle                      as circle,
@@ -87,6 +88,10 @@ export {
 
     ArrowUpAZ                   as 'arrow-up-a-z',
     ArrowDownZA                 as 'arrow-down-z-a',
+
+    Bird                        as 'bird',
+
+    Lock                        as lock,
 
     CircleQuestionMark,
 } from '@lucide/vue';

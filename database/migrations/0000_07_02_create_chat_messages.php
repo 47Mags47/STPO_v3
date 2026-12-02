@@ -45,6 +45,7 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::dropIfExists('base__chat_attachments');
         Schema::dropIfExists('base__chat_messages');
     }
 };

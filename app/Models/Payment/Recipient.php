@@ -32,13 +32,10 @@ class Recipient extends BaseModel
         'p_div',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'd_rojd' => 'date',
-            'p_date' => 'date',
-        ];
-    }
+    protected $casts = [
+        'd_rojd' => 'date',
+        'p_date' => 'date',
+    ];
 
     ### Связи
     ##################################################

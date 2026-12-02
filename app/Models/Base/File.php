@@ -9,8 +9,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class File extends BaseModel
@@ -26,16 +26,8 @@ class File extends BaseModel
         'path',
         'name',
         'origin_name',
-        'is_disabled',
         'status_id',
     ];
-
-    protected function casts(): array
-    {
-        return [
-            'is_disabled' => 'boolean',
-        ];
-    }
 
     public static function booted()
     {
@@ -88,15 +80,13 @@ class File extends BaseModel
      */
     public static function createAndLinkToChild(string $child_class, ?array $attributes = []): FileModel
     {
-        return DB::transaction(function () use ($child_class, $attributes) {
-            $file_attributes = array_intersect_key($attributes, array_flip((new self())->getFillable()));
-            $child_attributes = array_intersect_key($attributes, array_flip((new $child_class)->getFillable()));
+        $file_attributes = array_intersect_key($attributes, array_flip((new self())->getFillable()));
+        $child_attributes = array_intersect_key($attributes, array_flip((new $child_class)->getFillable()));
 
-            $fileModel = self::createForOwner($child_class, $file_attributes);
-            $child_model = $child_class::create(array_merge(['file_id' => $fileModel->id,], $child_attributes));
+        $fileModel = self::createForOwner($child_class, $file_attributes);
+        $child_model = $child_class::create(array_merge(['file_id' => $fileModel->id,], $child_attributes));
 
-            return $child_model;
-        });
+        return $child_model;
     }
 
     /**
@@ -116,6 +106,42 @@ class File extends BaseModel
         ], $file_attributes));
 
         return $fileModel;
+    }
+
+    /**
+     * create part to file
+     * @param ?int $npp - номер части по порядку
+     */
+    public function createPart(?int $npp = null): FilePart
+    {
+        if ($npp === null)
+            $npp = $this->parts()->count() + 1;
+
+        return $this::createAndLinkToChild(FilePart::class, [
+            'npp' => $npp,
+            'parent_id' => $this->id
+        ]);
+    }
+
+    public function mergeParts(): self
+    {
+        // очищаем содержимое файла
+        $this->write('');
+
+        // Пишем данные
+        $toFileCursor = openFile($this, 'wb');
+
+        $parts = $this->parts()->orderBy('npp')->get();
+        foreach ($parts as $part) {
+            $fromFileCursor = openFile($part);
+
+            stream_copy_to_stream($fromFileCursor, $toFileCursor);
+            fclose($fromFileCursor);
+        }
+
+        fclose($toFileCursor);
+
+        return $this;
     }
 
     /**
@@ -164,19 +190,6 @@ class File extends BaseModel
         return true;
     }
 
-    /**
-     * Set file disabled
-     *
-     * @param bool $disabled
-     * @return bool
-     */
-    public function setDisabled(bool $disabled = true): bool
-    {
-        return $this->update([
-            'is_disabled' => $disabled,
-        ]);
-    }
-
     ### Методы хранилища
     ##################################################
     /**
@@ -189,15 +202,40 @@ class File extends BaseModel
      */
     public function move(?string $newName = null, ?string $newPath = null, ?string $newDisk = null): bool
     {
-        $from_path = $this->fullPath;
+        // Физическое перемещение
+        $fromDisk = Storage::disk($this->disk);
+        $fromLocalPath = $this->localPath;
 
-        $newName = $newName ?? $this->name;
-        $newPath = $newPath ?? $this->path;
-        $newDisk = $newDisk ?? $this->disk;
+        $toDiskName = $newDisk ?? $this->disk;
+        $toDisk = Storage::disk($toDiskName);
+        $toPath = trim((string) $newPath ?? $this->path, '/');
+        $toName = $newName ?? $this->name;
+        $toLocalPath = $toPath !== null ?  $toPath . '/' . $toName : $toName;
 
-        $toPath = Storage::disk($newDisk)->path($newPath !== null ? ($newPath . '/' . $newName) : $newName);
+        if (!$fromDisk->exists($fromLocalPath))
+            throw new RuntimeException('Исходный файл не найден: ' . $fromDisk->path($fromLocalPath));
 
-        return Storage::move($from_path, $toPath);
+        if (!$toDisk->exists($toPath))
+            $toDisk->makeDirectory($toPath);
+
+        $stream = $fromDisk->readStream($fromLocalPath);
+        if ($stream === false)
+            throw new RuntimeException('Не удалось открыть исходный файл: ' . $fromDisk->path($fromLocalPath));
+
+        $written = $toDisk->writeStream($toLocalPath, $stream);
+
+        if (!$written || !$toDisk->exists($toLocalPath))
+            throw new RuntimeException('Не удалось переместить файл в ' . $toDisk->path($toLocalPath));
+
+        $fromDisk->delete($fromLocalPath);
+
+        // Редактирование записи в БД
+        $this->update([
+            'disk' => $toDiskName,
+            'path' => $toPath,
+        ]);
+
+        return true;
     }
 
     /**
@@ -250,5 +288,10 @@ class File extends BaseModel
     public function errors(): HasMany
     {
         return $this->hasMany(FileError::class, 'file_id');
+    }
+
+    public function parts(): HasMany
+    {
+        return $this->hasMany(FilePart::class, 'parent_id');
     }
 }
