@@ -16,7 +16,7 @@ export default {
 
 <template>
     <BaseLayout name="auth-layout">
-        <Pashalka type="hook" />
+        <Pashalka type="hook" :on-finish="() => {}" />
         <Header />
         <SubHeader />
         <div class="content">

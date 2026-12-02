@@ -68,7 +68,7 @@ export default {
                 v-for="input in inputs"
                 :name="input.name"
                 :label="input.label"
-                :for="input.id ?? input.name"
+                :for="input.type === 'checkbox' ? ( input.id ?? input.name ) : null"
                 :orientation="getFormItemOrientation(input)"
             >
                 <Input                :type="input.type"        v-bind="prepareProps(input)" />

@@ -23,8 +23,10 @@ export default defineConfig({
                 'resources/js/app.js'
             ],
         }),
+        inertia({
+            ssr: false,
+        }),
         vue(),
-        inertia(),
         tailwindcss()
     ],
     css: {
