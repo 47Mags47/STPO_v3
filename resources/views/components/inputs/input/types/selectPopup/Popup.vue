@@ -56,7 +56,7 @@ export default {
         },
         url: {
             type: String,
-            default: location.href
+            default: () => typeof location !== 'undefined' ? location.href : ''
         },
         urlParams: {
             type: Object,
