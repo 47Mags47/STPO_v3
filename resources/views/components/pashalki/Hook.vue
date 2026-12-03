@@ -176,7 +176,7 @@ export default {
                 this.lastClickedElement = null;
             }, 1000);
 
-            if (this.clickCount < 5) return;
+            if (this.clickCount < 15) return;
 
             event.preventDefault();
             event.stopPropagation();
