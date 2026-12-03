@@ -17,4 +17,11 @@ class SFRPaymentCategory extends BaseModel
         'pay_number',
         'name',
     ];
+
+    ### Связи
+    ##################################################
+    public function ASPPaymentCategories()
+    {
+        return $this->hasMany(ASPPaymentCategory::class, 'sfr_payment_category_id');
+    }
 }

@@ -5,6 +5,7 @@ namespace App\Models\SFR\FSD;
 use App\Classes\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ASPPaymentCategory extends BaseModel
 {
@@ -24,5 +25,10 @@ class ASPPaymentCategory extends BaseModel
     public function SFRCategory(): BelongsTo
     {
         return $this->belongsTo(SFRPaymentCategory::class, 'sfr_payment_category_id');
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class, 'asp_payment_category_id');
     }
 }
