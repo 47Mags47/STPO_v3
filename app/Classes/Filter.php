@@ -22,12 +22,10 @@ class Filter
     public function search(string $search)
     {
         $this->builder->where(function ($query) use ($search) {
-            if (!in_array($search, $this->model->searchColumns))
-                throw new \RuntimeException("Поле $search не указано в доступных для сортировки");
-
             foreach ($this->model->searchColumns as $column) {
                 // Если существует кастомный метод, используем его
-                $methodName = 'search' . Str::camel($column);
+                $methodName = Str::camel('search_' . str_replace('.', '_', $column));
+
                 if (method_exists($this, $methodName)) {
                     $this->{$methodName}($query, $search);
                     continue;
@@ -57,68 +55,119 @@ class Filter
         return $this->builder;
     }
 
+    private function prepareFilter(string $column, mixed $value)
+    {
+        $operator = array_key_exists($column, $this->model->filterOperators)
+            ? $this->model->filterOperators[$column]
+            : '=';
+        $operatorMethod = 'where';
+        $subOperator = null;
+
+        if ($operator === '=') {
+            if (!is_numeric($value) and !is_string($value))
+                throw new \RuntimeException('Неподдерживаемое значение фильтра в поле ' . $column . ' для оператора ' . $operator . '');
+
+            $operatorMethod = 'where';
+        }
+
+        if ($operator === 'in' or $operator === 'not_in') {
+            if (!is_array($value))
+                throw new \RuntimeException('Неподдерживаемое значение фильтра в поле ' . $column . ' для оператора ' . $operator . '');
+
+            $operatorMethod = $operator === 'in' ? 'whereIn' : 'whereNotIn';
+        }
+
+        if ($operator === 'between' or $operator === 'not_between') {
+            if (!is_array($value))
+                throw new \RuntimeException('Неподдерживаемое значение фильтра в поле ' . $column . ' для оператора ' . $operator . '');
+
+            if (!array_key_exists('from', $value) and !array_key_exists('to', $value))
+                throw new \RuntimeException('Для оператора ' . $operator . ' должен быть указан хотя бы один из ключей "from" или "to"');
+
+            $value['from'] = array_key_exists('from', $value)
+                ? $value['from']
+                : null;
+
+            $value['to'] = array_key_exists('to', $value)
+                ? $value['to']
+                : null;
+
+            if ($value['from'] === null and $value['to'] === null)
+                throw new \RuntimeException('Для оператора "between" должен быть хотя бы один из ключей "from" или "to" не должен быть null');
+
+            if ($value['from'] === null or $value['to'] === null) {
+                $operatorMethod = $operator === 'between'
+                    ? 'where'
+                    : 'whereNot';
+                $subOperator = $value['from'] === null ? '<=' : '>=';
+                $value = $value['from'] ?? $value['to'];
+            } else {
+                $operatorMethod = $operator === 'between'
+                    ? 'whereBetween'
+                    : 'whereNotBetween';
+                $value = [$value['from'], $value['to']];
+            }
+        }
+
+        if ($operator === 'like' or $operator === 'not_like') {
+            if (!is_string($value))
+                throw new \RuntimeException('Неподдерживаемое значение фильтра в поле ' . $column . ' для оператора ' . $operator . '');
+
+            $value = '%' . $value . '%';
+            $operatorMethod = $operator === 'like'
+                ? 'whereLike'
+                : 'whereNotLike';
+        }
+
+        return [
+            'method' => $operatorMethod,
+            'value' => $value,
+            'subOperator' => $subOperator,
+        ];
+    }
+
     public function filter(array $filters)
     {
         $this->builder->where(function (Builder $query) use ($filters) {
-            $operatorMethods = [
-                '='             => 'where',
-                'in'            => 'whereIn',
-                'not_in'        => 'whereNotIn',
-                'like'          => 'whereLike',
-                'not_like'      => 'whereNotLike',
-                'between'       => 'whereBetween',
-                'not_between'   => 'whereNotBetween'
-            ];
-
-            foreach ($filters as $filter) {
-                $column = $filter['column'];
-                $operator = array_key_exists('operator', $filter) ? $filter['operator'] : '=';
-                $value = $filter['value'];
-
-                // Если нет такого оператора, пропускаем
-                if (!array_key_exists($operator, $operatorMethods))
-                    throw new \RuntimeException("Оператор $operator не поддерживается");
-
+            foreach ($filters as $column => $value) {
                 // Проверяем, что по этой колонке можно фильтровать
                 if (!in_array($column, $this->model->filterableColumns))
                     throw new \RuntimeException("Поле $column не указано в доступных для фильтрации");
 
                 // Если существует кастомный метод, используем его
-                $methodName = 'filter' . Str::camel($column);
+                $methodName = Str::camel('filter_' . str_replace('.', '_', $column));
                 if (method_exists($this, $methodName)) {
                     $this->{$methodName}($query, $value);
                     continue;
                 }
 
-                // Нормализируем value
-                $operatorMethod = $operatorMethods[$operator];
-                if ($operator === 'like')
-                    $value = '%' . $value . '%';
-
-                if ($operator === 'not_like')
-                    $value = '%' . $value . '%';
-
-                if ($operator === 'between')
-                    $value = [$value['from'], $value['to']];
-
-                if ($operator === 'not_between')
-                    $value = [$value['from'], $value['to']];
+                // Проверяем и нормализируем значение
+                $prepare = $this->prepareFilter($column, $value);
+                $queryMethod = $prepare['method'];
+                $queryValue = $prepare['value'];
+                $querySubOperator = $prepare['subOperator'];
 
                 // Если это связь
                 if (str_contains($column, '.')) {
                     $relation = $this->model->splitRelation($column)['relation'];
                     $column = $this->model->splitRelation($column)['column'];
 
-                    $query->whereHas($relation, function ($query) use ($column, $operatorMethod, $value) {
-                        $query->{$operatorMethod}($column, $value);
+                    $query->whereHas($relation, function ($query) use ($column, $queryMethod, $queryValue, $querySubOperator) {
+                        if ($querySubOperator === null)
+                            $query->{$queryMethod}($column, $queryValue);
+                        else
+                            $query->{$queryMethod}($column, $querySubOperator, $queryValue);
                     });
 
                     continue;
                 }
 
                 // Если это простая колонка
-                if (!str_contains($column, '.') and $this->model->hasColumn($column)) {
-                    $query->{$operatorMethod}($column, $value);
+                if ($this->model->hasColumn($column)) {
+                    if ($querySubOperator === null)
+                        $query->{$queryMethod}($column, $queryValue);
+                    else
+                        $query->{$queryMethod}($column, $querySubOperator, $queryValue);
                     continue;
                 }
             }
@@ -148,12 +197,13 @@ class Filter
 
         // Применияем сортировку
         foreach ($sorts as $column => $direction) {
+            $methodName = Str::camel('sort_' . str_replace('.', '_', $column));
+
             // Проверяем, что по этой колонке можно фильтровать
-            if (!in_array($column, $this->model->sortableColumns))
+            if (!in_array($column, $this->model->sortableColumns) and !method_exists($this, $methodName))
                 throw new \RuntimeException("Поле $column не указано в доступных для сортировки");
 
             // Если существует кастомный метод, используем его
-            $methodName = 'sort' . Str::camel($column);
             if (method_exists($this, $methodName)) {
                 $this->{$methodName}($this->builder, $direction);
                 continue;

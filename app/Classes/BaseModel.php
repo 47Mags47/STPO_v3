@@ -21,6 +21,7 @@ abstract class BaseModel extends Model
     ];
 
     public array $filterableColumns = [];
+    public array $filterOperators = [];
     public array $sortableColumns = ['id', 'created_at', 'updated_at'];
 
     ### SCOPES

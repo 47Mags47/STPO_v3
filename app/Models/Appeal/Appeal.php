@@ -40,6 +40,13 @@ class Appeal extends BaseModel
         'status_id',
     ];
 
+    public array $filterOperators = [
+        'created_at' => 'between',
+        'sender_id' => 'in',
+        'theme_id' => 'in',
+        'status_id' => 'in',
+    ];
+
     public array $sortableColumns = [
         'id',
         'created_at',
