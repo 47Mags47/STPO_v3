@@ -16,7 +16,7 @@ class TransitEquivalentStoreRequest extends FormRequest
     {
         return [
             'category_id'   => ['required', 'exists:'. TransitCategory::class .',id'],
-            'equivalent'    => ['required', 'decimal:0,2'],
+            'equivalent'    => ['required', 'min:0', 'max:500000', 'decimal:0,2'],
             'date_start'    => ['required', 'date'],
             'date_end'      => ['nullable', 'date'],
         ];
