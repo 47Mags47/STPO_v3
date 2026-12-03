@@ -30,6 +30,7 @@ return new class extends Migration
 
             $table->string('name');
             $table->foreignId('group_id')->constrained(ThemeGroup::getTableName());
+            $table->boolean('is_default')->default(false);
 
             $table->timestamps();
         });
