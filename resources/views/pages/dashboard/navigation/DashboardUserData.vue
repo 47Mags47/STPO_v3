@@ -69,9 +69,6 @@ export default {
 
             return full_name
         },
-        avatarUrl() {
-            return this.avatarPreview ?? this.current_user.avatar?.url ?? null
-        },
 
         inputsForm() {
             return [
@@ -110,7 +107,7 @@ export default {
                     name: 'full_name',
                     label: '* Отображаемое имя',
                     value: this.full_name,
-                    disabled: this.formDisabled
+                    readonly: true
                 },
                 {
                     type: 'string',
@@ -175,15 +172,7 @@ export default {
                             class="avatar-upload-ico"
                             type="cloud-upload"
                         />
-                        <img
-                            v-if="avatarUrl !== null"
-                            :src="avatarUrl"
-                        />
-                        <Ico
-                            v-else
-                            class="avatar-mock-ico"
-                            type="circle-user"
-                        />
+                        <img :src="avatarPreview ?? current_user.avatar"/>
                         <input
                             ref="avatarInput"
                             type="file"

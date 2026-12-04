@@ -4,16 +4,19 @@ namespace App\Jobs\SFR\FSD;
 
 use App\Models\SFR\FSD\ResultFile;
 use Illuminate\Bus\Batch;
-use Illuminate\Bus\Batchable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Bus;
 
 class WriteResultFileJob implements ShouldQueue
 {
-    use Queueable, Batchable;
+    use Queueable;
 
-    public $timeout = 60;
+    public $tries = 3;
+
+    public $backoff = 30;
+
+    public $timeout = 300;
 
     const CHUNK_SIZE = 1000;
 
@@ -24,8 +27,10 @@ class WriteResultFileJob implements ShouldQueue
 
     public function handle(): void
     {
+        $this->resultFile->sfrFile->setStatus('reading');
+
         // Получаем переменные
-        $fromFileCursor = openFile($this->resultFile->SFRFile);
+        $fromFileCursor = openFile($this->resultFile->sfrFile);
 
         // Получаем offset'ы
         $offsets = [0];
@@ -52,6 +57,7 @@ class WriteResultFileJob implements ShouldQueue
             ->finally(function (Batch $batch) use ($file) {
                 $file->mergeParts();
                 $file->setStatus('ok');
+                $file->sfrFile->setStatus('ok');
             })
             ->onQueue('SFR-FSD')
             ->dispatch();

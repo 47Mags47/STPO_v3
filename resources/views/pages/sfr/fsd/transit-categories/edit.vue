@@ -19,7 +19,7 @@ export default {
     :action="route('sfr.fsd.transit-categories.update', { transit_category: category.id })"
     :inputs="[
         {
-            type: 'string',
+            type: 'number',
             name: 'wp_category_id',
             label: 'wp ID',
             value: category.wp_category_id

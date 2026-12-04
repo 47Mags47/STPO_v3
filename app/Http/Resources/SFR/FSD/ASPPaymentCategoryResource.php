@@ -18,9 +18,9 @@ class ASPPaymentCategoryResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'sfr_category' => [
-                'id' => $this->SFRCategory->id,
-                'name' => $this->SFRCategory->name,
-                'pay_number' => $this->SFRCategory->pay_number,
+                'id' => $this->sfrCategory->id,
+                'name' => $this->sfrCategory->name,
+                'pay_number' => $this->sfrCategory->pay_number,
             ]
         ];
     }

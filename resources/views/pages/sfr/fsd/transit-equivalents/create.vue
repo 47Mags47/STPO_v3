@@ -27,6 +27,7 @@ export default {
             },
             {
                 type: 'number',
+                step: '0.01',
                 name: 'equivalent',
                 label: 'Сумма',
             },

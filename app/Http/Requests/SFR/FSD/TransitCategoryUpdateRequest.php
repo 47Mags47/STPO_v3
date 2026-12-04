@@ -15,7 +15,7 @@ class TransitCategoryUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'wp_category_id'    => ['required', 'unique:'. TransitCategory::class .',wp_category_id,' . $this->route('transit_category')->id],
+            'wp_category_id'    => ['required', 'integer', 'min:0', 'max:1000000', 'unique:'. TransitCategory::class .',wp_category_id,' . $this->route('transit_category')->id],
             'name'              => ['required', 'string', 'min:1', 'max:255']
         ];
     }

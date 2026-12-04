@@ -42,6 +42,6 @@ class ThemeSeeder extends Seeder
         Theme::firstOrCreate(['group_id' => ThemeGroup::byCode('transport')->id, 'name' => 'WP']);
         Theme::firstOrCreate(['group_id' => ThemeGroup::byCode('transport')->id, 'name' => 'Карта жителя']);
 
-        Theme::firstOrCreate(['group_id' => ThemeGroup::byCode('other')->id,     'name' => 'Моей темы нет в списке']);
+        Theme::firstOrCreate(['group_id' => ThemeGroup::byCode('other')->id,     'name' => 'Моей темы нет в списке', 'is_default' => true]);
     }
 }

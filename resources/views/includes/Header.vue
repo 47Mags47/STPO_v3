@@ -65,15 +65,9 @@ export default {
             </div>
 
             <BlueButton class="user-info-container" v-if="current_user" @click="toDashboard">
-                <img
-                    v-if="current_user.avatar?.url !== null"
-                    :src="current_user.avatar.url"
+                <img :src="current_user.avatar"
                     class="rounded-full h-full aspect-square"
                 />
-                <div v-else class="user-logo">
-                    <Ico type="user" />
-                </div>
-
                 <div class="user-name">
                     <span>{{ current_user?.full_name }}</span>
                 </div>
@@ -121,6 +115,7 @@ export default {
         align-items: center
         gap: 10px
         width: fit-content
+        white-space: nowrap
 
         padding: 7px 10px
         border: 2px solid white

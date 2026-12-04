@@ -30,9 +30,8 @@ class TransitFileController extends Controller
 
     public function store(TransitFileStoreReqouest $request)
     {
-        $transitFile = UploadFile::moveToModel($request->input('file_id'), TransitFile::class, $request->validated());
-
-        ReadTransitFileJob::dispatch($transitFile);
+        $after = fn(TransitFile $transitFile) => new ReadTransitFileJob($transitFile);
+        UploadFile::moveToModel($request->input('file_id'), TransitFile::class, $request->validated(), [$after]);
 
         return redirect()->route('sfr.fsd.transit-files.index')->with('success', 'Запись успешно создана');
     }

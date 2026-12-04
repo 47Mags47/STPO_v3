@@ -18,6 +18,7 @@ class TransitRecipient extends BaseModel
         'date_end',
         'wp_category_id',
         'file_id',
+        'hash'
     ];
 
     protected $casts = [
@@ -30,6 +31,11 @@ class TransitRecipient extends BaseModel
     public function transitFile(): BelongsTo
     {
         return $this->belongsTo(TransitFile::class, 'file_id');
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(TransitCategory::class, 'wp_category_id', 'wp_category_id');
     }
 
     public function equivalent(): HasOneThrough

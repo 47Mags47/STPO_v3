@@ -15,8 +15,9 @@ class ThemeStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'min:1', 'max:255'],
-            'group_id' => ['required', 'exists:' . ThemeGroup::class . ',id']
+            'name'          => ['required', 'string', 'min:1', 'max:255'],
+            'group_id'      => ['required', 'exists:' . ThemeGroup::class . ',id'],
+            'is_default'    => ['nullable', 'boolean']
         ];
     }
 }
