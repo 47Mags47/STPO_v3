@@ -14,16 +14,21 @@ use Illuminate\Support\Facades\Log;
 
 class ReadPaymentFileChunkJob implements ShouldQueue
 {
-    use Queueable, Batchable;
+    use Batchable, Queueable;
 
     public $tries = 3;
+
     public $backoff = 30;
 
-    public $ROW_KEYS = [];
-    public Collection $ASPPaymentCategories;
-    public Collection $financingTypes;
+    public $timeout = 300;
 
     const CSV_SEPARATOR = ';';
+
+    public $ROW_KEYS = [];
+
+    public Collection $ASPPaymentCategories;
+
+    public Collection $financingTypes;
 
     public function __construct(public PaymentFile $paymentFile, public array $lines)
     {
@@ -33,45 +38,45 @@ class ReadPaymentFileChunkJob implements ShouldQueue
     public function handle(): void
     {
         $this->ROW_KEYS = [
-            'LAST_NAME'         => [
+            'LAST_NAME' => [
                 'row_number' => 0,
-                'pattern'       => PATTERNS('LAST_NAME'),
-                'name'          => 'Фамилия',
+                'pattern' => PATTERNS('LAST_NAME'),
+                'name' => 'Фамилия',
             ],
-            'FIRST_NAME'        => [
+            'FIRST_NAME' => [
                 'row_number' => 1,
-                'pattern'       => PATTERNS('FIRST_NAME'),
-                'name'          => 'Имя',
+                'pattern' => PATTERNS('FIRST_NAME'),
+                'name' => 'Имя',
             ],
-            'MIDDLE_NAME'       => [
+            'MIDDLE_NAME' => [
                 'row_number' => 2,
-                'pattern'       => PATTERNS('MIDDLE_NAME'),
-                'name'          => 'Отчество',
+                'pattern' => PATTERNS('MIDDLE_NAME'),
+                'name' => 'Отчество',
             ],
-            'DATE_ROJD'         => [
+            'DATE_ROJD' => [
                 'row_number' => 3,
-                'pattern'       => PATTERNS('DOT_DATE'),
-                'name'          => 'Дата рождения',
+                'pattern' => PATTERNS('DOT_DATE'),
+                'name' => 'Дата рождения',
             ],
-            'SNILS'             => [
+            'SNILS' => [
                 'row_number' => 4,
-                'pattern'       => PATTERNS('SNILS'),
-                'name'          => 'СНИЛС',
+                'pattern' => PATTERNS('SNILS'),
+                'name' => 'СНИЛС',
             ],
-            'AMOUNT'            => [
+            'AMOUNT' => [
                 'row_number' => 5,
-                'pattern'       => PATTERNS('FLOAT'),
-                'name'          => 'Сумма',
+                'pattern' => PATTERNS('FLOAT'),
+                'name' => 'Сумма',
             ],
-            'ASP_CATEGORY'      => [
+            'ASP_CATEGORY' => [
                 'row_number' => 6,
-                'pattern'       => '.*',
-                'name'          => 'Выплата',
+                'pattern' => '.*',
+                'name' => 'Выплата',
             ],
-            'FINANCING_TYPE'    => [
+            'FINANCING_TYPE' => [
                 'row_number' => 7,
-                'pattern'       => '.*',
-                'name'          => 'Тип финансирования',
+                'pattern' => '.*',
+                'name' => 'Тип финансирования',
             ],
             // 'PKU'            => [ // HACK расскоментировать в новой версии
             //     'row_number' => 8,
@@ -79,8 +84,8 @@ class ReadPaymentFileChunkJob implements ShouldQueue
             //     'name'          => 'ПКУ',
             // ],
         ];
-        $this->ASPPaymentCategories = ASPPaymentCategory::get(['id', 'name'])->groupBy('name')->map(fn($value) => $value[0]);
-        $this->financingTypes = FinancingType::get(['id', 'asp_name'])->groupBy('asp_name')->map(fn($value) => $value[0]);
+        $this->ASPPaymentCategories = ASPPaymentCategory::get(['id', 'name'])->groupBy('name')->map(fn ($value) => $value[0]);
+        $this->financingTypes = FinancingType::get(['id', 'asp_name'])->groupBy('asp_name')->map(fn ($value) => $value[0]);
 
         $errors = [];
         $batches = [];
@@ -93,20 +98,21 @@ class ReadPaymentFileChunkJob implements ShouldQueue
             $check_errors = $this->checkRow($row, $line);
             if (count($check_errors) > 0) {
                 $errors = array_merge($errors, $check_errors);
+
                 continue;
             }
 
             $data = [
-                'last_name'                 => $row[$this->ROW_KEYS['LAST_NAME']['row_number']],
-                'first_name'                => $row[$this->ROW_KEYS['FIRST_NAME']['row_number']],
-                'middle_name'               => $row[$this->ROW_KEYS['MIDDLE_NAME']['row_number']],
-                'SNILS'                     => $row[$this->ROW_KEYS['SNILS']['row_number']],
-                'amount'                    => $row[$this->ROW_KEYS['AMOUNT']['row_number']],
+                'last_name' => $row[$this->ROW_KEYS['LAST_NAME']['row_number']],
+                'first_name' => $row[$this->ROW_KEYS['FIRST_NAME']['row_number']],
+                'middle_name' => $row[$this->ROW_KEYS['MIDDLE_NAME']['row_number']],
+                'SNILS' => $row[$this->ROW_KEYS['SNILS']['row_number']],
+                'amount' => $row[$this->ROW_KEYS['AMOUNT']['row_number']],
                 // 'PKU'                       => $row[$this->ROW_KEYS['PKU']['row_number']], // HACK расскоментировать в новой версии
-                'file_in_date'              => $this->paymentFile->in_date,
+                'file_in_date' => $this->paymentFile->in_date,
 
-                'asp_payment_category_id'   => $this->ASPPaymentCategories[$row[$this->ROW_KEYS['ASP_CATEGORY']['row_number']]]->id,
-                'financing_type_id'         => $this->financingTypes[$row[$this->ROW_KEYS['FINANCING_TYPE']['row_number']]]->id,
+                'asp_payment_category_id' => $this->ASPPaymentCategories[$row[$this->ROW_KEYS['ASP_CATEGORY']['row_number']]]->id,
+                'financing_type_id' => $this->financingTypes[$row[$this->ROW_KEYS['FINANCING_TYPE']['row_number']]]->id,
             ];
 
             $data['hash'] = hash('sha256', implode('|', $data));
@@ -121,7 +127,7 @@ class ReadPaymentFileChunkJob implements ShouldQueue
         $duplicate_hashes = Payment::whereIn('hash', $hashes)->pluck('hash');
 
         foreach ($duplicate_hashes as $hash) {
-            $errors[] = 'Попытка вставить дубликат записи: ' . $batches[$hash]['line'];
+            $errors[] = 'Попытка вставить дубликат записи: '.$batches[$hash]['line'];
             Log::driver('check')->info('Попытка вставить дубликат записи', [
                 'line' => $batches[$hash]['line'],
                 'in_date' => $batches[$hash]['file_in_date']->format('Y-m-d'),
@@ -130,11 +136,13 @@ class ReadPaymentFileChunkJob implements ShouldQueue
             ]);
             // unset($batches[$hash]);
         }
-        if (count($errors) > 0)
+        if (count($errors) > 0) {
             $this->paymentFile->addErrors($errors);
+        }
 
         $batches = array_map(function ($batch) {
             unset($batch['line']);
+
             return $batch;
         }, $batches);
 
@@ -146,25 +154,29 @@ class ReadPaymentFileChunkJob implements ShouldQueue
         $errors = [];
 
         if (count($row) != count($this->ROW_KEYS)) {
-            $errors[] = 'Неверное количество полей в строке: ' . $line;
+            $errors[] = 'Неверное количество полей в строке: '.$line;
+
             return $errors;
         }
 
         // Проверка полей
         foreach ($this->ROW_KEYS as $key) {
-            if (!preg_match('/^' . $key['pattern'] . '$/u', $row[$key['row_number']]))
-                $errors[] = 'Поле "' . $key['name'] . '" не соответсвует формату в строке: ' . $line;
+            if (! preg_match('/^'.$key['pattern'].'$/u', $row[$key['row_number']])) {
+                $errors[] = 'Поле "'.$key['name'].'" не соответсвует формату в строке: '.$line;
+            }
         }
 
         // Проверка категории АСП
         $ASPCategoryRow = $row[$this->ROW_KEYS['ASP_CATEGORY']['row_number']];
-        if (!$this->ASPPaymentCategories->has($ASPCategoryRow) or mb_strlen(trim($row[$this->ROW_KEYS['ASP_CATEGORY']['row_number']])) === 0)
-            $errors[] = 'Не найдена категория выплаты "' . $ASPCategoryRow . '" в строке: ' . $line;
+        if (! $this->ASPPaymentCategories->has($ASPCategoryRow) or mb_strlen(trim($row[$this->ROW_KEYS['ASP_CATEGORY']['row_number']])) === 0) {
+            $errors[] = 'Не найдена категория выплаты "'.$ASPCategoryRow.'" в строке: '.$line;
+        }
 
         // Проверка источника финансирования
         $financingTypeRow = $row[$this->ROW_KEYS['FINANCING_TYPE']['row_number']];
-        if (!$this->financingTypes->has($financingTypeRow) or mb_strlen(trim($row[$this->ROW_KEYS['FINANCING_TYPE']['row_number']])) === 0)
-            $errors[] = 'Не найден источник финансирования "' . $financingTypeRow . '" в строке: ' . $line;
+        if (! $this->financingTypes->has($financingTypeRow) or mb_strlen(trim($row[$this->ROW_KEYS['FINANCING_TYPE']['row_number']])) === 0) {
+            $errors[] = 'Не найден источник финансирования "'.$financingTypeRow.'" в строке: '.$line;
+        }
 
         return $errors;
     }

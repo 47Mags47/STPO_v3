@@ -3,8 +3,10 @@
 namespace App\Models\SFR\FSD;
 
 use App\Classes\FileModel;
+use App\Models\Administrate\Division;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
@@ -40,21 +42,15 @@ class PaymentFile extends FileModel
 
     ### Методы
     ##################################################
-    public static function checkExist(string $origin_name, ?int $type_id = null, ?string $in_date = null){
-        $query = self::query();
-        $query->whereHas('file', fn($query) => $query->where('origin_name', $origin_name));
-
-        if($type_id !== null)
-            $query->where('type_id', $type_id);
-
-        if($in_date !== null)
-            $query->where('in_date', $in_date);
-
-        return $query->count() > 0;
-    }
+    //
 
     ### Связи
     ##################################################
+    public function division(): BelongsTo
+    {
+        return $this->belongsTo(Division::class, 'division_id');
+    }
+
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class, 'file_id');

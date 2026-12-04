@@ -50,7 +50,7 @@ class SFRPaymentCategoryController extends Controller
 
     public function destroy(SFRPaymentCategory $sfrPaymentCategory)
     {
-        if($sfrPaymentCategory->ASPPaymentCategories()->exists())
+        if($sfrPaymentCategory->aspPaymentCategories()->exists())
             return redirect()->back()->with('error', 'Запись не может быть удалена, так как есть связанные категории АСП');
 
         $sfrPaymentCategory->delete();

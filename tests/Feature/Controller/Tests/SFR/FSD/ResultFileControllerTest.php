@@ -40,7 +40,7 @@ class ResultFileControllerTest extends RESTControllerTestCase
     public function modifyRouteParams(?array $params = [], ?Model $record = null): array
     {
         $params['SFRFile'] = $record !== null
-            ? $record->SFRFile->id
+            ? $record->sfrFile->id
             : SFRFile::randomOrCreate(['file_id' => UploadFile::emptyFile()->file_id]);
 
         return $params;

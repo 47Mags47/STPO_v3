@@ -22,7 +22,7 @@ class ASPPaymentCategory extends BaseModel
 
     ### Связи
     ##################################################
-    public function SFRCategory(): BelongsTo
+    public function sfrCategory(): BelongsTo
     {
         return $this->belongsTo(SFRPaymentCategory::class, 'sfr_payment_category_id');
     }

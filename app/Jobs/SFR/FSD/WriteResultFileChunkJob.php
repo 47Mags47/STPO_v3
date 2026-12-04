@@ -16,11 +16,25 @@ use Illuminate\Support\Carbon;
 
 class WriteResultFileChunkJob implements ShouldQueue
 {
-    use Queueable, Batchable;
+    use Batchable, Queueable;
 
-    private $fromFileCursor;
-    private $toFileCursor;
-    private int $defaultEquivalent;
+    public $tries = 3;
+
+    public $backoff = 30;
+
+    public $timeout = 300;
+
+    /**
+     * @var resource|null
+     */
+    private $fromFileCursor = null;
+
+    /**
+     * @var resource|null
+     */
+    private $toFileCursor = null;
+
+    private ?TransitCategory $defaultCategory = null;
 
     public function __construct(
         private ResultFile $resultFile,
@@ -31,15 +45,12 @@ class WriteResultFileChunkJob implements ShouldQueue
 
     public function handle(): void
     {
-        $this->defaultEquivalent = TransitCategory::query()
+        $this->defaultCategory = TransitCategory::query()
             ->whereNull('wp_category_id')
-            ->with('equivalent')
-            ->first()
-            ?->equivalent
-            ?->equivalent ?? 0.00;
+            ->first();
 
         $cp866LetterO = mb_convert_encoding('О', 'CP-866', 'UTF-8');
-        $this->fromFileCursor = openFile($this->resultFile->SFRFile);
+        $this->fromFileCursor = openFile($this->resultFile->sfrFile);
         $this->toFileCursor = openFile($this->filePart, 'wb');
 
         fseek($this->fromFileCursor, $this->offset);
@@ -52,8 +63,9 @@ class WriteResultFileChunkJob implements ShouldQueue
             $linesRead++;
 
             // Проверяем формат строки
-            if ($rawLine[0] !== $cp866LetterO)
+            if ($rawLine[0] !== $cp866LetterO) {
                 continue;
+            }
 
             $rawLine = mb_convert_encoding($rawLine, 'UTF-8', 'CP-866');
 
@@ -61,6 +73,7 @@ class WriteResultFileChunkJob implements ShouldQueue
             $person = $this->getPerson($rawLine);
             if (count($person['errors']) > 0) {
                 $errors = array_merge($errors, $person['errors']);
+
                 continue;
             }
 
@@ -80,18 +93,21 @@ class WriteResultFileChunkJob implements ShouldQueue
             fwrite($this->toFileCursor, $rawLine);
 
             // Проверяем формат строки
-            if ($rawLine[0] !== $cp866LetterO)
+            if ($rawLine[0] !== $cp866LetterO) {
                 continue;
+            }
 
             // Получаем снилс
             $rawLine = mb_convert_encoding($rawLine, 'UTF-8', 'CP-866');
             $snils = mb_substr($rawLine, 1, 14);
-            if (!preg_match("/^[0-9]{3}-[0-9]{3}-[0-9]{3} [0-9]{2}$/", $snils))
+            if (! preg_match('/^[0-9]{3}-[0-9]{3}-[0-9]{3} [0-9]{2}$/', $snils)) {
                 continue;
+            }
 
             // Проверяем наличие снилса в массиве
-            if (!array_key_exists($snils, $persons))
+            if (! array_key_exists($snils, $persons)) {
                 continue;
+            }
 
             // Пишем выплаты
             foreach ($persons[$snils]['payments'] as $payment) {
@@ -103,7 +119,7 @@ class WriteResultFileChunkJob implements ShouldQueue
                 $monthStart = $month->copy()->startOfMonth();
 
                 $monthTransits = collect($persons[$snils]['transits'])->filter(
-                    fn($transit) => $transit->date_start <= $monthStart && $transit->date_end >= $monthStart
+                    fn ($transit) => $transit->date_start <= $monthStart && $transit->date_end >= $monthStart
                 );
 
                 foreach ($monthTransits as $transit) {
@@ -119,18 +135,19 @@ class WriteResultFileChunkJob implements ShouldQueue
 
     private function getDBData(array $persons): array
     {
-        if (empty($persons))
+        if (empty($persons)) {
             return array_merge($persons, [
                 'payments' => [],
-                'transits' => []
+                'transits' => [],
             ]);
+        }
 
         $snilsList = array_unique(array_column($persons, 'SNILS'));
         $minStart = min(array_column($persons, 'period_start'));
         $maxEnd = max(array_column($persons, 'period_end'));
 
         $payments = Payment::query()
-            ->with(['paymentFile', 'ASPPaymentCategory.SFRCategory', 'financingType'])
+            ->with(['paymentFile', 'aspPaymentCategory.sfrCategory', 'financingType'])
             ->whereIn('SNILS', $snilsList)
             ->whereBetween('file_in_date', [$minStart, $maxEnd])
             ->orderBy('file_in_date')
@@ -138,11 +155,11 @@ class WriteResultFileChunkJob implements ShouldQueue
             ->get()
             ->groupBy('SNILS')
             ->map(function (Collection $payments, string $snils) use ($persons) {
-                $payments = $payments->filter(fn($payment) => $payment->file_in_date->between($persons[$snils]['period_start'], $persons[$snils]['period_end']));
+                $payments = $payments->filter(fn ($payment) => $payment->file_in_date->between($persons[$snils]['period_start'], $persons[$snils]['period_end']));
                 $payments = $payments->groupBy([
                     'file_in_date',
                     'financingType.sfr_fsd_code',
-                    'ASPPaymentCategory.SFRCategory.pay_number'
+                    'aspPaymentCategory.sfrCategory.pay_number',
                 ]);
 
                 $data = [$snils => []];
@@ -158,7 +175,7 @@ class WriteResultFileChunkJob implements ShouldQueue
                                     'end_of_month' => $in_date_carbon->endOfMonth()->format('Y/m/d'),
                                     'SFR_code' => $SFR_code,
                                     'pay_number' => $pay_number,
-                                    'amount' => ($data[$snils]['amount'] ?? 0) + $payment->amount
+                                    'amount' => ($data[$snils]['amount'] ?? 0) + $payment->amount,
                                 ];
                             }
                         }
@@ -193,30 +210,30 @@ class WriteResultFileChunkJob implements ShouldQueue
         // Читаем и проверяем необходимые данные
         $birth_string = mb_substr($rawLine, 150, 10);
         $birth = Carbon::make($birth_string);
-        if ($birth === null)
-            $errors[] = 'Не удалось считать дату рождения: ' . $birth_string;
-
+        if ($birth === null) {
+            $errors[] = 'Не удалось считать дату рождения: '.$birth_string;
+        }
 
         $period_start_string = mb_substr($rawLine, 1184, 10);
         $periodStart = Carbon::make($period_start_string);
         if ($periodStart === null) {
-            $errors[] = 'Не удалось считать дату начала периода: ' . $period_start_string;
-        } else
+            $errors[] = 'Не удалось считать дату начала периода: '.$period_start_string;
+        } else {
             $periodStart = $periodStart->startOfMonth();
-
+        }
 
         $period_end_string = mb_substr($rawLine, 1194, 10);
         $periodEnd = Carbon::make($period_end_string);
         if ($periodEnd === null) {
-            $errors[] = 'Не удалось считать дату конца периода: ' . $period_end_string;
-        } else
+            $errors[] = 'Не удалось считать дату конца периода: '.$period_end_string;
+        } else {
             $periodEnd = $periodEnd->endOfMonth();
-
+        }
 
         $snils = mb_substr($rawLine, 1, 14);
-        if (!preg_match("/^[0-9]{3}-[0-9]{3}-[0-9]{3} [0-9]{2}$/", $snils))
-            $errors[] = 'СНИЛС не соответствует формату: ' . mb_substr($rawLine, 1, 14);
-
+        if (! preg_match('/^[0-9]{3}-[0-9]{3}-[0-9]{3} [0-9]{2}$/', $snils)) {
+            $errors[] = 'СНИЛС не соответствует формату: '.mb_substr($rawLine, 1, 14);
+        }
 
         $person = [
             'birth' => $birth,
@@ -233,14 +250,14 @@ class WriteResultFileChunkJob implements ShouldQueue
     {
         foreach ($payments as $payment) {
             $line =
-                'М' .
-                $payment['in_date'] .
-                $payment['pay_number'] .
-                mb_str_pad($payment['SFR_code'], 4) .
-                mb_str_pad(number_format(0.00, 2, '.', ''), 10, '0', STR_PAD_LEFT) .
-                mb_str_pad(number_format($payment['amount'], 2, '.', ''), 10, '0', STR_PAD_LEFT) .
-                $payment['start_of_month'] .
-                $payment['end_of_month'] .
+                'М'.
+                $payment['in_date'].
+                $payment['pay_number'].
+                mb_str_pad($payment['SFR_code'], 4).
+                mb_str_pad(number_format(0.00, 2, '.', ''), 10, '0', STR_PAD_LEFT).
+                mb_str_pad(number_format($payment['amount'], 2, '.', ''), 10, '0', STR_PAD_LEFT).
+                $payment['start_of_month'].
+                $payment['end_of_month'].
                 "\n";
 
             fwrite($this->toFileCursor, mb_convert_encoding($line, 'CP-866', 'UTF-8'));
@@ -251,15 +268,17 @@ class WriteResultFileChunkJob implements ShouldQueue
     {
         $isAdult = $birth->diff($month)->y >= 18;
 
+        $defaultEquivalent = $this->defaultCategory?->equivalentAt($month)?->equivalent ?? 0.00;
+
         $line =
-            'М' .
-            $month->startOfMonth()->format('Y/m/d') .
-            '3' .
-            'ДЭР ' .
-            mb_str_pad(number_format($isAdult ? $this->defaultEquivalent : 00.00, 2, '.', ''), 10, '0', STR_PAD_LEFT) .
-            mb_str_pad(number_format(00.00, 2, '.', ''), 10, '0', STR_PAD_LEFT) .
-            $month->startOfMonth()->format('Y/m/d') .
-            $month->endOfMonth()->format('Y/m/d') .
+            'М'.
+            $month->startOfMonth()->format('Y/m/d').
+            '3'.
+            'ДЭР '.
+            mb_str_pad(number_format($isAdult ? $defaultEquivalent : 00.00, 2, '.', ''), 10, '0', STR_PAD_LEFT).
+            mb_str_pad(number_format(00.00, 2, '.', ''), 10, '0', STR_PAD_LEFT).
+            $month->startOfMonth()->format('Y/m/d').
+            $month->endOfMonth()->format('Y/m/d').
             "\n";
 
         fwrite($this->toFileCursor, mb_convert_encoding($line, 'CP-866', 'UTF-8'));
@@ -268,14 +287,14 @@ class WriteResultFileChunkJob implements ShouldQueue
     public function writeTransit($month, $transit)
     {
         $line =
-            'М' .
-            $month->startOfMonth()->format('Y/m/d') .
-            '3' .
-            'ДЭР ' .
-            mb_str_pad(number_format($transit->equivalent->equivalent, 2, '.', ''), 10, '0', STR_PAD_LEFT) .
-            mb_str_pad(number_format(00.00, 2, '.', ''), 10, '0', STR_PAD_LEFT) .
-            $month->startOfMonth()->format('Y/m/d') .
-            $month->endOfMonth()->format('Y/m/d') .
+            'М'.
+            $month->startOfMonth()->format('Y/m/d').
+            '3'.
+            'ДЭР '.
+            mb_str_pad(number_format($transit->equivalent->equivalent, 2, '.', ''), 10, '0', STR_PAD_LEFT).
+            mb_str_pad(number_format(00.00, 2, '.', ''), 10, '0', STR_PAD_LEFT).
+            $month->startOfMonth()->format('Y/m/d').
+            $month->endOfMonth()->format('Y/m/d').
             "\n";
 
         fwrite($this->toFileCursor, mb_convert_encoding($line, 'CP-866', 'UTF-8'));

@@ -9,7 +9,7 @@ use App\Models\SFR\FSD\ASPPaymentCategory;
 use App\Models\SFR\FSD\SFRPaymentCategory;
 use Inertia\Inertia;
 
-class ASPCategoryController extends Controller
+class ASPPaymentCategoryController extends Controller
 {
     public function __construct()
     {
