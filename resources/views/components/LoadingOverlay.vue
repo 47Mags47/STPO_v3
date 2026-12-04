@@ -1,4 +1,5 @@
 <script>
+import { watch } from 'vue';
 import { router } from '@inertiajs/vue3';
 import { httpLoading } from '@/helpers/http';
 import Ico from './Ico.vue';
@@ -71,27 +72,24 @@ export default {
                 this.stopTimer()
             });
         } else {
-            httpLoading.onStart = () => {
-                this.isLoading = true;
-                this.startTimer()
-            };
-
-            httpLoading.onFinish = () => {
-                this.isLoading = false;
-                this.stopTimer()
-            };
+            this.unwatchHttpLoading = watch(
+                () => httpLoading.isLoading.value,
+                (isLoading) => {
+                    if (isLoading)
+                        this.startTimer();
+                    else
+                        this.stopTimer();
+                },
+                { immediate: true }
+            );
         }
     },
 
     unmounted() {
         this.unsubscribeStart?.();
         this.unsubscribeFinish?.();
+        this.unwatchHttpLoading?.();
         clearInterval(this.timerInterval);
-
-        if (!this.isGlobal) {
-            httpLoading.onStart = null;
-            httpLoading.onFinish = null;
-        }
     },
 };
 </script>
