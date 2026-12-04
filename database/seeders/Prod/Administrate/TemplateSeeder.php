@@ -19,6 +19,7 @@ class TemplateSeeder extends Seeder
             'description' => 'Файл выгрузки выплаты в банк Альфа-Банк',
         ],
         \App\Writers\Payment\KuzBizBankWriter::class => [
+            'file' => 'Raport_KuzBizBank.blade.php',
             'description' => 'Файл выгрузки выплаты в банк Кузбассбизнесбанк',
         ],
         \App\Writers\Payment\LevoberegBankWriter::class => [
