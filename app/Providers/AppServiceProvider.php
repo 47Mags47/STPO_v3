@@ -3,10 +3,12 @@
 namespace App\Providers;
 
 use App\Classes\AllResourceRegistrar;
+use App\Classes\BaseValidator;
 use App\Models\Base\User;
 use Illuminate\Routing\PendingResourceRegistration;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Validator as ValidatorFacade;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -37,12 +39,18 @@ class AppServiceProvider extends ServiceProvider
             );
         });
 
-
         ### GATES
         ##################################################
         Gate::define('manage-veteran-accesses', function (User $user) {
             // Право назначать права для работы с модулем "Ветеран труда" другим пользователям
             return $user->hasPermission('veteran_admin');
+        });
+
+        ### Переопределения
+        ##################################################
+        // Валидация
+        ValidatorFacade::resolver(function ($translator, $data, $rules, $messages, $customAttributes) {
+            return new BaseValidator($translator, $data, $rules, $messages, $customAttributes);
         });
     }
 }
