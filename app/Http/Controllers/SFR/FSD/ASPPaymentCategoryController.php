@@ -26,7 +26,7 @@ class ASPPaymentCategoryController extends Controller
     public function create()
     {
         return Inertia::render('sfr/fsd/asp-payment-categories/create', [
-            'sfr_categories' => fn() => SFRPaymentCategory::getResource(order: 'name'),
+            'sfr_categories' => fn() => SFRPaymentCategory::getResource(sort: 'name'),
         ]);
     }
 
@@ -41,7 +41,7 @@ class ASPPaymentCategoryController extends Controller
     {
         return Inertia::render('sfr/fsd/asp-payment-categories/edit', [
             'category' => fn() => $aspPaymentCategory->toResource(),
-            'sfr_categories' => fn() => SFRPaymentCategory::getResource(order: 'name'),
+            'sfr_categories' => fn() => SFRPaymentCategory::getResource(sort: 'name'),
         ]);
     }
 

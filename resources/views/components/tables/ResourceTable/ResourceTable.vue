@@ -7,8 +7,12 @@ import ResourceTableToolbarRight from './components/ResourceTableToolbarRight.vu
 import ResourceTableFilters from './components/ResourceTableFilters.vue';
 import ResourceTableBody from './components/ResourceTableBody.vue';
 import ResourceTableHead from './components/ResourceTableHead.vue';
+import LoadingOverlay from '../../LoadingOverlay.vue';
+import { useResourceTableStore } from '@stores';
+import { http } from '../../../../js/helpers/http.js';
 
 export default {
+    inheritAttrs: false,
     components: {
         Table,
         ResourceTableToolbarLeft,
@@ -16,6 +20,7 @@ export default {
         ResourceTableFilters,
         ResourceTableBody,
         ResourceTableHead,
+        LoadingOverlay,
 
         Paginator:                    defineAsyncComponent(() => import("../../paginations/TablePaginator.vue")),
     },
@@ -24,7 +29,11 @@ export default {
         // DEFAULT
         id: {
             type: String,
-            default: null
+            default: `resource-table:${window.location.pathname}`
+        },
+        url: {
+            type: String,
+            default: window.location.pathname
         },
 
         // BUTTONS
@@ -94,11 +103,15 @@ export default {
         },
         data: {
             type: Array,
-            default: () => []
+            default: null
         },
         meta: {
             type: Object,
             default: () => ({ current_page: 1, last_page: 1 })
+        },
+        links: {
+            type: Object,
+            default: () => ({})
         },
         filters: {
             type: Array,
@@ -126,87 +139,109 @@ export default {
 
     data() {
         return {
-            filtersStorageKey: typeof window !== 'undefined'
-                ? `resource-table-filters:${window.location.pathname}`
-                : 'resource-table-filters:',
-            cachedFilters: {}
-        }
-    },
-
-    methods: {
-        cachedFiltersChangeHandler(v) {
-            this.cachedFilters = v
+            resourceTableStore: useResourceTableStore(),
         }
     },
 
     computed: {
         tableHeadValues() {
-            let values = []
+            let headValues = []
 
-            this.columns.forEach(column => {
-                values.push({
-                    title: column.title,
-                    sortName: column.hasSort ? (column.dataIndex ?? column.sortName) : null,
-                    isFiltered: column.filterName
-                        ? Object.entries(this.cachedFilters.urlParams ?? {}).some(
-                            ([key, value]) =>
-                                key.startsWith(`filters[${column.filterName}]`) && value !== ''
-                        )
-                        : false
+            const filters = this.resourceTableStore.getFilters(this.id)
+
+            this.columns.forEach(col => {
+                headValues.push({
+                    hasFilter:  col.filterName && filters[col.filterName] ? true : false,
+                    hasSort:    col.hasSort ? true : false,
+                    sortName:   col.hasSort ? col.sortName ?? col.dataIndex : null,
+                    title:      col.title,
                 })
             })
 
-            // Actions
-            values.push(...[
-                this.hasShowButton,
-                this.hasEditButton,
-                this.hasDeleteButton,
-            ].filter(Boolean).map(() => ({
-                title: '',
-                isFiltered: false
-            })))
+            return headValues
+        },
 
-            // RowLinks
-            values.push(...Array.from(
-                { length: this.rowLinks.length },
-                () => ({ title: '', isFiltered: false })
-            ))
-
-            return values
+        table() {
+            return  {
+                data:  this.resourceTableStore.getData(this.id),
+                meta:  this.resourceTableStore.getMeta(this.id),
+                links: this.resourceTableStore.getLinks(this.id),
+            }
         }
     },
 
+    methods: {
+        initData() {
+            if (this.data === null) {
+                http
+                .get(this.url)
+                    .then(function(response){
+                        this.resourceTableStore.setData(this.id, response.data.data)
+                        this.resourceTableStore.setMeta(this.id, response.data.meta)
+                        this.resourceTableStore.setLinks(this.id, response.data.links)
+                    }.bind(this))
+            }
+            else {
+                this.resourceTableStore.setData(this.id,  this.data)
+                this.resourceTableStore.setMeta(this.id,  this.meta)
+                this.resourceTableStore.setLinks(this.id, this.links)
+            }
+        },
+
+        subscribeChannels() {
+            this.channels.forEach(channel => {
+                if (channel.enabled === false)
+                    return;
+
+                if (!channel.name || !channel.event || !channel.onEvent) {
+                    console.error('Неверная конфигурация Echo-канала:', channel);
+                    return;
+                }
+
+                const echoChannel = channel.private
+                    ? Echo.private(channel.name)
+                    : Echo.channel(channel.name);
+
+                echoChannel.listen(channel.event, channel.onEvent);
+            });
+        },
+
+        unsubscribeChannels() {
+            this.channels.forEach(channel => {
+                if (channel.private) {
+                    Echo.leave(channel.name);
+                } else {
+                    Echo.leave(channel.name);
+                }
+            });
+        },
+    },
+
+    watch: {
+        data: {
+            handler(val) {
+                this.initData()
+            },
+            deep: true
+        }
+    },
+
+    created() {
+        this.resourceTableStore.create(this.id)
+        this.initData()
+    },
+
     async mounted() {
-        this.channels.forEach(function(channel){
-            if(typeof channel !== 'object'){
-                console.error('Неверный формат канала');
-                return;
-            }
-
-            if(channel.name === undefined){
-                console.error('Не задан name канала')
-                return
-            }
-
-            if(channel.event === undefined){
-                console.error('Не задан event канала')
-                return
-            }
-
-            if(channel.onEvent === undefined){
-                console.error('Не задан onEvent канала')
-                return
-            }
-
-            Echo.channel(channel.name)
-                .listen(channel.event, channel.onEvent)
-        })
+        this.subscribeChannels();
+    },
+    beforeUnmount() {
+        this.unsubscribeChannels();
     },
 }
 </script>
 
 <template>
-    <Table class="resource-table">
+    <Table v-bind="$attrs" class="resource-table">
         <!-- HEADER -->
         <template #toolbar-left>
             <slot name="toolbar-left" />
@@ -217,8 +252,8 @@ export default {
             />
         </template>
 
-        <template v-if="meta.last_page > 1" #paginator-top>
-            <Paginator v-bind="meta" />
+        <template v-if="table.meta.last_page > 1" #paginator-top>
+            <Paginator v-bind="table.meta" />
         </template>
 
         <template #toolbar-right>
@@ -232,10 +267,8 @@ export default {
 
         <template v-if="filters.length > 0" #filters>
             <ResourceTableFilters
+                :id
                 :filters
-                :filters-storage-key
-                :cached-filters
-                :on-cached-filters-change="cachedFiltersChangeHandler"
             />
         </template>
 
@@ -243,20 +276,25 @@ export default {
         <template #colgroup>
             <col v-for="column in columns"  :width="column.width ?? 'auto'"/>
 
-            <col v-if="hasDeleteButton  && data.length > 0" width="60px" />
-            <col v-if="hasShowButton    && data.length > 0" width="60px" />
-            <col v-if="hasEditButton    && data.length > 0" width="60px" />
+            <col v-if="hasDeleteButton  && table.data.length > 0" width="60px" />
+            <col v-if="hasShowButton    && table.data.length > 0" width="60px" />
+            <col v-if="hasEditButton    && table.data.length > 0" width="60px" />
 
             <col v-for="link in rowLinks"   :width="link.width ?? '60px'"/>
         </template>
 
-        <template v-if="data.length > 0" #thead>
-            <ResourceTableHead :table-head-values />
+        <template v-if="table.data.length > 0" #thead>
+            <ResourceTableHead
+                :id
+                :table-head-values
+            />
         </template>
 
         <template #tbody>
+            <LoadingOverlay :request-id="id"/>
             <ResourceTableBody
-                :data
+                :id
+                :data="table.data"
                 :columns
                 :row-links
                 :row-classes
@@ -271,8 +309,8 @@ export default {
         </template>
 
         <!-- FOOTER -->
-        <template v-if="meta.last_page > 1" #paginator-bottom>
-            <Paginator v-bind="meta" />
+        <template v-if="table.meta.last_page > 1" #paginator-bottom>
+            <Paginator v-bind="table.meta" />
         </template>
     </Table>
 </template>

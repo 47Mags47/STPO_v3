@@ -8,6 +8,7 @@ import EditButton from '../../buttons/EditButton.vue';
 import Ico from '../../../Ico.vue';
 import { h } from 'vue';
 
+
 export default {
     components: {
         RowLink,
@@ -16,6 +17,11 @@ export default {
         Ico,
     },
     props: {
+        // DEFAULT
+        id: {
+            type: String,
+            default: `resource-table:${window.location.pathname}`
+        },
         data: {
             type: Array,
             default: () => []
@@ -136,7 +142,7 @@ export default {
                 return returned
             }
         },
-    }
+    },
 };
 </script>
 

@@ -13,7 +13,8 @@ export default {
         Label,
         FormItem,
         DateInputBetween,
-        PopupWrapper, DateInputPopup
+        PopupWrapper,
+        DateInputPopup
     },
     props: {
         isRange: {
@@ -142,30 +143,29 @@ export default {
         },
         dayClickHandler(e, date) {
             if (this.isRange) {
-                if (this.isFirstClick) {
-                    this.selectedDateFrom = date
-                    this.selectedDateTo   = null
+                if (!this.selectedDateFrom || this.selectedDateTo) {
+                    this.selectedDateFrom = date;
+                    this.selectedDateTo = null;
+                } else {
+                    this.selectedDateTo = date;
                 }
-                else
-                    this.selectedDateTo   = date
 
-                const dateNotNull = this.selectedDateFrom?.isValid && this.selectedDateTo?.isValid
+                if (this.selectedDateFrom > this.selectedDateTo && this.selectedDateTo) {
+                    [this.selectedDateFrom, this.selectedDateTo] = [
+                        this.selectedDateTo,
+                        this.selectedDateFrom
+                    ];
+                }
 
-                if (dateNotNull && this.selectedDateFrom > this.selectedDateTo)
-                    [this.selectedDateFrom, this.selectedDateTo] = [this.selectedDateTo, this.selectedDateFrom]
+                this.changeDateFromHandler(e, this.selectedDateFrom);
+                this.changeDateToHandler(e, this.selectedDateTo);
 
-                this.changeDateFromHandler(e, this.selectedDateFrom)
-                this.changeDateToHandler(e, this.selectedDateTo)
-
-                this.isFirstClick = !this.isFirstClick
-
-                if (this.isFirstClick)
-                    this.popupCloseHandler()
-            }
-
-            else {
-                this.changeDateHandler(e, date)
-                this.popupCloseHandler()
+                if (this.selectedDateTo) {
+                    this.popupCloseHandler();
+                }
+            } else {
+                this.changeDateHandler(e, date);
+                this.popupCloseHandler();
             }
         },
         inputClickHandler(event) {
@@ -198,7 +198,7 @@ export default {
         getValue(){
             let value = null
 
-            if (this.isRange)
+            if (this.isRange) {
                 value = this.selectedDateFrom !== null ? {
                     from: this.getFormatted(this.selectedDateFrom),
                     to: this.getFormatted(this.selectedDateTo)
@@ -206,6 +206,7 @@ export default {
                     from: this.getFormatted(this.value?.from),
                     to: this.getFormatted(this.value?.to)
                 }
+            }
 
             else if (!this.isRange)
                 value = this.selectedDate !== null ? this.getFormatted(this.selectedDate) : this.getFormatted(this.value)
@@ -220,7 +221,27 @@ export default {
                 this.localIsOpen = val ?? false
             },
             immediate: true
-        }
+        },
+
+        value: {
+            handler(val) {
+                if (this.isRange) {
+                    this.selectedDateFrom = val?.from
+                        ? DateTime.fromISO(val.from)
+                        : null;
+
+                    this.selectedDateTo = val?.to
+                        ? DateTime.fromISO(val.to)
+                        : null;
+                } else {
+                    this.selectedDate = val
+                        ? DateTime.fromISO(val)
+                        : null;
+                }
+            },
+            immediate: true,
+            deep: true,
+        },
     }
 }
 </script>
