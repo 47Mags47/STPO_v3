@@ -5,7 +5,7 @@ namespace Tests\Feature\Policy\Tests\SFR\FSD;
 use App\Models\SFR\FSD\ASPPaymentCategory;
 use Tests\Feature\Policy\Cases\PolicyTestCase;
 
-class ASPCategoryPolicyTest extends PolicyTestCase
+class ASPPaymentCategoryPolicyTest extends PolicyTestCase
 {
     public string $modelClass = ASPPaymentCategory::class;
     public array $permissions = [

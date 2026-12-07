@@ -22,6 +22,7 @@ class ProdSeeder extends Seeder
         $this->call(Administrate\FinancingTypeSeeder::class);
         $this->call(Administrate\CitySeeder::class);
         $this->call(Administrate\DivisionSeeder::class);
+        $this->call(Administrate\TemplateSeeder::class);
 
         $this->call(Appeal\ThemeSeeder::class);
         $this->call(Appeal\StatusSeeder::class);

@@ -4,6 +4,8 @@ namespace App\Models\SFR\FSD;
 
 use App\Classes\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 class SFRPaymentCategory extends BaseModel
 {
@@ -17,4 +19,23 @@ class SFRPaymentCategory extends BaseModel
         'pay_number',
         'name',
     ];
+
+    ### Связи
+    ##################################################
+    public function aspPaymentCategories(): HasMany
+    {
+        return $this->hasMany(ASPPaymentCategory::class, 'sfr_payment_category_id');
+    }
+
+    public function payments(): HasManyThrough
+    {
+        return $this->hasManyThrough(
+            Payment::class,
+            ASPPaymentCategory::class,
+            'sfr_payment_category_id',
+            'asp_payment_category_id',
+            'id',
+            'id'
+        );
+    }
 }

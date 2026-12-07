@@ -42,6 +42,12 @@ export default {
                 title: 'Наименование',
                 dataIndex: 'name',
             },
+            {
+                type: 'bool',
+                title: 'По умолчанию',
+                dataIndex: 'is_default',
+                width: '150px',
+            }
         ]"
     />
 </template>

@@ -13,7 +13,13 @@ class ReadTransitFileJob implements ShouldQueue
 {
     use Queueable;
 
-    const CHUNK_SIZE = 1000;
+    public $tries = 3;
+
+    public $backoff = 30;
+
+    public $timeout = 300;
+
+    const CHUNK_SIZE = 10000;
 
     public function __construct(public TransitFile $transitFile)
     {
@@ -23,7 +29,9 @@ class ReadTransitFileJob implements ShouldQueue
     public function middleware(): array
     {
         return [
-            (new WithoutOverlapping("file:" . $this->transitFile->file_id))->shared()
+            (new WithoutOverlapping('file:'.$this->transitFile->file_id))
+                ->expireAfter(600)
+                ->shared(),
         ];
     }
 
@@ -31,28 +39,30 @@ class ReadTransitFileJob implements ShouldQueue
     {
         $this->transitFile->setStatus('reading');
 
-        $file = fopen($this->transitFile->fullPath, 'r');
+        // Сканируем файл и запоминаем offset'ы начала каждого чанка
+        $fromFileCursor = openFile($this->transitFile);
 
-        $count = 0;
-        $lines = [];
-        $jobs = [];
-        while (!feof($file)) {
-            $count++;
-            $lines[] = mb_convert_encoding(fgets($file), 'UTF-8', 'CP-866');
+        $offsets = [0];
+        $rowCount = 0;
+        while (($rawLine = fgets($fromFileCursor)) !== false) {
+            $rowCount++;
 
-            if ($count >= $this::CHUNK_SIZE) {
-                $jobs[] = new ReadTransitFileChunkJob($this->transitFile, $lines);
-
-                $count = 0;
-                $lines = [];
+            if ($rowCount % self::CHUNK_SIZE === 0) {
+                $offsets[] = ftell($fromFileCursor);
             }
         }
 
-        $jobs[] = new ReadTransitFileChunkJob($this->transitFile, $lines);
+        fclose($fromFileCursor);
 
-        $file = $this->transitFile->fresh();
+        // Запускаем по одному подпроцессу на каждый чанк
+        $jobs = [];
+        foreach ($offsets as $offset) {
+            $jobs[] = new ReadTransitFileChunkJob($this->transitFile, $offset, self::CHUNK_SIZE);
+        }
+
+        $file = $this->transitFile;
         Bus::batch($jobs)
-            ->then(function (Batch $batch) use ($file) {
+            ->finally(function (Batch $batch) use ($file) {
                 $file->setStatus('ok');
             })
             ->onQueue('SFR-FSD')

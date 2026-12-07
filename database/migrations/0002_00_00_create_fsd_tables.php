@@ -106,7 +106,9 @@ return new class extends Migration
         Schema::create('sfr__fsd__transit_categories', function (Blueprint $table) {
             $table->id();
 
-            $table->integer('wp_category_id')->nullable();
+            $table->bigInteger('wp_category_id', false, true)
+                ->nullable()
+                ->unique();
             $table->string('name');
 
             $table->timestamps();
@@ -116,10 +118,13 @@ return new class extends Migration
             $table->id();
 
             $table->decimal('equivalent', 8, 2);
-            $table->date('date_start')->index();
-            $table->date('date_end')->nullable()->index();
+            $table->date('date_start');
+            $table->date('date_end')->nullable();
 
-            $table->foreignId('category_id')->constrained(TransitCategory::getTableName());
+            $table->foreignId('category_id')
+                ->constrained(TransitCategory::getTableName())
+                ->cascadeOnUpdate()
+                ->cascadeOnDelete();
 
             $table->timestamps();
         });
@@ -127,8 +132,8 @@ return new class extends Migration
         Schema::create('sfr__fsd__transit_files', function (Blueprint $table) {
             $table->id();
 
-            $table->date('date_start')->index();
-            $table->date('date_end')->index();
+            $table->date('date_start');
+            $table->date('date_end');
 
             $table->foreignId('file_id')->constrained(File::getTableName())
                 ->cascadeOnDelete();
@@ -139,17 +144,22 @@ return new class extends Migration
         Schema::create('sfr__fsd__transit_recipients', function (Blueprint $table) {
             $table->id();
 
-            $table->string('SNILS', 14);
-            $table->date('date_start')->index();
-            $table->date('date_end')->index();
+            $table->string('SNILS', 14)->index();
+            $table->date('date_start');
+            $table->date('date_end');
 
-            $table->foreignId('wp_category_id')->constrained(TransitCategory::getTableName());
+            $table->foreignId('wp_category_id')
+                ->constrained(TransitCategory::getTableName(), 'wp_category_id')
+                ->cascadeOnUpdate()
+                ->cascadeOnDelete();
+
             $table->foreignId('file_id')->constrained(TransitFile::getTableName())
                 ->cascadeOnDelete();
 
             $table->timestamps();
 
-            $table->index(['SNILS']);
+            $table->string('hash', 64)->nullable();
+            $table->unique('hash', 'uq_recipients_hash');
         });
     }
 
