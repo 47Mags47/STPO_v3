@@ -143,38 +143,11 @@ export default {
         }
     },
 
-    computed: {
-        tableHeadValues() {
-            let headValues = []
-
-            const filters = this.resourceTableStore.getFilters(this.id)
-
-            this.columns.forEach(col => {
-                headValues.push({
-                    hasFilter:  col.filterName && filters[col.filterName] ? true : false,
-                    hasSort:    col.hasSort ? true : false,
-                    sortName:   col.hasSort ? col.sortName ?? col.dataIndex : null,
-                    title:      col.title,
-                })
-            })
-
-            return headValues
-        },
-
-        table() {
-            return  {
-                data:  this.resourceTableStore.getData(this.id),
-                meta:  this.resourceTableStore.getMeta(this.id),
-                links: this.resourceTableStore.getLinks(this.id),
-            }
-        }
-    },
-
     methods: {
         initData() {
             if (this.data === null) {
                 http
-                .get(this.url)
+                    .get(this.url)
                     .then(function(response){
                         this.resourceTableStore.setData(this.id, response.data.data)
                         this.resourceTableStore.setMeta(this.id, response.data.meta)
@@ -208,13 +181,58 @@ export default {
 
         unsubscribeChannels() {
             this.channels.forEach(channel => {
-                if (channel.private) {
-                    Echo.leave(channel.name);
-                } else {
-                    Echo.leave(channel.name);
-                }
+                Echo.leave(channel.name);
             });
         },
+    },
+
+    computed: {
+        visibleColumns() {
+            return this.columns.filter(column => column.isVisible !== false);
+        },
+        tableHeadValues() {
+            let headValues = []
+
+            const filters = this.resourceTableStore.getFilters(this.id)
+
+            this.visibleColumns.forEach(col => {
+                headValues.push({
+                    hasFilter:  col.filterName && filters[col.filterName] ? true : false,
+                    hasSort:    col.hasSort ? true : false,
+                    sortName:   col.hasSort ? col.sortName ?? col.dataIndex : null,
+                    title:      col.title ?? '',
+                })
+            })
+
+            this.rowLinks.forEach(col => {
+                headValues.push({
+                    title: ''
+                })
+            })
+
+            this.actions.forEach(col => {
+                headValues.push({
+                    title: ''
+                })
+            })
+
+            if (this.hasEditButton)
+                headValues.push({ title: '' })
+            if (this.hasShowButton)
+                headValues.push({ title: '' })
+            if (this.hasDeleteButton)
+                headValues.push({ title: '' })
+
+            return headValues
+        },
+
+        table() {
+            return  {
+                data:  this.resourceTableStore.getData(this.id),
+                meta:  this.resourceTableStore.getMeta(this.id),
+                links: this.resourceTableStore.getLinks(this.id),
+            }
+        }
     },
 
     watch: {
@@ -274,7 +292,7 @@ export default {
 
         <!-- CONTENT -->
         <template #colgroup>
-            <col v-for="column in columns"  :width="column.width ?? 'auto'"/>
+            <col v-for="column in visibleColumns"  :width="column.width ?? 'auto'"/>
 
             <col v-if="hasDeleteButton  && table.data.length > 0" width="60px" />
             <col v-if="hasShowButton    && table.data.length > 0" width="60px" />
@@ -295,7 +313,7 @@ export default {
             <ResourceTableBody
                 :id
                 :data="table.data"
-                :columns
+                :columns="visibleColumns"
                 :row-links
                 :row-classes
                 :has-show-button
