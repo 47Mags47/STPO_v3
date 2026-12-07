@@ -194,7 +194,7 @@ export default {
                 dataIndex: 'status.name',
                 width: '150px',
                 filterName: 'status_id',
-                sortName: 'sender.full_name',
+                sortName: 'status.name',
                 hasSort: true,
                 cellClasses: (value, row) => (
                     {

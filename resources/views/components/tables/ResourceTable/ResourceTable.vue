@@ -141,7 +141,21 @@ export default {
 
     computed: {
         tableHeadValues() {
-            return []
+            let headValues = []
+
+            const filters = this.resourceTableStore.getFilters(this.id)
+
+
+            this.columns.forEach(col => {
+                headValues.push({
+                    hasFilter:  col.filterName && filters[col.filterName] ? true : false,
+                    hasSort:    col.hasSort ? true : false,
+                    sortName:   col.hasSort ? col.sortName ?? col.dataIndex : null,
+                    title:      col.title,
+                })
+            })
+
+            return headValues
         },
 
         table() {
@@ -254,6 +268,7 @@ export default {
 
         <template v-if="table.data.length > 0" #thead>
             <ResourceTableHead
+                :id
                 :table-head-values
             />
         </template>

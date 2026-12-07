@@ -28,6 +28,7 @@ export default {
     data() {
         return {
             resourceTableStore: useResourceTableStore(),
+            filterValues: {}
         }
     },
 
@@ -45,17 +46,46 @@ export default {
             this.resourceTableStore.toggleFiltersVisible(this.id)
         },
 
-        changeHandler(type, name, value) {
-            const filter = this.filters.find(item => item.name === name)
+        changeHandler(filter, value) {
+            const filters = {
+                ...this.filterValues,
+            };
 
-            this.resourceTableStore.setFilterValue(this.id, filter, value)
+            switch (filter.type) {
+                case 'multiSelect':
+                case 'multiSelectPopup': {
+                    const values = [...(filters[filter.name] ?? [])];
+
+                    const index = values.findIndex(
+                        item => String(item) === String(value)
+                    );
+
+                    if (index !== -1) {
+                        values.splice(index, 1);
+                    } else {
+                        values.push(value);
+                    }
+
+                    filters[filter.name] = values;
+                    break;
+                }
+
+                default:
+                    filters[filter.name] = value;
+                    break;
+            }
+
+            this.filterValues = filters;
         },
 
         applyFiltersHandler() {
+            this.resourceTableStore.setFilters(this.id, this.filterValues);
+
             this.httpQuery(this.resourceTableStore.getFilterParams(this.id))
         },
 
         resetFiltersHandler() {
+            this.filterValues = {}
             this.resourceTableStore.resetFilters(this.id)
             this.httpQuery(this.resourceTableStore.getFilterParams(this.id))
         },
@@ -91,7 +121,7 @@ export default {
                         :type="filter.type"
                         v-bind="preparePropsFromFilter(filter)"
                         :label="filter.label"
-                        :on-change="(e, obj, v) => changeHandler(filter.type, filter.name, v ?? obj)"
+                        :on-change="(e, obj, v) => changeHandler(filter, v ?? obj)"
                     />
                 </div>
             </div>

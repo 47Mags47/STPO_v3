@@ -8,10 +8,10 @@ export const useResourceTableStore = defineStore('resourceTable', {
 
     getters: {
         // FILTERS
-        getFilterValue: (state) => (key, name) => state.tables[key]?.filters[name] ?? null,
+        getFilterValue:  (state) => (key, name) => state.tables[key]?.filters[name] ?? null,
         getFilterParams: (state) => (key) => ({ filters: {...(state.tables[key]?.filters ?? {})} }),
-        isFiltersOpen: (state) => (key) => state.tables[key]?.isFiltersOpen,
-        isFiltered: (state) => (key) => state.tables[key].isFiltered,
+        isFiltersOpen:   (state) => (key) => state.tables[key]?.isFiltersOpen,
+        getFilters:      (state) => (key) => state.tables[key].filters,
 
         // OTHER
         getData: (state) => (key) =>
@@ -37,7 +37,6 @@ export const useResourceTableStore = defineStore('resourceTable', {
                 this.tables[key] = {
                     filters: {},
                     isFiltersOpen: true,
-                    isFiltered: false,
                     data: [],
                     meta: {},
                     links: {},
@@ -47,7 +46,8 @@ export const useResourceTableStore = defineStore('resourceTable', {
 
         // SETTERS
         setData(key, data) {
-            if (!this.tables[key]) return;
+            if (!this.tables[key])
+                return;
 
             this.tables[key].data = [...data];
         },
@@ -64,8 +64,6 @@ export const useResourceTableStore = defineStore('resourceTable', {
         setFilterValue(key, filter, value) {
             if (!this.tables[key])
                 return;
-
-            this.tables[key].isFiltered = true;
 
             switch (filter.type) {
                 case 'multiSelect':
@@ -114,6 +112,11 @@ export const useResourceTableStore = defineStore('resourceTable', {
                     break;
             }
         },
+        setFilters(key, filters) {
+            if (!this.tables[key]) return;
+
+            this.tables[key].filters = { ...filters };
+        },
         toggleFiltersVisible(key) {
             if (!this.tables[key])
                 return
@@ -132,7 +135,6 @@ export const useResourceTableStore = defineStore('resourceTable', {
                 return;
 
             this.tables[key].filters = {};
-            this.tables[key].isFiltered = false;
         },
 
         destroy(key) {
