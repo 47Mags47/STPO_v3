@@ -110,7 +110,7 @@ export default {
                     name: 'full_name',
                     label: '* Отображаемое имя',
                     value: this.full_name,
-                    disabled: this.formDisabled
+                    disabled: true
                 },
                 {
                     type: 'string',

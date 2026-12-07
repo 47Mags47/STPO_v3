@@ -68,13 +68,12 @@ export default {
         :value-key
         :on-option-click="optionClickHandler"
     >
-        <template #option="{ option, selected, onKey, onOptionClick }">
+        <template #option="{ option, selected, onKey }">
             <Input type="checkbox"
                 :value="Object.get(option, valueKey)"
                 :checked="selected"
                 :name="`${name}[]`"
-                :on-change="(event, value) => onChange(event, option)"
-                @click="onOptionClick"
+                :on-change="(event, v) => onChange(event, option, v)"
                 @keydown="onKey"
             />
             <span> {{ Object.get(option, labelKey) }} </span>

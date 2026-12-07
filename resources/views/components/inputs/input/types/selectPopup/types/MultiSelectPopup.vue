@@ -47,7 +47,7 @@ export default {
             else
                 this.localValue.push(value)
 
-            this.onChange(e, option)
+            this.onChange(e, option, value)
         },
     },
 

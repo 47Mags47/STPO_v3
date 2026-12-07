@@ -55,7 +55,7 @@ export default {
 
         // IS
         isCurrentDay(date) {
-           return date.hasSame(this.currentDate, 'day')
+           return date.hasSame(this.now, 'day')
         },
         isSelectedDay(date) {
             const isCurrentDate          = !date.hasSame(this.now, 'day')
