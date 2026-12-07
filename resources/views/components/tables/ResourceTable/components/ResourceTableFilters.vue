@@ -2,7 +2,6 @@
 import Input from '../../../inputs/input/Input.vue';
 import Filter from '../../../inputs/filter/Filter.vue';
 import Ico from '../../../Ico.vue';
-import { Form } from '@inertiajs/vue3';
 import { http } from '../../../../../js/helpers/http.js';
 import { useResourceTableStore } from '@stores';
 
@@ -10,7 +9,6 @@ export default {
     components: {
         Input,
         Filter,
-        Form,
         Ico,
     },
     props: {
@@ -42,89 +40,6 @@ export default {
         },
 
         // HANDLERS
-<<<<<<< HEAD
-=======
-        applyFiltersHandler() {
-            const form = this.$refs.filtersForm.$el;
-            const formData = new FormData(form);
-
-            const result = {};
-
-            this.filters.forEach(({ name, type }) => {
-                let value
-
-                switch (type) {
-                    case 'multiSelect':
-                        value = formData
-                            .getAll(`filters[${name}][]`)
-                            .map(Number)
-                        break
-
-                    case 'date':
-                        value = {
-                            from: formData.get(`filters[${name}][from]`) ?? '',
-                            to: formData.get(`filters[${name}][to]`) ?? '',
-                        };
-                        break;
-
-                    case 'singleSelect':
-                        value = formData.get(`filters[${name}]`)
-                        break
-
-                    case 'checkbox':
-                        value = formData.has(`filters[${name}]`)
-                        break
-
-                    case 'selectPopup':
-                        value = formData.get(`filters[${name}]`)
-                        break
-
-                    case 'multiSelectPopup':
-                        value = formData
-                            .getAll(`filters[${name}][]`)
-                            .map(Number)
-                        break
-
-                    default:
-                        return
-                }
-
-                result[type] ??= { value: {} };
-                result[type].value[name] = value;
-            });
-
-            result.urlParams = Object.fromEntries(
-                new URLSearchParams(window.location.search)
-            );
-
-            // this.cachedFilters = result;
-            this.onCachedFiltersChange(result)
-
-            localStorage.setItem(
-                this.filtersStorageKey,
-                JSON.stringify(result)
-            );
-        },
-        resetFiltersHandler() {
-            localStorage.removeItem(this.filtersStorageKey)
-            // this.cachedFilters = {}
-            this.onCachedFiltersChange({})
-
-            // Увеличиваем ключ - этот ключ у каждого компонента фильтров и он конкатенируется с filter.name
-            // Это нужно для сброса, чтобы создавался новый компонент (при изменении ключа компонент пересоздаётся),
-            // Оставался фильтр открытым, а значения компонентов сбрасывались
-            this.filterResetKey++
-
-            router.get(
-                window.location.pathname,
-                {},
-                {
-                    preserveState: true,
-                    replace: true,
-                }
-            );
-        },
->>>>>>> 24410d295c065df7fa5de92c3a1d27ff552898cb
         openFiltersHandler() {
             this.resourceTableStore.toggleFiltersVisible(this.id)
         },
