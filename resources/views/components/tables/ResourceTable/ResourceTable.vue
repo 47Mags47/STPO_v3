@@ -109,6 +109,10 @@ export default {
             type: Object,
             default: () => ({ current_page: 1, last_page: 1 })
         },
+        links: {
+            type: Object,
+            default: () => ({})
+        },
         filters: {
             type: Array,
             default: () => [],
@@ -145,7 +149,6 @@ export default {
 
             const filters = this.resourceTableStore.getFilters(this.id)
 
-
             this.columns.forEach(col => {
                 headValues.push({
                     hasFilter:  col.filterName && filters[col.filterName] ? true : false,
@@ -167,58 +170,72 @@ export default {
         }
     },
 
+    methods: {
+        initData() {
+            if (this.data === null) {
+                http
+                .get(this.url)
+                    .then(function(response){
+                        this.resourceTableStore.setData(this.id, response.data.data)
+                        this.resourceTableStore.setMeta(this.id, response.data.meta)
+                        this.resourceTableStore.setLinks(this.id, response.data.links)
+                    }.bind(this))
+            }
+            else {
+                this.resourceTableStore.setData(this.id,  this.data)
+                this.resourceTableStore.setMeta(this.id,  this.meta)
+                this.resourceTableStore.setLinks(this.id, this.links)
+            }
+        },
+
+        subscribeChannels() {
+            this.channels.forEach(channel => {
+                if (channel.enabled === false)
+                    return;
+
+                if (!channel.name || !channel.event || !channel.onEvent) {
+                    console.error('Неверная конфигурация Echo-канала:', channel);
+                    return;
+                }
+
+                const echoChannel = channel.private
+                    ? Echo.private(channel.name)
+                    : Echo.channel(channel.name);
+
+                echoChannel.listen(channel.event, channel.onEvent);
+            });
+        },
+
+        unsubscribeChannels() {
+            this.channels.forEach(channel => {
+                if (channel.private) {
+                    Echo.leave(channel.name);
+                } else {
+                    Echo.leave(channel.name);
+                }
+            });
+        },
+    },
+
     watch: {
         data: {
             handler(val) {
-                if (val === null) {
-                    http
-                    .get(this.url)
-                        .then(function(response){
-                            this.resourceTableStore.setData(this.id, response.data.data)
-                            this.resourceTableStore.setMeta(this.id, response.data.meta)
-                            this.resourceTableStore.setLinks(this.id, response.data.links)
-                        }.bind(this))
-                }
-                else {
-                    this.resourceTableStore.setData(this.id,  this.data)
-                    this.resourceTableStore.setMeta(this.id,  this.meta)
-                    this.resourceTableStore.setLinks(this.id, this.links)
-                }
+                this.initData()
             },
-            immediate: true,
             deep: true
         }
     },
 
     created() {
         this.resourceTableStore.create(this.id)
+        this.initData()
     },
 
     async mounted() {
-        this.channels.forEach(function(channel){
-            if(typeof channel !== 'object'){
-                console.error('Неверный формат канала');
-                return;
-            }
-
-            if(channel.name === undefined){
-                console.error('Не задан name канала')
-                return
-            }
-
-            if(channel.event === undefined){
-                console.error('Не задан event канала')
-                return
-            }
-
-            if(channel.onEvent === undefined){
-                console.error('Не задан onEvent канала')
-                return
-            }
-
-            Echo.channel(channel.name)
-                .listen(channel.event, channel.onEvent)
-        })
+        this.subscribeChannels();
+    },
+    beforeUnmount() {
+        this.unsubscribeChannels();
     },
 }
 </script>

@@ -18,7 +18,7 @@ export default {
         return {
             BlueButton: shallowRef(BlueButton),
             RedButton: shallowRef(RedButton),
-            appealList: [],
+            appealList: [...usePage().props.appeals.data],
             router, hasPermission,
         }
     },
@@ -63,29 +63,9 @@ export default {
 
     watch: {
         appeals(newData) {
-            this.appealList = this.appeals.data
+            this.appealList = [...newData.data];
         }
     },
-
-    mounted() {
-        this.appealList = this.appeals.data
-
-        if (hasPermission('appeal_work')) {
-            Echo.private('appeals')
-                .listen('.appeal.created', (data) => {
-                    this.appealList.unshift(data)
-                });
-        }
-
-        Echo.channel('statuses')
-            .listen('.status.changed', (data) => {
-               const index = this.appealList.findIndex(appeal => appeal.id === data.id)
-
-                if (index !== -1) {
-                    this.appealList[index].status = data.status
-                }
-            });
-    }
 };
 </script>
 
@@ -234,6 +214,28 @@ export default {
                         }
                     };
                 }
+            },
+        ]"
+        :channels="[
+            {
+                name: 'appeals',
+                event: '.appeal.created',
+                private: true,
+                onEvent: (data) => appealList.unshift(data),
+                enabled: hasPermission('appeal_work'),
+            },
+            {
+                name: 'statuses',
+                event: '.status.changed',
+                onEvent: (data) => {
+                    const index = appealList.findIndex(
+                        appeal => appeal.id === data.id
+                    );
+
+                    if (index !== -1) {
+                        appealList[index].status = data.status;
+                    }
+                },
             },
         ]"
     />
