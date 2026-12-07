@@ -91,6 +91,7 @@ export default {
 
 <template>
     <ResourceTable
+        id="appeals-table-1"
         caption="Обращения"
         :hasCreateButton="true"
         :hasSearchInput="true"
@@ -106,12 +107,23 @@ export default {
             {
                 type: 'multiSelectPopup',
                 label: 'Отправитель',
-                name: 'sender_ids',
+                name: 'sender_id',
                 labelKey: 'full_name',
                 caption: 'Отправители',
                 placeholder: 'Отправитель: выбрано -',
                 url: route('api.appeal.senders.index'),
                 hasSearchInput: true,
+                filters: [
+                    {
+                        type: 'multiSelectPopup',
+                        label: 'Отправитель',
+                        name: 'sender_id',
+                        labelKey: 'full_name',
+                        caption: 'Отправители',
+                        placeholder: 'Отправитель: выбрано -',
+                        url: route('api.appeal.senders.index'),
+                    }
+                ],
                 columns: [
                     {
                         title: 'Фамилия',
@@ -130,14 +142,14 @@ export default {
             {
                 type: 'multiSelect',
                 label: 'Тема',
-                name: 'theme_ids',
+                name: 'theme_id',
                 placeholder: 'Тема: выбрано -',
                 options: themes,
             },
             {
                 type: 'multiSelect',
                 label: 'Статус',
-                name: 'status_ids',
+                name: 'status_id',
                 placeholder: 'Статус: выбрано -',
                 options: statuses,
             },
@@ -162,13 +174,13 @@ export default {
                 title: 'Отправитель',
                 width: '250px',
                 value: (row) => row.sender.full_name,
-                filterName: 'sender_ids',
+                filterName: 'sender_id',
             },
             {
                 title: 'Тема',
                 width: '300px',
                 value: (row) => `${row.theme.group.name}<br>${row.theme.name}`,
-                filterName: 'theme_ids',
+                filterName: 'theme_id',
                 hasSort: true,
                 sortName: 'theme.name',
                 hasSort: true,
@@ -176,14 +188,12 @@ export default {
             {
                 title: 'Комментарий',
                 dataIndex: 'comment',
-                sortName: 'sender.full_name',
-                hasSort: true,
             },
             {
                 title: 'Статус',
                 dataIndex: 'status.name',
                 width: '150px',
-                filterName: 'status_ids',
+                filterName: 'status_id',
                 sortName: 'sender.full_name',
                 hasSort: true,
                 cellClasses: (value, row) => (

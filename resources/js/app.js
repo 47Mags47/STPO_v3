@@ -5,15 +5,18 @@ import { initTheme } from './theme';
 import { initSeason } from './season.js';
 import { createApp, h } from "vue";
 import { createInertiaApp } from "@inertiajs/vue3";
+import { createPinia } from 'pinia'
 import * as derectives from "./derectives";
 import { ZiggyVue } from "ziggy-js";
 import MainLayout from '../views/layouts/MainLayout.vue';
 import LoadingOverlay from '../views/components/LoadingOverlay.vue';
 
+
 initTheme();
 initSeason();
 
 const layoutExceptions = ['httpError/', 'NoEmail'];
+const pinia = createPinia()
 
 createInertiaApp({
     // Резолвинг страниц генерируется плагином @inertiajs/vite
@@ -50,6 +53,7 @@ createInertiaApp({
 
         app.use(plugin);
         app.use(ZiggyVue);
+        app.use(pinia);
         app.directive("outsideClick", derectives.outsideClick);
         app.directive("tooltip",      derectives.tooltip);
         app.mount(el);

@@ -9,8 +9,8 @@ router.visit = (href, options = {}) => {
         const filtersStorageKey = `resource-table-filters:${new URL(href, window.location.origin).pathname}`;
 
         try {
-            const savedFilters = localStorage.getItem(filtersStorageKey);
-            const urlParams = JSON.parse(savedFilters)?.urlParams ?? {};
+            const storageFilters = localStorage.getItem(filtersStorageKey);
+            const urlParams = JSON.parse(storageFilters)?.urlParams ?? {};
 
             rest.data = {
                 ...rest.data,

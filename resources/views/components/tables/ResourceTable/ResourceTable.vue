@@ -7,8 +7,12 @@ import ResourceTableToolbarRight from './components/ResourceTableToolbarRight.vu
 import ResourceTableFilters from './components/ResourceTableFilters.vue';
 import ResourceTableBody from './components/ResourceTableBody.vue';
 import ResourceTableHead from './components/ResourceTableHead.vue';
+import LoadingOverlay from '../../LoadingOverlay.vue';
+import { useResourceTableStore } from '@stores';
+import { http } from '../../../../js/helpers/http.js';
 
 export default {
+    inheritAttrs: false,
     components: {
         Table,
         ResourceTableToolbarLeft,
@@ -16,6 +20,7 @@ export default {
         ResourceTableFilters,
         ResourceTableBody,
         ResourceTableHead,
+        LoadingOverlay,
 
         Paginator:                    defineAsyncComponent(() => import("../../paginations/TablePaginator.vue")),
     },
@@ -24,7 +29,11 @@ export default {
         // DEFAULT
         id: {
             type: String,
-            default: null
+            default: `resource-table:${window.location.pathname}`
+        },
+        url: {
+            type: String,
+            default: window.location.pathname
         },
 
         // BUTTONS
@@ -94,7 +103,7 @@ export default {
         },
         data: {
             type: Array,
-            default: () => []
+            default: null
         },
         meta: {
             type: Object,
@@ -126,54 +135,49 @@ export default {
 
     data() {
         return {
-            filtersStorageKey: typeof window !== 'undefined'
-                ? `resource-table-filters:${window.location.pathname}`
-                : 'resource-table-filters:',
-            cachedFilters: {}
-        }
-    },
-
-    methods: {
-        cachedFiltersChangeHandler(v) {
-            this.cachedFilters = v
+            resourceTableStore: useResourceTableStore(),
         }
     },
 
     computed: {
         tableHeadValues() {
-            let values = []
+            return []
+        },
 
-            this.columns.forEach(column => {
-                values.push({
-                    title: column.title,
-                    sortName: column.hasSort ? (column.dataIndex ?? column.sortName) : null,
-                    isFiltered: column.filterName
-                        ? Object.entries(this.cachedFilters.urlParams ?? {}).some(
-                            ([key, value]) =>
-                                key.startsWith(`filters[${column.filterName}]`) && value !== ''
-                        )
-                        : false
-                })
-            })
-
-            // Actions
-            values.push(...[
-                this.hasShowButton,
-                this.hasEditButton,
-                this.hasDeleteButton,
-            ].filter(Boolean).map(() => ({
-                title: '',
-                isFiltered: false
-            })))
-
-            // RowLinks
-            values.push(...Array.from(
-                { length: this.rowLinks.length },
-                () => ({ title: '', isFiltered: false })
-            ))
-
-            return values
+        table() {
+            return  {
+                data:  this.resourceTableStore.getData(this.id),
+                meta:  this.resourceTableStore.getMeta(this.id),
+                links: this.resourceTableStore.getLinks(this.id),
+            }
         }
+    },
+
+    watch: {
+        data: {
+            handler(val) {
+                if (val === null) {
+                    http
+                    .get(this.url)
+                        .then(function(response){
+                            this.resourceTableStore.setData(this.id, response.data.data)
+                            this.resourceTableStore.setMeta(this.id, response.data.meta)
+                            this.resourceTableStore.setLinks(this.id, response.data.links)
+                        }.bind(this))
+                }
+                else {
+                    this.resourceTableStore.setData(this.id,  this.data)
+                    this.resourceTableStore.setMeta(this.id,  this.meta)
+                    this.resourceTableStore.setLinks(this.id, this.links)
+                }
+            },
+            immediate: true,
+            deep: true
+        }
+    },
+
+    created() {
+        this.resourceTableStore.create(this.id)
     },
 
     async mounted() {
@@ -206,7 +210,7 @@ export default {
 </script>
 
 <template>
-    <Table class="resource-table">
+    <Table v-bind="$attrs" class="resource-table">
         <!-- HEADER -->
         <template #toolbar-left>
             <slot name="toolbar-left" />
@@ -217,8 +221,8 @@ export default {
             />
         </template>
 
-        <template v-if="meta.last_page > 1" #paginator-top>
-            <Paginator v-bind="meta" />
+        <template v-if="table.meta.last_page > 1" #paginator-top>
+            <Paginator v-bind="table.meta" />
         </template>
 
         <template #toolbar-right>
@@ -232,10 +236,8 @@ export default {
 
         <template v-if="filters.length > 0" #filters>
             <ResourceTableFilters
+                :id
                 :filters
-                :filters-storage-key
-                :cached-filters
-                :on-cached-filters-change="cachedFiltersChangeHandler"
             />
         </template>
 
@@ -243,20 +245,24 @@ export default {
         <template #colgroup>
             <col v-for="column in columns"  :width="column.width ?? 'auto'"/>
 
-            <col v-if="hasDeleteButton  && data.length > 0" width="60px" />
-            <col v-if="hasShowButton    && data.length > 0" width="60px" />
-            <col v-if="hasEditButton    && data.length > 0" width="60px" />
+            <col v-if="hasDeleteButton  && table.data.length > 0" width="60px" />
+            <col v-if="hasShowButton    && table.data.length > 0" width="60px" />
+            <col v-if="hasEditButton    && table.data.length > 0" width="60px" />
 
             <col v-for="link in rowLinks"   :width="link.width ?? '60px'"/>
         </template>
 
-        <template v-if="data.length > 0" #thead>
-            <ResourceTableHead :table-head-values />
+        <template v-if="table.data.length > 0" #thead>
+            <ResourceTableHead
+                :table-head-values
+            />
         </template>
 
         <template #tbody>
+            <LoadingOverlay :request-id="id"/>
             <ResourceTableBody
-                :data
+                :id
+                :data="table.data"
                 :columns
                 :row-links
                 :row-classes
@@ -271,8 +277,8 @@ export default {
         </template>
 
         <!-- FOOTER -->
-        <template v-if="meta.last_page > 1" #paginator-bottom>
-            <Paginator v-bind="meta" />
+        <template v-if="table.meta.last_page > 1" #paginator-bottom>
+            <Paginator v-bind="table.meta" />
         </template>
     </Table>
 </template>

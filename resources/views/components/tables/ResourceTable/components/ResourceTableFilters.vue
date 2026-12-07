@@ -2,40 +2,32 @@
 import Input from '../../../inputs/input/Input.vue';
 import Filter from '../../../inputs/filter/Filter.vue';
 import Ico from '../../../Ico.vue';
-import { Form, router } from '@inertiajs/vue3';
+import { Form } from '@inertiajs/vue3';
+import { http } from '../../../../../js/helpers/http.js';
+import { useResourceTableStore } from '@stores';
 
 export default {
     components: {
         Input,
         Filter,
         Form,
-        Ico
+        Ico,
     },
     props: {
+        // DEFAULT
+        id: {
+            type: String,
+            default: `resource-table:${window.location.pathname}`
+        },
         filters: {
             type: Array,
             default: () => []
         },
-        cachedFilters: {
-            type: Object,
-            default: {}
-        },
-        filtersStorageKey: {
-            type: String,
-            default: () => typeof window !== 'undefined'
-                ? `resource-table-filters:${window.location.pathname}`
-                : 'resource-table-filters:'
-        },
-        onCachedFiltersChange: {
-            type: Function,
-            default: () => {}
-        }
     },
 
     data() {
         return {
-            isFilterOpen: false,
-            filterResetKey: 0,
+            resourceTableStore: useResourceTableStore(),
         }
     },
 
@@ -43,166 +35,91 @@ export default {
         preparePropsFromFilter(filter) {
             const { type, label, ...rest } = filter;
 
-            rest.value = this.cachedFilters[type]?.value?.[rest.name] ?? rest.value
-            rest.name = `filters[${rest.name}]`
+            rest.value = this.resourceTableStore.getFilterValue(this.id, rest.name) ?? rest.value
 
             return rest;
         },
 
-        restoreFilters() {
-            try {
-                const savedFilters = localStorage.getItem(this.filtersStorageKey);
-
-                if (savedFilters) {
-                    this.onCachedFiltersChange(JSON.parse(savedFilters))
-                }
-            } catch (error) {
-                console.error('Не удалось восстановить фильтры:', error);
-                this.onCachedFiltersChange({})
-            }
-        },
-
         // HANDLERS
-        applyFiltersHandler() {
-            const form = this.$refs.filtersForm.$el;
-            const formData = new FormData(form);
-
-            const result = {};
-
-            this.filters.forEach(({ name, type }) => {
-                let value
-
-                switch (type) {
-                    case 'multiSelect':
-                        value = formData
-                            .getAll(`filters[${name}][]`)
-                            .map(Number)
-                        break
-
-                    case 'date':
-                        value = {
-                            from: formData.get(`filters[${name}]_from`) ?? '',
-                            to: formData.get(`filters[${name}]_to`) ?? '',
-                        };
-                        break;
-
-                    case 'singleSelect':
-                        value = formData.get(`filters[${name}]`)
-                        break
-
-                    case 'checkbox':
-                        value = formData.has(`filters[${name}]`)
-                        break
-
-                    case 'selectPopup':
-                        value = formData.get(`filters[${name}]`)
-                        break
-
-                    case 'multiSelectPopup':
-                        value = formData
-                            .getAll(`filters[${name}][]`)
-                            .map(Number)
-                        break
-
-                    default:
-                        return
-                }
-
-                result[type] ??= { value: {} };
-                result[type].value[name] = value;
-            });
-
-            result.urlParams = Object.fromEntries(
-                new URLSearchParams(window.location.search)
-            );
-
-            // this.cachedFilters = result;
-            this.onCachedFiltersChange(result)
-
-            localStorage.setItem(
-                this.filtersStorageKey,
-                JSON.stringify(result)
-            );
-        },
-        resetFiltersHandler() {
-            localStorage.removeItem(this.filtersStorageKey)
-            // this.cachedFilters = {}
-            this.onCachedFiltersChange({})
-
-            // Увеличиваем ключ - этот ключ у каждого компонента фильтров и он конкатенируется с filter.name
-            // Это нужно для сброса, чтобы создавался новый компонент (при изменении ключа компонент пересоздаётся),
-            // Оставался фильтр открытым, а значения компонентов сбрасывались
-            this.filterResetKey++
-
-            router.get(
-                window.location.pathname,
-                {},
-                {
-                    preserveState: true,
-                    replace: true,
-                }
-            );
-        },
         openFiltersHandler() {
-            this.isFilterOpen = !this.isFilterOpen;
+            this.resourceTableStore.toggleFiltersVisible(this.id)
         },
-    },
 
-    computed:{
-        currentURL: () => location.href
-    },
+        changeHandler(type, name, value) {
+            const filter = this.filters.find(item => item.name === name)
 
-    mounted() {
-        this.restoreFilters()
-    }
+            this.resourceTableStore.setFilterValue(this.id, filter, value)
+        },
+
+        applyFiltersHandler() {
+            this.httpQuery(this.resourceTableStore.getFilterParams(this.id))
+        },
+
+        resetFiltersHandler() {
+            this.resourceTableStore.resetFilters(this.id)
+            this.httpQuery(this.resourceTableStore.getFilterParams(this.id))
+        },
+
+        // OTHER
+        httpQuery(params) {
+            http
+                .get(window.location.pathname, {
+                    params: {
+                        ...params
+                    },
+                    requestId: this.id
+                })
+                .then(function(response){
+                    this.resourceTableStore.setData(this.id, response.data.data)
+                    this.resourceTableStore.setMeta(this.id, response.data.meta)
+                    this.resourceTableStore.setLinks(this.id, response.data.links)
+                }.bind(this))
+        }
+    },
 };
 </script>
 
 <template>
-    <Form
-        ref="filtersForm"
-        method="GET"
-        :action="currentURL" class="pt-0!"
-        :options="{
-            preserveState: true,
-            onSuccess: applyFiltersHandler
-        }"
-    >
-        <div class="table-filters-wrapper">
-            <div
-                class="table-filters-collapse"
-                :class="{ 'opened': isFilterOpen }"
-            >
-                <div ref="filtersRef" class="table-filters" :class="{ 'opened': isFilterOpen }">
-                    <div class="min-w-[calc(100%/5-12px)] max-w-[calc(100%/5-12px)] flex-1" v-for="filter in filters" :key="`${filter.name}-${filterResetKey}`">
-                        <Filter   :type="filter.type"   v-bind="preparePropsFromFilter(filter)" :label="filter.label" />
-                    </div>
+    <div class="table-filters-wrapper">
+        <div
+            class="table-filters-collapse"
+            :class="{ 'opened': resourceTableStore.isFiltersOpen(id) }"
+        >
+            <div ref="filtersRef" class="table-filters" :class="{ 'opened': resourceTableStore.isFiltersOpen(id) }">
+                <div class="min-w-[calc(100%/5-12px)] max-w-[calc(100%/5-12px)] flex-1" v-for="filter in filters">
+                    <Filter
+                        :type="filter.type"
+                        v-bind="preparePropsFromFilter(filter)"
+                        :label="filter.label"
+                        :on-change="(e, obj, v) => changeHandler(filter.type, filter.name, v ?? obj)"
+                    />
                 </div>
             </div>
-            <div class="filter-btns">
-                <button type="button" @click="resetFiltersHandler" class="filter-btn"  :class="{ filterShow: isFilterOpen }">
-                    Сбросить
-                </button>
-                <button class="filter-btn" ref="filtersBtnApply" :class="{ filterShow: isFilterOpen }">
-                    Применить
-                </button>
-                <button type="button" class="filter-showbtn"
-                :class="{ active: isFilterOpen }"
-                @click="openFiltersHandler">
-                    <span> фильтры </span>
-                    <div class="filter-btn-item-icon">
-                        <Ico type="chevron-down" />
-                    </div>
-                </button>
-            </div>
         </div>
-    </Form>
+        <div class="filter-btns">
+            <button type="button" @click="resetFiltersHandler" class="filter-btn"  :class="{ filterShow: resourceTableStore.isFiltersOpen(id) }">
+                Сбросить
+            </button>
+            <button class="filter-btn" ref="filtersBtnApply" @click="applyFiltersHandler" :class="{ filterShow: resourceTableStore.isFiltersOpen(id) }">
+                Применить
+            </button>
+            <button type="button" class="filter-showbtn"
+            :class="{ active: resourceTableStore.isFiltersOpen(id) }"
+            @click="openFiltersHandler">
+                <span> фильтры </span>
+                <div class="filter-btn-item-icon">
+                    <Ico type="chevron-down" />
+                </div>
+            </button>
+        </div>
+    </div>
 </template>
 
 <style lang="sass" scoped>
 .table-filters-wrapper
     width: 100%
     height: 100%
+    position: relative
 
     .table-filters-collapse
         display: grid
