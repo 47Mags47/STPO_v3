@@ -10,7 +10,7 @@ const env = loadEnv("all", process.cwd());
 export default defineConfig({
     resolve: {
         alias: {
-            "@stores":      "/resources/js/stores",
+            "@storage":     "/resources/js/storage",
             "@components":  "/resources/views/components",
             "@widjets":     "/resources/views/widjets",
             "@layouts":     "/resources/views/layouts",

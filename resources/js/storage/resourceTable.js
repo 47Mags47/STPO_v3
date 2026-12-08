@@ -61,57 +61,6 @@ export const useResourceTableStore = defineStore('resourceTable', {
 
             this.tables[key].links = { ...links };
         },
-        setFilterValue(key, filter, value) {
-            if (!this.tables[key])
-                return;
-
-            switch (filter.type) {
-                case 'multiSelect':
-                case 'multiSelectPopup': {
-                    const values = [...(this.tables[key].filters[filter.name] ?? [])];
-
-                    const index = values.findIndex(
-                        item => String(item) === String(value)
-                    );
-
-                    if (index !== -1)
-                        values.splice(index, 1);
-                    else
-                        values.push(value);
-
-                    this.tables[key].filters[filter.name] = values;
-
-                    break;
-                }
-
-                case 'date':
-                    if (filter.isRange) {
-                        if (value?.from === null && value?.to === null)
-                            return null
-
-                        this.tables[key].filters[filter.name] = {
-                            from: value?.from
-                                ? DateTime.fromJSDate(value.from).toISODate()
-                                : null,
-                            to: value?.to
-                                ? DateTime.fromJSDate(value.to).toISODate()
-                                : null,
-                        }
-                    }
-                    else {
-
-                        this.tables[key].filters[filter.name] = value
-                            ? DateTime.fromJSDate(value).toISODate()
-                            : null;
-                    }
-
-                    break;
-
-                default:
-                    this.tables[key].filters[filter.name] = value;
-                    break;
-            }
-        },
         setFilters(key, filters) {
             if (!this.tables[key]) return;
 
@@ -124,7 +73,7 @@ export const useResourceTableStore = defineStore('resourceTable', {
             this.tables[key].isFiltersOpen = !this.tables[key]?.isFiltersOpen
         },
 
-        removeFilter(key, name) {
+        deleteFilterValue(key, name) {
             if (!this.tables[key])
                 return;
 

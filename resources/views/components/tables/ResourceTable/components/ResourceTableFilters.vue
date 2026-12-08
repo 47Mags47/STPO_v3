@@ -3,7 +3,8 @@ import Input from '../../../inputs/input/Input.vue';
 import Filter from '../../../inputs/filter/Filter.vue';
 import Ico from '../../../Ico.vue';
 import { http } from '../../../../../js/helpers/http.js';
-import { useResourceTableStore } from '@stores';
+import { useResourceTableStore } from '@storage';
+import { DateTime } from 'luxon';
 
 export default {
     components: {
@@ -32,9 +33,10 @@ export default {
 
     methods: {
         preparePropsFromFilter(filter) {
-            const { type, label, ...rest } = filter;
+            const { type, label, ...rest } = filter
+            const storeValue = this.resourceTableStore.getFilterValue(this.id, rest.name)
 
-            rest.value = this.resourceTableStore.getFilterValue(this.id, rest.name) ?? rest.value
+            rest.value = storeValue ?? rest.value ?? null
 
             return rest;
         },
@@ -45,9 +47,7 @@ export default {
         },
 
         changeHandler(filter, value) {
-            const filters = {
-                ...this.filterValues,
-            };
+            const filters = { ...this.filterValues }
 
             switch (filter.type) {
                 case 'multiSelect':
@@ -64,7 +64,30 @@ export default {
                         values.push(value);
                     }
 
-                    filters[filter.name] = values;
+                    filters[filter.name] = [...values];
+                    break;
+                }
+
+                case 'date': {
+                    if (filter.isRange) {
+                        if (value?.from === null && value?.to === null)
+                            return null
+
+                        filters[filter.name] = {
+                            from: value?.from
+                                ? DateTime.fromJSDate(value.from).toISODate()
+                                : null,
+                            to: value?.to
+                                ? DateTime.fromJSDate(value.to).toISODate()
+                                : null,
+                        }
+                    }
+                    else {
+                       filters[filter.name] = value
+                            ? DateTime.fromJSDate(value).toISODate()
+                            : null;
+                    }
+
                     break;
                 }
 
@@ -73,11 +96,15 @@ export default {
                     break;
             }
 
-            this.filterValues = filters;
+            this.filterValues = { ...filters }
         },
 
         applyFiltersHandler() {
             this.resourceTableStore.setFilters(this.id, this.filterValues);
+
+            this.filterValues = {
+                ...this.resourceTableStore.getFilters(this.id)
+            };
 
             this.httpQuery(this.resourceTableStore.getFilterParams(this.id))
         },
@@ -88,14 +115,19 @@ export default {
             this.httpQuery(this.resourceTableStore.getFilterParams(this.id))
         },
 
-        // OTHER
+        clearHandler(e, filter) {
+            this.resourceTableStore.deleteFilterValue(this.id, filter.name)
+            delete this.filterValues[filter.name]
+        },
+
+        // MATH
         httpQuery(params) {
             http
                 .get(window.location.pathname, {
                     params: {
                         ...params
                     },
-                    requestId: this.id
+                    requestId: this.id,
                 })
                 .then(function(response){
                     this.resourceTableStore.setData(this.id, response.data.data)
@@ -120,6 +152,7 @@ export default {
                         v-bind="preparePropsFromFilter(filter)"
                         :label="filter.label"
                         :on-change="(e, obj, v) => changeHandler(filter, v ?? obj)"
+                        :on-clear="(e) => clearHandler(e, filter)"
                     />
                 </div>
             </div>

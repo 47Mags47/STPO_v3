@@ -1,6 +1,7 @@
 <script>
 import BaseSelect from '../BaseSelect.vue';
 import Input from '../../../Input.vue';
+import { toRaw } from 'vue';
 
 export default {
     components: {
@@ -16,10 +17,6 @@ export default {
 
     props: {
         // INPUT
-        name: {
-            type: String,
-            default: ''
-        },
         value: {
             type: Array,
             default: () => ([])
@@ -38,21 +35,33 @@ export default {
             type: Function,
             default: () => {}
         },
+        onClear: {
+            type: Function,
+            default: () => {}
+        },
     },
 
     methods: {
-        optionClickHandler(optionValue) {
-            if (this.localValue.includes(optionValue))
-                this.localValue = this.localValue.filter(item => item !== optionValue);
+        changeHandler(event, option, value) {
+            if (this.localValue?.includes(value))
+                this.localValue = this.localValue?.filter(item => item !== value)
             else
-                this.localValue.push(optionValue);
+                this.localValue?.push(value)
+
+            this.onChange(event, option, value)
         },
+
+        clearHandler(event) {
+            this.localValue = []
+
+            this.onClear(event)
+        }
     },
 
     watch: {
         value: {
             handler(val) {
-                this.localValue = val
+                this.localValue = structuredClone(toRaw(val ?? []))
             },
             immediate: true
         },
@@ -66,33 +75,7 @@ export default {
         :value="localValue"
         :label-key
         :value-key
-        :on-option-click="optionClickHandler"
-    >
-        <template #option="{ option, selected, onKey }">
-            <Input type="checkbox"
-                :value="Object.get(option, valueKey)"
-                :checked="selected"
-                :name="`${name}[]`"
-                :on-change="(event, v) => onChange(event, option, v)"
-                @keydown="onKey"
-            />
-            <span> {{ Object.get(option, labelKey) }} </span>
-        </template>
-    </BaseSelect>
+        :on-change="changeHandler"
+        :on-clear="clearHandler"
+    />
 </template>
-
-<style lang="sass" scoped>
-.select-list-option
-    padding: 5px 0
-    padding-left: 7px
-
-    display: flex
-    gap: 7px
-
-    cursor: pointer
-
-    &.selected
-        background-color: var(--option-background-selected)
-    &:hover, &.key-hover
-        background-color: var(--option-background-hover)
-</style>

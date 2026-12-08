@@ -1,18 +1,24 @@
 <script>
 import Baseinput from "../../Baseinput.vue";
 import Ico from "../../../../Ico.vue";
+import Input from "../../Input.vue";
 
 export default {
     components: {
         Ico,
         Baseinput,
+        Input
     },
 
     props: {
         // INPUT
+        name: {
+            type: String,
+            default: "",
+        },
         value: {
             type: [Number, Array],
-            default: () => [],
+            default: () => ([]),
         },
         labelKey: {
             type: String,
@@ -36,13 +42,27 @@ export default {
             type: Function,
             default: () => {},
         },
-        onOptionClick: {
+        onChange: {
             type: Function,
             default: () => {},
         },
         onSearch: {
             type: Function,
             default: () => {},
+        },
+        onClear: {
+            type: Function,
+            default: () => {}
+        },
+
+        // HAS
+        hasSearch: {
+            type: Boolean,
+            default: false,
+        },
+        hasClear: {
+            type: Boolean,
+            default: false
         },
 
         // OTHER
@@ -51,10 +71,6 @@ export default {
             default: "single",
         },
         isFilter: {
-            type: Boolean,
-            default: false,
-        },
-        hasSearch: {
             type: Boolean,
             default: false,
         },
@@ -79,7 +95,7 @@ export default {
             const value = this.getOptionValue(option);
 
             return this.type === "multi"
-                ? this.value.some(item => String(item) === String(value))
+                ? this.value?.some(item => String(item) === String(value))
                 : String(this.value) === String(value);
         },
         focusActiveOption() {
@@ -130,6 +146,9 @@ export default {
 
             this.onClose()
         },
+        clearHandler(event) {
+            this.onClear(event)
+        },
         inputClickHandler() {
             this.isOpen = !this.isOpen
 
@@ -140,15 +159,15 @@ export default {
 
             this.onInputClick()
         },
-        optionClickHandler(option) {
+        changeHandler(event, option, value) {
             this.activeElementIndex = this.filteredOptions.findIndex(
-                filteredOption => this.getOptionValue(filteredOption) === this.getOptionValue(option)
+                filteredOption => Number(this.getOptionValue(filteredOption)) === Number(value)
             )
 
             if (this.type === 'single')
                 this.closeHandler()
 
-            this.onOptionClick(this.getOptionValue(option))
+            this.onChange(event, option, value)
         },
         keyDownHandler(e) {
             const keysAllowed = [
@@ -201,7 +220,7 @@ export default {
 
         placeholderValue() {
             if (this.type === 'multi')
-                return `${this.placeholder} ${this.value.length}`;
+                return `${this.placeholder} ${this.value?.length}`;
 
             if (this.type === 'single') {
                 const option = this.options.find(
@@ -233,7 +252,12 @@ export default {
             @click="inputClickHandler"
         >
             <span> {{ placeholderValue }} </span>
-            <Ico class="select-ico" type="chevron-right" />
+            <div class="ico-wrapper">
+                <button v-if="hasClear" @click.stop.prevent="clearHandler">
+                    <Ico class="select-ico x-ico" type="x" />
+                </button>
+                <Ico class="select-ico chevron-ico" type="chevron-right" />
+            </div>
         </div>
 
         <Transition name="dropdown"
@@ -271,13 +295,25 @@ export default {
                             'key-hover': activeElementIndex === index,
                         }"
                     >
-                        <slot
-                            name="option"
-                            :option="option"
-                            :selected="isOptionSelected(option)"
-                            :on-key="keyDownHandler"
-                            @click="optionClickHandler(option)"
+                        <Input
+                            v-if="type==='single'"
+                            type="radio"
+                            :value="getOptionValue(option)"
+                            :checked="isOptionSelected(option)"
+                            :name="`${name}`"
+                            :on-change="(event, v) => changeHandler(event, option, v)"
+                            @keydown="keyDownHandler"
                         />
+                        <Input
+                            v-if="type==='multi'"
+                            type="checkbox"
+                            :value="getOptionValue(option)"
+                            :checked="isOptionSelected(option)"
+                            :name="`${name}[]`"
+                            :on-change="(event, v) => changeHandler(event, option, v)"
+                            @keydown="keyDownHandler"
+                        />
+                        <span>{{ Object.get(option, labelKey) }}</span>
                     </label>
                 </div>
             </div>
@@ -309,11 +345,26 @@ export default {
             text-overflow: ellipsis
             overflow: hidden
 
-        .select-ico
-            height: 100%
-            width: 20px
-            flex-shrink: 0
-            transition: transform .5s ease
+        .ico-wrapper
+            display: flex
+            gap: 5px
+            align-items: center
+            button
+                cursor: pointer
+                &:hover
+                    .x-ico
+                        color: var(--color-red-300)
+
+            .select-ico
+                height: 100%
+                width: 20px
+                flex-shrink: 0
+
+            .x-ico
+                color: var(--color-red-400)
+
+            .chevron-ico
+                transition: transform .5s ease
 
         &.open-up, &.open-down
             .select-ico

@@ -10,10 +10,6 @@ export default{
 
     props:{
         // INPUT
-        name: {
-            type: String,
-            default: null,
-        },
         value:{
             type: [String, Number],
             validator(value){
@@ -45,6 +41,10 @@ export default{
         onChange: {
             type: Function,
             default: () => {},
+        },
+        onClear: {
+            type: Function,
+            default: () => {}
         },
     },
 
@@ -81,9 +81,17 @@ export default{
             return findMonth?.value
         },
 
-        optionClickHandler(optionValue) {
-            this.localValue = this.findMonth(optionValue)
+        changeHandler(event, option, value) {
+            this.localValue = this.findMonth(value)
+
+            this.onChange(event, option, value)
         },
+
+        clearHandler(event) {
+            this.localValue = null
+
+            this.onClear(event)
+        }
     },
 
     watch:{
@@ -105,21 +113,7 @@ export default{
         :placeholder
         label-key="label"
         value-key="value"
-        :on-option-click="optionClickHandler"
-    >
-        <template #option="{ option, selected, onKey }">
-            <Input type="radio"
-                :value="localValue"
-                :checked="selected"
-                :name="`${name}`"
-                :on-change="(event, v) => onChange(event, option, v)"
-                @keydown="onKey"
-            />
-            <span>{{ Object.get(option, 'label') }}</span>
-        </template>
-    </BaseSelect>
+        :on-change="changeHandler"
+        :on-clear="clearHandler"
+    />
 </template>
-
-<style lang="sass" scoped>
-</style>
-

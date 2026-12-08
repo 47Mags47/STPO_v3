@@ -8,7 +8,7 @@ import ResourceTableFilters from './components/ResourceTableFilters.vue';
 import ResourceTableBody from './components/ResourceTableBody.vue';
 import ResourceTableHead from './components/ResourceTableHead.vue';
 import LoadingOverlay from '../../LoadingOverlay.vue';
-import { useResourceTableStore } from '@stores';
+import { useResourceTableStore } from '@storage';
 import { http } from '../../../../js/helpers/http.js';
 
 export default {
@@ -144,23 +144,6 @@ export default {
     },
 
     methods: {
-        initData() {
-            if (this.data === null) {
-                http
-                    .get(this.url)
-                    .then(function(response){
-                        this.resourceTableStore.setData(this.id, response.data.data)
-                        this.resourceTableStore.setMeta(this.id, response.data.meta)
-                        this.resourceTableStore.setLinks(this.id, response.data.links)
-                    }.bind(this))
-            }
-            else {
-                this.resourceTableStore.setData(this.id,  this.data)
-                this.resourceTableStore.setMeta(this.id,  this.meta)
-                this.resourceTableStore.setLinks(this.id, this.links)
-            }
-        },
-
         subscribeChannels() {
             this.channels.forEach(channel => {
                 if (channel.enabled === false)
@@ -238,7 +221,9 @@ export default {
     watch: {
         data: {
             handler(val) {
-                this.initData()
+                this.resourceTableStore.setData(this.id,  val)
+                this.resourceTableStore.setMeta(this.id,  this.meta)
+                this.resourceTableStore.setLinks(this.id, this.links)
             },
             deep: true
         }
@@ -246,7 +231,21 @@ export default {
 
     created() {
         this.resourceTableStore.create(this.id)
-        this.initData()
+
+        if (this.data === null) {
+            http
+                .get(this.url)
+                .then(function(response){
+                    this.resourceTableStore.setData(this.id, response.data.data)
+                    this.resourceTableStore.setMeta(this.id, response.data.meta)
+                    this.resourceTableStore.setLinks(this.id, response.data.links)
+                }.bind(this))
+        }
+        else {
+            this.resourceTableStore.setData(this.id,  this.data)
+            this.resourceTableStore.setMeta(this.id,  this.meta)
+            this.resourceTableStore.setLinks(this.id, this.links)
+        }
     },
 
     async mounted() {

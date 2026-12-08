@@ -50,6 +50,10 @@ export default {
             type: Function,
             default: () => {}
         },
+        onClear: {
+            type: Function,
+            default: () => {}
+        },
 
         // OTHER
         isFilter: {
@@ -57,6 +61,10 @@ export default {
             default: false
         },
         isOpen: {
+            type: Boolean,
+            default: false
+        },
+        hasClear: {
             type: Boolean,
             default: false
         },
@@ -84,7 +92,11 @@ export default {
             this.localIsOpen = false
 
             this.onClose(e)
-        }
+        },
+
+        clearHandler(event) {
+            this.onClear(event)
+        },
     },
 
     watch: {
@@ -110,6 +122,9 @@ export default {
                     @click.stop="isFilter ? openClickHandler($event) : null"
                 >
                     <span> {{ placeholder }} </span>
+                    <button v-if="hasClear" @click.stop.prevent="clearHandler">
+                        <Ico class="x-ico" type="x" />
+                    </button>
                 </div>
 
                 <template v-if="Array.isArray(value)">
@@ -152,6 +167,20 @@ export default {
 
     .base-select-popup-input
         @include input()
+
+        justify-content: space-between
+
+        button
+            cursor: pointer
+            .x-ico
+                height: 100%
+                width: 20px
+                flex-shrink: 0
+                color: var(--color-red-400)
+
+            &:hover
+                .x-ico
+                    color: var(--color-red-300)
 
         &.filter
             cursor: pointer

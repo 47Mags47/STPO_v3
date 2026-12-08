@@ -51,6 +51,10 @@ export default {
             type: Function,
             default: () => {}
         },
+        onClear: {
+            type: Function,
+            default: () => {}
+        },
 
         // OTHER
         isRange: {
@@ -60,6 +64,10 @@ export default {
         mode: {
             type: String,
             default: 'date'
+        },
+        hasClear: {
+            type: Boolean,
+            default: false,
         },
     },
     data() {
@@ -159,6 +167,10 @@ export default {
             <div class="overlay absolute right-0 h-full w-[22px] bg-(--background-color)"></div>
         </div>
 
+        <button v-if="hasClear" @click.stop.prevent="onClear">
+            <Ico class="x-ico" type="x" />
+        </button>
+
         <div class="ico-wrapper w-[16px] mr-2! cursor-pointer shrink-0">
             <Ico type="calendar" class="ico" @click.stop="onPopupClick" />
         </div>
@@ -174,10 +186,23 @@ export default {
     width: 100%
     padding: 4px 12px
 
+    button
+        cursor: pointer
+        .x-ico
+            height: 100%
+            width: 20px
+            flex-shrink: 0
+            color: var(--color-red-400)
+
+        &:hover
+            .x-ico
+                color: var(--color-red-300)
+
     .date-input-wrapper-from
         flex: 1
         height: 100%
         position: relative
+        min-width: 0
 
         .custom-date-input
             display: block
@@ -188,9 +213,7 @@ export default {
         flex: 1
         height: 100%
         position: relative
-
-            width: 25px
-            height: 100%
+        min-width: 0
 
         .custom-date-input
             display: block
