@@ -122,7 +122,7 @@ export default {
                     @click.stop="isFilter ? openClickHandler($event) : null"
                 >
                     <span> {{ placeholder }} </span>
-                    <button v-if="hasClear" @click.stop.prevent="clearHandler">
+                    <button v-if="hasClear && value.length !== 0" @click.stop.prevent="clearHandler">
                         <Ico class="x-ico" type="x" />
                     </button>
                 </div>
@@ -177,6 +177,7 @@ export default {
                 width: 20px
                 flex-shrink: 0
                 color: var(--color-red-400)
+                transition: color .5s ease
 
             &:hover
                 .x-ico

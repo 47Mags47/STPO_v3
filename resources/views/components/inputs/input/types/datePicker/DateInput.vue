@@ -104,7 +104,7 @@ export default {
             <div class="overlay absolute right-0 h-full w-[22px] bg-(--background-color)"></div>
         </div>
 
-        <button v-if="hasClear" @click.stop.prevent="onClear">
+        <button v-if="hasClear && localValue" @click.stop.prevent="onClear">
             <Ico class="x-ico" type="x" />
         </button>
 
