@@ -167,7 +167,7 @@ export default {
             <div class="overlay absolute right-0 h-full w-[22px] bg-(--background-color)"></div>
         </div>
 
-        <button v-if="hasClear" @click.stop.prevent="onClear">
+        <button v-if="hasClear && ( localValueFrom || localValueTo )" @click.stop.prevent="onClear">
             <Ico class="x-ico" type="x" />
         </button>
 
@@ -199,15 +199,15 @@ export default {
                 color: var(--color-red-300)
 
     .date-input-wrapper-from
-        flex: 1
         height: 100%
         position: relative
-        min-width: 0
+        width: 8rem
 
         .custom-date-input
             display: block
             padding: 0
             border: 0
+            height: 100%
 
     .date-input-wrapper-to
         flex: 1
@@ -219,4 +219,5 @@ export default {
             display: block
             padding: 0
             border: 0
+            height: 100%
 </style>
