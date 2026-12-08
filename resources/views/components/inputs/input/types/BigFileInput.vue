@@ -17,6 +17,11 @@ export default {
     props: {
         name: {
             type: String,
+            default: null
+        },
+        placeholder: {
+            type: String,
+            default: null
         }
     },
     data() {
@@ -88,7 +93,7 @@ export default {
         <div class="flex gap-3">
             <input type="hidden" :name :value="serverConfig.id">
             <input type="file" class="upload-input" ref="uploadInput" @change="changeFileInputHandler">
-            <StringInput class="file-name-input" :value="file.name ?? ''" readonly />
+            <StringInput class="file-name-input" :value="file.name ?? placeholder" readonly />
             <BlueButton class="add-file-button" :onClick="addFileButtonClickHandler">
                 <Ico type="file" />
             </BlueButton>
