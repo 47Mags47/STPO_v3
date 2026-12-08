@@ -98,7 +98,7 @@ export default {
             {
                 color: 'blue',
                 ico: 'pen',
-                onClick: editButtonClickHandler
+                onClick: editButtonClickHandler,
             },
             {
                 color: 'blue',

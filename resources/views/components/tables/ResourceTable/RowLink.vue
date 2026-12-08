@@ -31,7 +31,7 @@ export default {
             type: Object,
             default: () => ({ })
         },
-        visible: {
+        isVisible: {
             type: [Boolean, Function],
             default: true
         },
@@ -49,11 +49,11 @@ export default {
 
     computed:{
         checkVisible(){
-            if(typeof this.visible === 'boolean')
-                return this.visible
+            if(typeof this.isVisible === 'boolean')
+                return this.isVisible
 
-            if(typeof this.visible === 'function')
-                return this.visible(this.row)
+            if(typeof this.isVisible === 'function')
+                return this.isVisible(this.row)
         },
         icoValue() {
             if(typeof this.ico === 'string')
@@ -111,7 +111,7 @@ export default {
                     <Ico v-if="icoValue" :type="icoValue" />
                 </RedButton>
                 <RedButton v-else-if="colorValue === 'red' && text" class="w-fit!" :onclick="buttonClickHandler" >
-                     <span class="p-2!"> {{ text }} </span>
+                        <span class="p-2!"> {{ text }} </span>
                 </RedButton>
             </template>
         </template>

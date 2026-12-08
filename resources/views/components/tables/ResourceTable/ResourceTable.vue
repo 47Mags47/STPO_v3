@@ -173,6 +173,11 @@ export default {
         visibleColumns() {
             return this.columns.filter(column => column.isVisible !== false);
         },
+        // Исключаем колонки в которые rowLinks isVisible = false
+        // Если функция, вычисляем её в RowLink.vue
+        visibleRowLinks() {
+            return this.rowLinks.filter(link => link.isVisible !== false);
+        },
         tableHeadValues() {
             let headValues = []
 
@@ -187,16 +192,12 @@ export default {
                 })
             })
 
-            this.rowLinks.forEach(col => {
-                headValues.push({
-                    title: ''
-                })
+            this.visibleRowLinks.forEach(col => {
+                headValues.push({ title: '' })
             })
 
             this.actions.forEach(col => {
-                headValues.push({
-                    title: ''
-                })
+                headValues.push({ title: '' })
             })
 
             if (this.hasEditButton)
@@ -297,7 +298,7 @@ export default {
             <col v-if="hasShowButton    && table.data.length > 0" width="60px" />
             <col v-if="hasEditButton    && table.data.length > 0" width="60px" />
 
-            <col v-for="link in rowLinks"   :width="link.width ?? '60px'"/>
+            <col v-for="link in visibleRowLinks"   :width="link.width ?? '60px'"/>
         </template>
 
         <template v-if="table.data.length > 0" #thead>
@@ -313,7 +314,7 @@ export default {
                 :id
                 :data="table.data"
                 :columns="visibleColumns"
-                :row-links
+                :row-links="visibleRowLinks"
                 :row-classes
                 :has-show-button
                 :has-edit-button

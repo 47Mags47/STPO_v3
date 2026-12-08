@@ -48,6 +48,10 @@ export default {
             type: String,
             default: 'date'
         },
+        hasClear: {
+            type: Boolean,
+            default: false,
+        },
     },
     data() {
         return {
