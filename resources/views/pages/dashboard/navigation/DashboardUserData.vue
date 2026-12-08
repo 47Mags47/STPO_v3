@@ -77,7 +77,7 @@ export default {
                     name: 'first_name',
                     label: '* Имя',
                     value: this.first_name,
-                    disabled: this.formDisabled,
+                    readonly: this.formDisabled,
                     onInput: (val) => {
                         this.first_name = val.target.value
                     }
@@ -87,7 +87,7 @@ export default {
                     name: 'last_name',
                     label: 'Фамилия',
                     value: this.last_name,
-                    disabled: this.formDisabled,
+                    readonly: this.formDisabled,
                     onInput: (val) => {
                         this.last_name = val.target.value
                     }
@@ -97,7 +97,7 @@ export default {
                     name: 'middle_name',
                     label: 'Отчество',
                     value: this.middle_name,
-                    disabled: this.formDisabled,
+                    readonly: this.formDisabled,
                     onInput: (val) => {
                         this.middle_name = val.target.value
                     }
@@ -114,21 +114,21 @@ export default {
                     name: 'login',
                     label: '* Логин',
                     value: this.current_user.login,
-                    disabled: this.formDisabled
+                    readonly: this.formDisabled
                 },
                 {
                     type: 'string',
                     name: 'email',
                     label: 'почта',
                     value: this.current_user.email,
-                    disabled: true
+                    readonly: true
                 },
                 {
                     type: 'string',
                     name: 'division',
                     label: 'организация',
                     value: this.current_user.current_division?.name,
-                    disabled: true
+                    readonly: true
                 },
                 {
                     type: 'phone',
@@ -137,7 +137,7 @@ export default {
                     hasDob: true,
                     value: this.current_user.phone,
                     dobValue: this.current_user.phone_dob,
-                    disabled: this.formDisabled
+                    readonly: this.formDisabled
                 },
             ]
         }
