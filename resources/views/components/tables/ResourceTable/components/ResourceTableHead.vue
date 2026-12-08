@@ -2,44 +2,59 @@
 import TableRow from '../../components/TableRow.vue';
 import TableTh from '../../components/TableTh.vue';
 import Ico from '../../../Ico.vue';
-import { router, Form } from '@inertiajs/vue3';
+import { http } from '../../../../../js/helpers/http.js';
+import { useResourceTableStore } from '@stores';
 
 export default {
     components: {
         TableRow,
         TableTh,
-        Form,
         Ico,
     },
 
     props: {
+        id: {
+            type: String,
+            default: `resource-table:${window.location.pathname}`
+        },
         tableHeadValues: {
             type: Array,
             default: () => []
         }
     },
 
-    methods: {
-        getCurrentSort(name) {
-            return new URLSearchParams(window.location.search)
-                .get(`sort[${name}]`) ?? null;
-        },
+    data() {
+        return {
+            currentSort: {},
+            resourceTableStore: useResourceTableStore(),
+        }
+    },
 
+    methods: {
         sortClickHandler(name) {
             if (!name)
                 return;
 
-            const currentSort = this.getCurrentSort(name);
+            const direction = this.currentSort[name] === 'asc'
+                ? 'desc'
+                : 'asc'
 
-            router.get(window.location.pathname, {
-                sort: {
-                    [name]: currentSort === 'asc' ? 'desc' : 'asc'
-                }
-            }, {
-                preserveState: true,
-                preserveScroll: true,
-            });
-        }
+            this.currentSort[name] = direction
+
+            http.get(window.location.pathname, {
+                    params: {
+                        sort: {
+                            [name]: direction
+                        },
+                    },
+                    requestId: this.id
+                })
+                .then(function(response){
+                    this.resourceTableStore.setData(this.id, response.data.data)
+                    this.resourceTableStore.setMeta(this.id, response.data.meta)
+                    this.resourceTableStore.setLinks(this.id, response.data.links)
+                }.bind(this))
+        },
     },
 }
 </script>
@@ -49,8 +64,8 @@ export default {
     <TableRow>
         <TableTh
             v-for="thValue in tableHeadValues"
-            :class="{ 'column-filtered': thValue.isFiltered }"
-            v-tooltip="thValue.isFiltered ? 'К таблице применён фильтр по этой колонке' : null"
+            :class="{ 'column-filtered': thValue.hasFilter }"
+            v-tooltip="thValue.hasFilter ? 'К таблице применён фильтр по этой колонке' : null"
         >
             <div
                 v-if="![undefined, null, ''].includes(thValue.title)"
@@ -63,15 +78,15 @@ export default {
 
                 <div class="column-indicators">
                     <Ico
-                        v-if="thValue.isFiltered"
+                        v-if="thValue.hasFilter"
                         fill
                         type="funnel"
                     />
                     <Ico
-                        v-if="thValue.sortName"
+                        v-if="thValue.hasSort"
                         type="triangle"
                         fill
-                        :class="getCurrentSort(thValue.sortName) === 'asc' ? '' : 'rotate-180'"
+                        :class="this.currentSort[thValue.sortName] === 'asc' ? '' : 'rotate-180'"
                     />
                 </div>
             </div>

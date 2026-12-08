@@ -20,7 +20,7 @@ export default {
         sbm="Добавить"
         :action="route('appeal.themes.store')"
         :inputs="[
-{
+            {
                 type: 'string',
                 name: 'name',
                 label: 'Наименование',
@@ -31,6 +31,11 @@ export default {
                 name: 'group_id',
                 label: 'Группа',
                 options: groups,
+            },
+            {
+                type: 'checkbox',
+                name: 'is_default',
+                label: 'Установить по умолчанию',
             },
         ]"
     >

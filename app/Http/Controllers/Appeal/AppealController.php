@@ -20,6 +20,9 @@ class AppealController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return Appeal::hasPermission()->getResource();
+
         return Inertia::render('appeal/appeals/index', [
             'appeals' => fn() => Appeal::hasPermission()->getResource(),
             'senders' => fn() => User::whereIn('id', Appeal::select('sender_id')->distinct()->pluck('sender_id'))->get()->toResourceCollection(),

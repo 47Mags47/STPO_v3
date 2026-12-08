@@ -5,6 +5,7 @@ import ResourceTable from '../../../../tables/ResourceTable/ResourceTable.vue';
 import Input from '../../Input.vue';
 import RedButton from '../../../../buttons/RedButton.vue';
 import BlueButton from '../../../../buttons/BlueButton.vue';
+import LoadingOverlay from '../../../../LoadingOverlay.vue';
 
 export default {
     provide() {
@@ -17,7 +18,9 @@ export default {
         Input,
         ResourceTable,
         Ico,
-        RedButton, BlueButton,
+        RedButton,
+        BlueButton,
+        LoadingOverlay,
     },
 
     props: {
@@ -116,7 +119,8 @@ export default {
                     params: {
                         ...this.urlParams,
                         ...params
-                    }
+                    },
+                    requestId: this.name
                 })
                 .then(function(response){
                     this.data = response.data.data
@@ -152,6 +156,7 @@ export default {
 
 <template>
     <div class="select-popup-content size-full overflow-y-auto">
+        <LoadingOverlay :request-id="name"/>
         <ResourceTable
             v-bind="$attrs"
             :id="`popup-table-${name}`"

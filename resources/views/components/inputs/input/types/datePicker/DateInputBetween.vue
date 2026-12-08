@@ -137,7 +137,7 @@ export default {
             <Baseinput
                 :type="mode"
                 class="custom-date-input"
-                :name="`${name}_from`"
+                :name="`${name}[from]`"
                 :value="localValueFrom"
                 :on-change="fromChangeHandler"
                 @blur="fromChangeHandler"
@@ -150,7 +150,7 @@ export default {
             <Baseinput
                 :type="mode"
                 class="custom-date-input"
-                :name="`${name}_to`"
+                :name="`${name}[to]`"
                 :value="localValueTo"
                 :on-change="toChangeHandler"
                 @blur="toChangeHandler"

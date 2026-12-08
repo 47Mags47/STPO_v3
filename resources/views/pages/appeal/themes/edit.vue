@@ -36,6 +36,12 @@ export default {
                 options: groups,
                 value: theme.group.id,
             },
+            {
+                type: 'checkbox',
+                checked: theme.is_default,
+                name: 'is_default',
+                label: 'Установить по умолчанию',
+            },
         ]"
     >
     </ResourceForm>

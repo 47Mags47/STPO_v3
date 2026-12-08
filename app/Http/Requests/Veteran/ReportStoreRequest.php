@@ -9,9 +9,9 @@ class ReportStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'all'       => ['required', 'integer', 'min:0'],
-            'online'    => ['required', 'integer', 'min:0'],
-            'MFC'       => ['required', 'integer', 'min:0'],
+            'all'       => ['required', 'integer', 'min:0', 'max:1000000'],
+            'online'    => ['required', 'integer', 'min:0', 'max:1000000'],
+            'MFC'       => ['required', 'integer', 'min:0', 'max:1000000'],
         ];
     }
 }

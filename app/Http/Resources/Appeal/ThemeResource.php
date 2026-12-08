@@ -17,6 +17,7 @@ class ThemeResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
+            'is_default' => $this->is_default,
             'group' => [
                 'id' => $this->group->id,
                 'name' => $this->group->name,

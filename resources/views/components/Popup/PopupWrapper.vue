@@ -1,11 +1,9 @@
 <script>
-import LoadingOverlay from '../LoadingOverlay.vue';
 import PopupHeader from './PopupHeader.vue';
 
 export default {
     components: {
         PopupHeader,
-        LoadingOverlay
     },
 
     props: {
@@ -330,9 +328,6 @@ export default {
                 :has-resize
                 @mousedown="startDrag"
             />
-
-            <!-- Оверлей вынесен из скроллируемой области, чтобы не зависеть от прокрутки контента -->
-            <LoadingOverlay :is-global="false"/>
 
             <div
                 class="w-full flex-1 overflow-y-auto"

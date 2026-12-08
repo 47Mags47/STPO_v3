@@ -79,8 +79,8 @@ export default {
             const value = this.getOptionValue(option);
 
             return this.type === "multi"
-                ? this.value.includes(value)
-                : this.value === value;
+                ? this.value.some(item => String(item) === String(value))
+                : String(this.value) === String(value);
         },
         focusActiveOption() {
             this.$nextTick(() => {
@@ -276,7 +276,7 @@ export default {
                             :option="option"
                             :selected="isOptionSelected(option)"
                             :on-key="keyDownHandler"
-                            :on-option-click="() => optionClickHandler(option)"
+                            @click="optionClickHandler(option)"
                         />
                     </label>
                 </div>

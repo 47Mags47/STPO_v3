@@ -31,7 +31,8 @@ class ResultFile extends FileModel
 
     ### Связи
     ##################################################
-    public function SFRFile(): BelongsTo{
+    public function sfrFile(): BelongsTo
+    {
         return $this->belongsTo(SFRFile::class, 'sfr_file_id');
     }
 }

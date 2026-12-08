@@ -15,7 +15,7 @@ export default {
         :action="route('sfr.fsd.transit-categories.store')"
         :inputs="[
             {
-                type: 'string',
+                type: 'number',
                 name: 'wp_category_id',
                 label: 'wp ID',
             },

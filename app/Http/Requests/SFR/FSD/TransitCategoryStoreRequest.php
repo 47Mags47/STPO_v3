@@ -15,7 +15,7 @@ class TransitCategoryStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'wp_category_id' => ['required', 'unique:'. TransitCategory::class .',wp_category_id'],
+            'wp_category_id'    => ['required', 'integer', 'min:0', 'max:1000000', 'unique:'. TransitCategory::class .',wp_category_id'],
             'name'              => ['required', 'string', 'min:1', 'max:255']
         ];
     }

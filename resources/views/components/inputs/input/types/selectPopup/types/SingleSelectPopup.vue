@@ -44,7 +44,7 @@ export default {
             this.localValue = Object.get(option, this.valueKey)
             this.localLabel = Object.get(option, this.labelKey)
 
-            this.onChange(e, option)
+            this.onChange(e, option, this.localValue)
         },
     },
 

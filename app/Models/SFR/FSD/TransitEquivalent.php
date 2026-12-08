@@ -21,6 +21,11 @@ class TransitEquivalent extends BaseModel
         'category_id',
     ];
 
+    protected $casts = [
+        'date_start' => 'date',
+        'date_end'   => 'date',
+    ];
+
     ### Методы
     ##################################################
     //

@@ -35,7 +35,7 @@ class PaymentFileController extends Controller
                 'division_id' => user()->getCurrentDivision()?->id
             ]);
 
-            $after = fn(PaymentFile $paymentFile) => new ReadPaymentFileJob($paymentFile->id);
+            $after = fn(PaymentFile $paymentFile) => new ReadPaymentFileJob($paymentFile);
 
             UploadFile::moveToModel($uploadFileId, PaymentFile::class, $data, [$after]);
         }

@@ -4,7 +4,8 @@ namespace App\Models\SFR\FSD;
 
 use App\Classes\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 class TransitCategory extends BaseModel
 {
@@ -21,12 +22,25 @@ class TransitCategory extends BaseModel
 
     ### Методы
     ##################################################
-    //
+    public function equivalentAt(Carbon $inDate): ?TransitEquivalent
+    {
+        return $this->equivalents()
+            ->where('date_start', '<=', $inDate)
+            ->where(fn($q) => $q
+                ->whereNull('date_end')
+                ->orWhere('date_end', '>=', $inDate))
+            ->first();
+    }
 
     ### Связи
     ##################################################
-    public function equivalent(): HasOne
+    public function equivalents(): HasMany
     {
-        return $this->hasOne(TransitEquivalent::class, 'category_id');
+        return $this->hasMany(TransitEquivalent::class, 'category_id');
+    }
+
+    public function recipients(): HasMany
+    {
+        return $this->hasMany(TransitRecipient::class, 'wp_category_id', 'wp_category_id');
     }
 }

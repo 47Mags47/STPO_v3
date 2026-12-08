@@ -11,10 +11,9 @@ class SendersApiController extends Controller
 {
     public function index()
     {
-        return SenderResource::collection(
-            User::whereIn('id', Appeal::select('sender_id')->distinct()->pluck('sender_id'))
-                ->filter()
-                ->paginate(25)
-        );
+        return User::whereIn('id', Appeal::select('sender_id')->distinct()->pluck('sender_id'))
+            ->getResource(resourceClass: SenderResource::class);
+
+
     }
 }

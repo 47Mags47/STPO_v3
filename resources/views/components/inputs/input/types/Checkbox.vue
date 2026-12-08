@@ -11,6 +11,7 @@ export default {
 <template>
     <BaseInput
         v-bind="$attrs"
+        :value="$attrs.value ? $attrs.value : 1"
         type="checkbox"
     />
 </template>

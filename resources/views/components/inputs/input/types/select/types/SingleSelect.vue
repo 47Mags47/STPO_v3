@@ -66,13 +66,12 @@ export default {
         :value-key
         :on-option-click="optionClickHandler"
     >
-        <template #option="{ option, selected, onKey, onOptionClick }">
+        <template #option="{ option, selected, onKey }">
             <Input type="radio"
                 :value="localValue"
                 :checked="selected"
                 :name="`${name}`"
-                :on-change="(event) => onChange(event, option)"
-                @click="onOptionClick"
+                :on-change="(event, v) => onChange(event, option, v)"
                 @keydown="onKey"
             />
             <span>{{ Object.get(option, labelKey) }}</span>

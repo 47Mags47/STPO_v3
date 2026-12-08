@@ -12,7 +12,13 @@ class ReadSFRFileJob implements ShouldQueue
 {
     use Queueable;
 
-    public function __construct(public SFRFile $SFRFile)
+    public $tries = 3;
+
+    public $backoff = 30;
+
+    public $timeout = 300;
+
+    public function __construct(public SFRFile $sfrFile)
     {
         $this->onQueue('SFR-FSD');
     }
@@ -20,38 +26,44 @@ class ReadSFRFileJob implements ShouldQueue
     public function middleware(): array
     {
         return [
-            (new WithoutOverlapping("file:" . $this->SFRFile->file_id))->shared()
+            (new WithoutOverlapping('file:'.$this->sfrFile->file_id))
+                ->expireAfter(600)
+                ->shared(),
         ];
     }
 
     public function handle(): void
     {
-        $this->SFRFile->setStatus('reading');
+        $this->sfrFile->setStatus('reading');
 
-        $file = fopen($this->SFRFile->fullPath, 'r');
+        $fileCursor = openFile($this->sfrFile);
 
-        $date_start = $this->SFRFile->in_date->startOfMonth();
-        $date_end = $this->SFRFile->in_date->endOfMonth();
+        $date_start = $this->sfrFile->in_date->startOfMonth();
+        $date_end = $this->sfrFile->in_date->endOfMonth();
 
-        while (!feof($file)) {
-            $line = mb_convert_encoding(fgets($file), 'UTF-8', 'CP-866');
+        while (! feof($fileCursor)) {
+            $line = mb_convert_encoding(fgets($fileCursor), 'UTF-8', 'CP-866');
 
-            if (!preg_match("/^О[0-9]{3}-[0-9]{3}-[0-9]{3}.*$/", $line))
+            if (! preg_match('/^О[0-9]{3}-[0-9]{3}-[0-9]{3}.*$/', $line)) {
                 continue;
+            }
 
-            if (Carbon::make(mb_substr($line, 1184, 10)) < $date_start){
+            if (Carbon::make(mb_substr($line, 1184, 10)) < $date_start) {
                 $date_start = Carbon::make(mb_substr($line, 1184, 10))->startOfMonth();
             }
 
-            if (Carbon::make(mb_substr($line, 1194, 10)) > $date_end)
+            if (Carbon::make(mb_substr($line, 1194, 10)) > $date_end) {
                 $date_end = Carbon::make(mb_substr($line, 1194, 10))->endOfMonth();
+            }
         }
 
-        $this->SFRFile->update([
+        fclose($fileCursor);
+
+        $this->sfrFile->update([
             'date_start' => $date_start,
             'date_end' => $date_end,
         ]);
 
-        $this->SFRFile->setStatus('ok');
+        $this->sfrFile->setStatus('ok');
     }
 }

@@ -35,7 +35,10 @@ class ThemeController extends Controller
 
     public function store(ThemeStoreRequest $request)
     {
-        Theme::create($request->validated());
+        $theme = Theme::create($request->validated());
+
+        if($theme->is_default)
+            Theme::where('id', '<>', $theme->id)->update(['is_default' => false]);
 
         return redirect()->route('appeal.themes.index')->with('success', 'Запись успешно создана');
     }
@@ -52,11 +55,17 @@ class ThemeController extends Controller
     {
         $theme->update($request->validated());
 
+        if($theme->is_default)
+            Theme::where('id', '<>', $theme->id)->update(['is_default' => false]);
+
         return redirect()->route('appeal.themes.index')->with('success', 'Запись успешно обновлена');
     }
 
     public function destroy(Theme $theme)
     {
+        if($theme->is_default)
+            return redirect()->back()->with('error', 'Нельзя удалить тему по умолчанию');
+
         $theme->delete();
 
         return redirect()->back()->with('success', 'Запись удалена');

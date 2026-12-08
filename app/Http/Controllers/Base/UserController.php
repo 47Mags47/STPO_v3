@@ -19,12 +19,11 @@ class UserController extends Controller
     {
         if ($request->hasFile('avatar')) {
             $avatar = File::factory()->create([
+                'disk' => 'public',
                 'path' => 'avatars'
             ]);
 
-
-            $request->file('avatar')->storeAs($avatar->path, $avatar->name);
-
+            $request->file('avatar')->storeAs($avatar->path, $avatar->name, $avatar->disk);
 
             $avatar->setStatus('ok');
             $user->update(['avatar_id' => $avatar?->id]);
