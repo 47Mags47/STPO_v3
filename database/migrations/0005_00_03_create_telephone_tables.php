@@ -27,6 +27,7 @@ return new class extends Migration {
             $table->id();
             $table->foreignId('group_id')->constrained(Group::getTableName());
             $table->foreignId('user_id')->constrained(User::getTableName());
+            $table->foreignId('division_id')->constrained('administrate__divisions');
             $table->timestamps();
         });
 

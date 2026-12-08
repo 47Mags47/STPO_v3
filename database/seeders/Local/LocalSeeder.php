@@ -39,5 +39,9 @@ class LocalSeeder extends Seeder
 
         $this->call(Veteran\DateSeeder::class);
         $this->call(Veteran\ReportSeeder::class);
+
+        $this->call(Telephone\GroupSeeder::class);
+        $this->call(Telephone\ContactSeeder::class);
+        $this->call(Telephone\PhoneSeeder::class);
     }
 }

@@ -2,21 +2,41 @@
 
 namespace App\Models\Telephone;
 
-use App\Classes\BasePivotModel;
+use App\Classes\BaseModel;
 use App\Models\Base\User;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Group extends BasePivotModel
+class Group extends BaseModel
 {
-    use SoftDeletes;
+    use HasFactory;
 
     protected $table = 'telephone__groups';
+
     protected $fillable = [
         'name',
-        'parent_id'
+        'parent_id',
     ];
+
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'parent_id');
+    }
+
+    public function children(): HasMany
+    {
+        return $this->hasMany(self::class, 'parent_id');
+    }
+
+    public function contacts(): BelongsToMany
+    {
+        return $this->belongsToMany(Contact::class, 'telephone__contact_pivot_group', 'group_id', 'contact_id')
+            ->using(ContactGroup::class)
+            ->withPivot('id')
+            ->withTimestamps();
+    }
 
     public function admins(): BelongsToMany
     {

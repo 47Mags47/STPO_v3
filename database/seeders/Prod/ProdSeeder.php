@@ -33,5 +33,7 @@ class ProdSeeder extends Seeder
         $this->call(SFR\FSD\ASPPaymentCategorySeeder::class);
 
         $this->call(Auth\SuperUserSeeder::class);
+
+         $this->call(Telephone\PhoneTypeSeeder::class);
     }
 }
