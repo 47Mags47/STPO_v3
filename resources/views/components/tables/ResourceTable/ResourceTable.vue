@@ -57,6 +57,18 @@ export default {
             type: [Boolean, Function],
             default: true
         },
+        showButtonIco: {
+            type: [String, Function],
+            default: 'arrow-up'
+        },
+        editButtonIco: {
+            type: [String, Function],
+            default: 'pen'
+        },
+        deleteButtonIco: {
+            type: [String, Function],
+            default: 'trash'
+        },
 
         // HANDLERS
         onCreateButtonClick: {
@@ -319,6 +331,9 @@ export default {
                 :has-show-button
                 :has-edit-button
                 :has-delete-button
+                :show-button-ico
+                :edit-button-ico
+                :delete-button-ico
                 :on-show="onShowButtonClick"
                 :on-edit="onEditButtonClick"
                 :on-delete="onDeleteButtonClick"

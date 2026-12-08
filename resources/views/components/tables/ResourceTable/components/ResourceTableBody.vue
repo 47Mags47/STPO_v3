@@ -2,9 +2,8 @@
 import TableRow from '../../components/TableRow.vue';
 import TableTd from '../../components/TableTd.vue';
 import RowLink from '../RowLink.vue';
-import ShowButton from '../../buttons/ShowButton.vue';
-import DeleteButton from '../../buttons/DeleteButton.vue';
-import EditButton from '../../buttons/EditButton.vue';
+import BlueButton from '../../../buttons/BlueButton.vue';
+import RedButton from '../../../buttons/RedButton.vue';
 import Ico from '../../../Ico.vue';
 import { h } from 'vue';
 
@@ -13,7 +12,8 @@ export default {
     components: {
         RowLink,
         TableRow, TableTd,
-        ShowButton, DeleteButton, EditButton,
+        BlueButton,
+        RedButton,
         Ico,
     },
     props: {
@@ -38,6 +38,22 @@ export default {
             type: [Array, String, Function, Object],
             default: null
         },
+
+        // ICO
+        showButtonIco: {
+            type: [String, Function],
+            default: 'arrow-up'
+        },
+        editButtonIco: {
+            type: [String, Function],
+            default: 'pen'
+        },
+        deleteButtonIco: {
+            type: [String, Function],
+            default: 'trash'
+        },
+
+        // HAS
         hasShowButton: {
             type: [Boolean, Function],
             default: false,
@@ -170,15 +186,21 @@ export default {
             </template>
 
             <TableTd v-if="checkRowHasDeleteButton(row)">
-                <DeleteButton @click="() => onDelete(row)" />
+                <RedButton @click="() => onDelete(row)">
+                    <Ico :type="typeof deleteButtonIco === 'function' ? deleteButtonIco(row) : deleteButtonIco" />
+                </RedButton>
             </TableTd>
 
             <TableTd v-if="checkRowHasShowButton(row)">
-                <ShowButton @click="() => onShow(row)" />
+                <BlueButton @click="() => onShow(row)">
+                    <Ico :type="typeof showButtonIco === 'function' ? showButtonIco(row) : showButtonIco" />
+                </BlueButton>
             </TableTd>
 
             <TableTd v-if="checkRowHasEditButton(row)">
-                <EditButton @click="() => onEdit(row)" />
+                <BlueButton @click="() => onEdit(row)">
+                    <Ico :type="typeof editButtonIco === 'function' ? editButtonIco(row) : editButtonIco" />
+                </BlueButton>
             </TableTd>
 
             <RowLink

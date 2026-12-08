@@ -100,17 +100,17 @@ export default {
             </template>
             <template v-else>
                 <!-- HACK убрать дублирование кода (придётся повозиться с классами) -->
-                <BlueButton v-if="colorValue === 'blue' && icoValue !== 'circle'" class="ico-button" :onclick="buttonClickHandler" >
+                <BlueButton v-if="colorValue === 'blue' && icoValue !== 'circle'" :onclick="buttonClickHandler" >
                     <Ico :type="icoValue" />
                 </BlueButton>
-                <BlueButton v-else-if="colorValue === 'blue' && text" class="w-fit!" :onclick="buttonClickHandler" >
+                <BlueButton v-else-if="colorValue === 'blue' && text" :onclick="buttonClickHandler" >
                     <span class="p-2!"> {{ text }} </span>
                 </BlueButton>
 
-                <RedButton v-if="colorValue === 'red' && icoValue !== 'circle'" class="ico-button" :onclick="buttonClickHandler" >
+                <RedButton v-if="colorValue === 'red' && icoValue !== 'circle'" :onclick="buttonClickHandler" >
                     <Ico v-if="icoValue" :type="icoValue" />
                 </RedButton>
-                <RedButton v-else-if="colorValue === 'red' && text" class="w-fit!" :onclick="buttonClickHandler" >
+                <RedButton v-else-if="colorValue === 'red' && text" :onclick="buttonClickHandler" >
                         <span class="p-2!"> {{ text }} </span>
                 </RedButton>
             </template>

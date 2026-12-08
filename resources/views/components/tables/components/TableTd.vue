@@ -169,6 +169,11 @@ td
     padding: 7px 10px
 
     display: flex
+
+    :deep(button)
+        width: fit-content
+        padding: 8px
+
     &.top-left
         justify-content: flex-start
         align-items: center
