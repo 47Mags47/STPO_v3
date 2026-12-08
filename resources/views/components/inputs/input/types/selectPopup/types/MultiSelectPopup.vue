@@ -1,4 +1,5 @@
 <script>
+import { toRaw } from 'vue';
 import BaseSelectPopup from '../BaseSelectPopup.vue';
 
 export default {
@@ -30,6 +31,10 @@ export default {
             type: Function,
             default: () => {}
         },
+        onClear: {
+            type: Function,
+            default: () => {}
+        },
     },
 
     data() {
@@ -49,12 +54,19 @@ export default {
 
             this.onChange(e, option, value)
         },
+        clearHandler(event) {
+            this.localValue = []
+            this.onClear(event)
+        }
     },
 
     watch: {
         value: {
             handler(val) {
-                this.localValue = [...val]
+                if (Array.isArray(val))
+                    this.localValue = structuredClone(toRaw(val))
+                else
+                    this.localValue = []
             },
             immediate: true,
             deep: true
@@ -74,6 +86,7 @@ export default {
         :value="localValue"
         :placeholder="placeholderValue"
         :on-change="changeOptionHandler"
+        :on-clear="clearHandler"
     />
 </template>
 

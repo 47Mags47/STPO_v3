@@ -11,10 +11,6 @@ export default{
 
     props:{
         // INPUT
-        name: {
-            type: String,
-            default: null,
-        },
         value:{
             type: [Number, String],
             default: null
@@ -29,6 +25,10 @@ export default{
             type: Function,
             default: () => {},
         },
+        onClear: {
+            type: Function,
+            default: () => {}
+        },
     },
 
     data(){
@@ -38,14 +38,23 @@ export default{
     },
 
     methods: {
-        optionClickHandler(optionValue) {
-            this.localValue = Number(optionValue)
+        changeHandler(event, option, value) {
+            this.localValue = Number(value)
+
+            this.onChange(event, option, value)
         },
+
+        clearHandler(event) {
+            this.localValue = null
+
+            this.onClear(event)
+        }
     },
 
     computed:{
         yearList(){
-            const date = DateTime.local(this.localValue)
+            const year = this.localValue ?? DateTime.now().year
+            const date = DateTime.fromObject({ year });
 
             let startInterval = date.startOf('year').minus({'year': 5})
             let endInterval = date.endOf('year').plus({'year': 5})
@@ -60,8 +69,8 @@ export default{
     watch:{
         value: {
             handler(val) {
-                this.localValue = this.value !== null
-                    ? DateTime.local(Number(this.value)).year
+                this.localValue = val !== null && val !== '' && val !== undefined
+                    ? DateTime.local(Number(val)).year
                     : DateTime.now().year
             },
             immediate: true
@@ -78,17 +87,7 @@ export default{
         :placeholder
         labelKey="label"
         valueKey="value"
-        :on-option-click="optionClickHandler"
-    >
-        <template #option="{ option, selected, onKey }">
-            <Input type="radio"
-                :value="localValue"
-                :checked="selected"
-                :name="`${name}`"
-                :on-change="(event, v) => onChange(event, option, v)"
-                @keydown="onKey"
-            />
-            <span>{{ Object.get(option, 'label') }}</span>
-        </template>
-    </BaseSelect>
+        :on-change="changeHandler"
+        :on-clear="clearHandler"
+   />
 </template>

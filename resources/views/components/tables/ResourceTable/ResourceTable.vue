@@ -8,7 +8,7 @@ import ResourceTableFilters from './components/ResourceTableFilters.vue';
 import ResourceTableBody from './components/ResourceTableBody.vue';
 import ResourceTableHead from './components/ResourceTableHead.vue';
 import LoadingOverlay from '../../LoadingOverlay.vue';
-import { useResourceTableStore } from '@stores';
+import { useResourceTableStore } from '@storage';
 import { http } from '../../../../js/helpers/http.js';
 
 export default {

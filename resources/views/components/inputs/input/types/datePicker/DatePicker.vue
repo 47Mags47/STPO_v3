@@ -75,6 +75,10 @@ export default {
         onClose: {
             type: Function,
             default: () => {}
+        },
+        onClear: {
+            type: Function,
+            default: () => {}
         }
     },
     data() {
@@ -171,6 +175,13 @@ export default {
         inputClickHandler(event) {
             this.onInputClick()
         },
+        clearHandler(event) {
+            this.selectedDateFrom = null
+            this.selectedDateTo = null
+            this.selectedDate = null
+
+            this.onClear(event)
+        },
 
         // MATH
         getFormatted(date) {
@@ -257,6 +268,7 @@ export default {
             :on-to-change="changeDateToHandler"
             :on-popup-click="popupButtonClickHandler"
             :on-input-click="inputClickHandler"
+            :on-clear="clearHandler"
             :startInterval="start"
             :endInterval="end"
         />
@@ -268,6 +280,7 @@ export default {
             :on-change="changeDateHandler"
             :on-popup-click="popupButtonClickHandler"
             :on-input-click="inputClickHandler"
+            :on-clear="clearHandler"
             :startInterval="start"
             :endInterval="end"
         />

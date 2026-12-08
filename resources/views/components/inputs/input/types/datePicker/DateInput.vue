@@ -38,6 +38,10 @@ export default {
             type: Function,
             default: () => {}
         },
+        onClear: {
+            type: Function,
+            default: () => {}
+        },
 
         // OTHER
         mode: {
@@ -99,6 +103,10 @@ export default {
             />
             <div class="overlay absolute right-0 h-full w-[22px] bg-(--background-color)"></div>
         </div>
+
+        <button v-if="hasClear" @click.stop.prevent="onClear">
+            <Ico class="x-ico" type="x" />
+        </button>
 
         <div class="ico-wrapper w-[16px] mr-2! cursor-pointer shrink-0">
             <Ico type="calendar" class="ico-wrapper" @click.stop="onPopupClick" />

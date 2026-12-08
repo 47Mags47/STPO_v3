@@ -30,6 +30,10 @@ export default {
             type: Function,
             default: () => {}
         },
+        onClear: {
+            type: Function,
+            default: () => {}
+        },
     },
 
     data() {
@@ -46,6 +50,11 @@ export default {
 
             this.onChange(e, option, this.localValue)
         },
+        clearHandler(event) {
+            this.localValue = []
+
+            this.onClear(event)
+        }
     },
 
     watch: {
@@ -75,6 +84,7 @@ export default {
         :value="localValue"
         :placeholder="placeholderValue"
         :on-change="changeOptionHandler"
+        :on-clear="clearHandler"
     />
 </template>
 

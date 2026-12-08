@@ -3,7 +3,7 @@ import TableRow from '../../components/TableRow.vue';
 import TableTh from '../../components/TableTh.vue';
 import Ico from '../../../Ico.vue';
 import { http } from '../../../../../js/helpers/http.js';
-import { useResourceTableStore } from '@stores';
+import { useResourceTableStore } from '@storage';
 
 export default {
     components: {
