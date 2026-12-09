@@ -93,7 +93,7 @@ Route::middleware(['auth'])->group(function () {
             Route::resource('/cities',                                  App\Http\Controllers\Administrate\CityController::class)->except('show');
             Route::resource('/divisions',                               App\Http\Controllers\Administrate\DivisionController::class)->except('show');
             Route::resource('/payments',                                App\Http\Controllers\Administrate\PaymentController::class)->except('show');
-            Route::allResource('/banks',                                   App\Http\Controllers\Administrate\BankController::class);
+            Route::allResource('/banks',                                App\Http\Controllers\Administrate\BankController::class);
             Route::resource('/financing-types',                         App\Http\Controllers\Administrate\FinancingTypeController::class)->except('show');
             Route::resource('/laws',                                    App\Http\Controllers\Administrate\LawController::class)->except('show');
             Route::resource('/templates',                               App\Http\Controllers\Administrate\TemplateController::class)->except('show');
@@ -124,14 +124,7 @@ Route::middleware(['auth'])->group(function () {
         });
 
         Route::name('payment.')->prefix('/payment')->group(function () {
-            Route::resource('/events',                                      App\Http\Controllers\Payment\EventController::class)->except('show');
-            Route::prefix('/events/{event}')->group(function () {
-                Route::resource('/payment-files',                           App\Http\Controllers\Payment\PaymentFileController::class)->only(['index', 'create', 'store', 'destroy']);
-                Route::resource('/payment-files/{paymentFile}/recipients',  App\Http\Controllers\Payment\RecipientController::class)->except('show');
-                Route::resource('/banks',                                   App\Http\Controllers\Payment\BankController::class)->only('index');
-                Route::resource('/banks/{bank}/raports',                    App\Http\Controllers\Payment\BankRaportController::class)->only(['index', 'store', 'show']);
-                Route::resource('/archives',                                App\Http\Controllers\Payment\ArchiveController::class)->only(['index', 'store', 'show']);
-            });
+            Route::resource('/bank-contracts',                              App\Http\Controllers\Payment\BankContractController::class)->except('show');
         });
 
         Route::name('veteran.')->prefix('/veteran')->group(function () {

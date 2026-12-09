@@ -140,6 +140,14 @@ class ModulSeeder extends Seeder
         ##################################################
         $modul = Modul::firstOrCreate([
             'in_production' => true,
+            'name'          => 'Договора с банками',
+            'route_name'    => 'payment.bank-contracts.index',
+            'group_id'      => ModulGroup::byCode('payments')->id,
+        ]);
+        $modul->permissions()->attach(Permission::byCode('payment_admin'));
+
+        $modul = Modul::firstOrCreate([
+            'in_production' => true,
             'name'          => 'Календарь выплат',
             'route_name'    => 'payment.events.index',
             'group_id'      => ModulGroup::byCode('payments')->id,
