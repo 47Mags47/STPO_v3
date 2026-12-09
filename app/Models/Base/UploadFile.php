@@ -70,6 +70,35 @@ class UploadFile extends FileModel
         return $model;
     }
 
+    public static function changeToModel(
+        string $uploadFileId,
+        FileModel $model,
+        ?array $attributes = [],
+        ?array $after = []
+    ) {
+        $uploadFile = UploadFile::find((int) $uploadFileId);
+
+        if ($uploadFile === null)
+            abort(404);
+
+        $model->update(array_merge($attributes, [
+            'file_id' => $uploadFile->file->id,
+        ]));
+
+        if (empty($after))
+            MoveUploadFileJob::dispatch($uploadFile, $model);
+
+        else {
+            $jobs = [new MoveUploadFileJob($uploadFile, $model)];
+            foreach ($after as $job)
+                $jobs[] = is_callable($job) ? $job($model) : $job;
+
+            Bus::chain($jobs)->dispatch();
+        }
+
+        return $model;
+    }
+
     public static function emptyFile(): self
     {
         if (!Storage::disk('uploads')->has('empty'))

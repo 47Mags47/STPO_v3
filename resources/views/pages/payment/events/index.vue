@@ -33,31 +33,7 @@ export default {
                 year: nextDate.year,
             })
         },
-
-        editButtonClickHandler(event){
-            router.get(route('payment.events.edit', {
-                event: event.id,
-            }))
-        },
-
-        showButtonClickHandler(event){
-            router.get(route('payment.payment-files.index', {
-                event: event.id,
-            }))
-        },
-
-        goToBunksButtonClickHandler(event){
-            router.get(route('payment.banks.index', {
-                event: event.id,
-            }))
-        },
-
-        getDateFormatted(date) {
-            return DateTime
-                .fromSQL(date)
-                .setLocale('ru')
-                .toFormat('dd.MM.yyyy')
-        },
+        hasPermission,
     },
 }
 </script>
@@ -66,7 +42,11 @@ export default {
     <ResourceTable
         caption="Календарь выплат"
         id="payment-event-resource-table"
+        :hasSearchInput="false"
         :hasCreateButton="true"
+        :hasEditButton="true"
+        :hasShowButton="false /* HACK поменять иконку на file */"
+        :hasDeleteButton="true"
         :data="paymentEvents.data"
         :meta="paymentEvents.meta"
         :columns="[
@@ -74,6 +54,7 @@ export default {
                 title: 'Дата',
                 type: 'date',
                 dataIndex: 'in_date',
+                width: '120px',
                 rowspan: (row, index, data) => {
                     const previous = data[index - 1]
 
@@ -87,34 +68,14 @@ export default {
             {
                 title: 'код',
                 dataIndex: 'payment.code',
+                width: '120px',
             },
             {
                 title: 'Наименование',
                 dataIndex: 'payment.name',
             },
         ]"
-        :rowLinks="[
-            {
-                color: 'blue',
-                ico: 'pen',
-                onClick: editButtonClickHandler,
-            },
-            {
-                color: 'blue',
-                ico: 'file',
-                onClick: showButtonClickHandler
-            },
-            {
-                color: 'blue',
-                ico: 'building-columns',
-                onClick: goToBunksButtonClickHandler
-            },
-        ]"
     >
-        <template #header>
-            test
-        </template>
-
         <template #toolbar-left>
             <div class="month-picker-container">
                 <BlueButton :onClick="prevMonthButtonClickHandler">

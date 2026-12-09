@@ -18,11 +18,13 @@ class DivisionController extends Controller
 
     public function index()
     {
+        $sort = ['city.name', 'name'];
+
         if(request()->ajax() and !request()->inertia())
-            return Division::getResource();
+            return Division::getResource(sort: $sort);
 
         return Inertia::render('administrate/divisions/index', [
-            'divisions' => fn() => Division::getResource(),
+            'divisions' => fn() => Division::getResource(sort: $sort),
         ]);
     }
 

@@ -4,38 +4,32 @@ namespace App\Policies\Payment;
 
 use App\Models\Payment\Event;
 use App\Models\Base\User;
+use App\Models\Payment\PaymentFile;
 
 class EventPolicy
 {
-    /**
-     * Determine whether the user can view any models.
-     */
     public function viewAny(User $user): bool
     {
-        return $user->hasPermission('payment_event_view');
+        return $user->hasPermission('payment_admin') or $user->hasPermission('payment_worker');
     }
 
-    /**
-     * Determine whether the user can create models.
-     */
     public function create(User $user): bool
     {
-        return $user->hasPermission('payment_event_view');
+        return $user->hasPermission('payment_admin');
     }
 
-    /**
-     * Determine whether the user can update the model.
-     */
+    public function view(User $user): bool
+    {
+        return user()->can('viewAny', PaymentFile::class);
+    }
+
     public function update(User $user, Event $event): bool
     {
-        return $user->hasPermission('payment_event_view');
+        return $user->hasPermission('payment_admin');
     }
 
-    /**
-     * Determine whether the user can delete the model.
-     */
     public function delete(User $user, Event $event): bool
     {
-        return $user->hasPermission('payment_event_view');
+        return $user->hasPermission('payment_admin');
     }
 }

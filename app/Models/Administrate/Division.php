@@ -21,6 +21,14 @@ class Division extends BaseModel
         'city_id',
     ];
 
+    public array $searchColumns = [
+        'name',
+    ];
+
+    public array $sortableColumns = ['name', 'city.name'];
+
+    ### Связи
+    ##################################################
     public function city(): BelongsTo
     {
         return $this->belongsTo(City::class, 'city_id');

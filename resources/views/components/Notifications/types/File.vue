@@ -1,6 +1,4 @@
 <script>
-import { router } from "@inertiajs/vue3";
-
 import Ico from "../../Ico.vue";
 import BlueButton from "../../buttons/BlueButton.vue"
 import BaseNotification from "./../BaseNotification.vue"
@@ -28,7 +26,7 @@ export default {
 
     methods: {
         goToFileClickHandler() {
-            router.get(route('files.download', { 'file': this.context.file_id}))
+            window.location.href = route('files.download', { 'file': this.context.file_id})
             this.closeFunction()
         }
     }

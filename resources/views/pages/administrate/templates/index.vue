@@ -9,36 +9,44 @@ export default {
     computed: {
         templates: () => usePage().props.templates,
     },
+    methods: {
+        downloadButtonClickHandler(template)
+        {
+            window.location.href = route('files.download', {file: template.file.id})
+        }
+    }
 };
 </script>
 
 <template>
     <ResourceTable
         caption="Шаблоны"
-
         :hasCreateButton="true"
-        :hasDeleteButton="true"
         :hasEditButton="true"
-
+        :hasDeleteButton="true"
         :data="templates.data"
-        :meta="divisions.meta"
+        :meta="templates.meta"
         :columns="[
             {
-                title: 'Наименование',
-                dataIndex: 'name',
+                title: 'Класс',
+                dataIndex: 'writer',
+                width: '250px'
             },
             {
-                title: 'Вид',
-                dataIndex: 'style.name',
+                title: 'Описание',
+                dataIndex: 'description',
             },
             {
-                title: 'Тип',
-                dataIndex: 'type.name',
+                title: 'Файл',
+                dataIndex: 'file.name',
+                width: '250px'
             },
+        ]"
+        :rowLinks="[
             {
-                title: 'Разбивать',
-                dataIndex: 'chunk',
-            },
+                ico: 'download',
+                onClick: downloadButtonClickHandler
+            }
         ]"
     />
 </template>

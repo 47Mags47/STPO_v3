@@ -31,6 +31,7 @@ export default {
             caption: 'Выплаты',
             url: route('api.administrate.payments.index'),
             hasSearchInput: true,
+            value: event.payment,
             columns: [
                 {
                     title: 'Код',

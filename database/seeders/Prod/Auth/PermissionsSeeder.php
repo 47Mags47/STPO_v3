@@ -23,6 +23,7 @@ class PermissionsSeeder extends Seeder
         Permission::create(['code' => 'financing_types_administrate',   'name' => 'Работа со справочником типов финансирования',    'group_id' => PermissionGroup::byCode('glossary_writer')->id]);
         Permission::create(['code' => 'payments_administrate',          'name' => 'Работа со справочником выплат',                  'group_id' => PermissionGroup::byCode('glossary_writer')->id]);
         Permission::create(['code' => 'laws_administrate',              'name' => 'Работа со справочником законов',                 'group_id' => PermissionGroup::byCode('glossary_writer')->id]);
+        Permission::create(['code' => 'template_administrate',          'name' => 'Работа со справочником шаблонов',                'group_id' => PermissionGroup::byCode('glossary_writer')->id]);
 
         ### FSD
         ##################################################
@@ -36,9 +37,8 @@ class PermissionsSeeder extends Seeder
 
         ### Payments
         ##################################################
-        Permission::create(['code' => 'payment_event_view',             'name' => 'Доступ к календарю выплат',                      'group_id' => PermissionGroup::byCode('payment_work')->id]);
-        Permission::create(['code' => 'payment_file_upload',            'name' => 'Загрузка файлов на выплату',                     'group_id' => PermissionGroup::byCode('payment_work')->id]);
-        Permission::create(['code' => 'payment_raport_create',          'name' => 'Формирование отчетов по выплате',                'group_id' => PermissionGroup::byCode('payment_work')->id]);
+        Permission::create(['code' => 'payment_admin',                  'name' => 'Доступ к календарю выплат',                      'group_id' => PermissionGroup::byCode('payment_work')->id]);
+        Permission::create(['code' => 'payment_worker',                 'name' => 'Загрузка файлов на выплату',                     'group_id' => PermissionGroup::byCode('payment_work')->id]);
 
         ### Veteran
         ##################################################

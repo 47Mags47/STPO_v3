@@ -6,12 +6,6 @@ export default {
     components: {
         ResourceForm,
     },
-    data() {
-        const templateStyles = usePage().props.templateStyles.data;
-        const templateTypes = usePage().props.templateTypes.data;
-
-        return { templateStyles, templateTypes };
-    },
 };
 </script>
 
@@ -22,32 +16,18 @@ export default {
         :action="route('administrate.templates.store')"
         :inputs="[
             {
-                type: 'string',
-                name: 'name',
-                label: 'Наименование',
-                placeholder: 'Введите наименование',
+                type: 'text',
+                name: 'description',
+                label: 'Описание',
             },
             {
-                type: 'singleSelect',
-                name: 'style_id',
-                label: 'Вид',
-                options: templateStyles,
+                name: 'writer',
+                label: 'Класс',
             },
             {
-                type: 'select',
-                name: 'type_id',
-                label: 'Тип',
-                options: templateTypes,
-            },
-            {
-                type: 'number',
-                name: 'chunk',
-                label: 'Разбивать',
-            },
-            {
-                type: 'file',
-                name: 'file',
-                label: 'Файл',
+                type: 'bigFile',
+                name: 'file_id',
+                label: 'Файл шалона',
             },
         ]"
     >

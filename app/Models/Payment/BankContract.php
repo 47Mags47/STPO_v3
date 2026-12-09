@@ -3,7 +3,10 @@
 namespace App\Models\Payment;
 
 use App\Classes\BaseModel;
+use App\Models\Administrate\Bank;
+use App\Models\Administrate\Template;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class BankContract extends BaseModel
 {
@@ -24,11 +27,32 @@ class BankContract extends BaseModel
         'signed_at' => 'date',
     ];
 
+    public array $searchColumns = [
+        'number',
+        'bank.name',
+        'template.description',
+    ];
+
+    public array $filterOperators = [
+        'number'                => 'like',
+        'signed_at'             => 'between',
+        'bank.name'             => 'like',
+        'template.description'  => 'like',
+    ];
+
     ### Методы
     ##################################################
     //
 
     ### Связи
     ##################################################
-    //
+    public function bank(): BelongsTo
+    {
+        return $this->belongsTo(Bank::class, 'bank_id');
+    }
+
+    public function template(): BelongsTo
+    {
+        return $this->belongsTo(Template::class, 'template_id');
+    }
 }
