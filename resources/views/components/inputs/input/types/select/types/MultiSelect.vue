@@ -62,7 +62,6 @@ export default {
         value: {
             handler(val) {
                 this.localValue = structuredClone(toRaw(val ?? []))
-                console.log(val)
             },
             immediate: true
         },
