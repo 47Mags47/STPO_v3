@@ -87,6 +87,10 @@ export const useResourceTableStore = defineStore('resourceTable', {
             this.tables[key].filters = {...cleanedFilters};
         },
 
+        toggleFiltersVisible(key) {
+            this.tables[key].isFiltersOpen = !this.tables[key].isFiltersOpen
+        },
+
         isFiltersOpen(key) {
             return this.tables[key].isFiltersOpen
         }
