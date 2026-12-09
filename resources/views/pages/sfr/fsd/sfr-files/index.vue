@@ -22,8 +22,8 @@ export default {
         :hasCreateButton="true"
         :rowLinks="[
             {
-                'ico': 'file',
-                'onClick': (file) => router.visit(route('sfr.fsd.result-files.index', { 'SFRFile': file.id }))
+                ico: 'file',
+                onClick: (file) => router.visit(route('sfr.fsd.result-files.index', { 'SFRFile': file.id })),
             }
         ]"
         :columns="[
