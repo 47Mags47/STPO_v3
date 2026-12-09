@@ -33,6 +33,20 @@ export default {
         :meta="divisions.meta"
         :columns="[
             {
+                title: 'Город',
+                dataIndex: 'city.name',
+                width: '350px',
+                rowspan: (row, index, data) => {
+                    const previous = data[index - 1]
+
+                    if (previous?.city.id === row.city.id) {
+                        return 0
+                    }
+
+                    return data.filter(item => item.city.id === row.city.id).length
+                },
+            },
+            {
                 title: 'Наименование',
                 dataIndex: 'name',
             }
