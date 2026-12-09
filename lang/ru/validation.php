@@ -220,6 +220,7 @@ return [
         'enabled'               => 'Включено',
         'first_name'            => 'Имя',
         'gender'                => 'Пол',
+        'group'                 => 'Группа',
         'hour'                  => 'Час',
         'last_name'             => 'Фамилия',
         'middle_name'           => 'Отчество',
