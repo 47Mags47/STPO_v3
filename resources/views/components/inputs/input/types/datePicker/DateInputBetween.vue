@@ -167,12 +167,14 @@ export default {
             <div class="overlay absolute right-0 h-full w-[22px] bg-(--background-color)"></div>
         </div>
 
-        <button v-if="hasClear && ( localValueFrom || localValueTo )" @click.stop.prevent="onClear">
-            <Ico class="x-ico" type="x" />
-        </button>
+        <div class="flex gap-2 items-center">
+            <button v-if="hasClear && ( localValueFrom || localValueTo )" @click.stop.prevent="onClear">
+                <Ico class="x-ico" type="x" />
+            </button>
 
-        <div class="ico-wrapper w-[16px] mr-2! cursor-pointer shrink-0">
-            <Ico type="calendar" class="ico" @click.stop="onPopupClick" />
+            <div class="ico-wrapper w-[16px] cursor-pointer shrink-0">
+                <Ico type="calendar" class="ico" @click.stop="onPopupClick" />
+            </div>
         </div>
     </div>
 </template>

@@ -108,12 +108,14 @@ export default {
             <div class="overlay absolute right-0 h-full w-[22px] bg-(--background-color)"></div>
         </div>
 
-        <button v-if="hasClear && localValue" @click.stop.prevent="onClear">
-            <Ico class="x-ico" type="x" />
-        </button>
+        <div class="flex gap-2 items-center">
+            <button v-if="hasClear && localValue" @click.stop.prevent="onClear">
+                <Ico class="x-ico" type="x" />
+            </button>
 
-        <div class="ico-wrapper w-[16px] mr-2! cursor-pointer shrink-0">
-            <Ico type="calendar" class="ico-wrapper" @click.stop="onPopupClick" />
+            <div class="ico-wrapper w-[16px] cursor-pointer shrink-0">
+                <Ico type="calendar" class="ico-wrapper" @click.stop="onPopupClick" />
+            </div>
         </div>
     </div>
 </template>
@@ -127,6 +129,18 @@ export default {
     width: 100%
     min-width: 100px
 
+    button
+        cursor: pointer
+        .x-ico
+            height: 100%
+            width: 20px
+            flex-shrink: 0
+            color: var(--color-red-400)
+
+        &:hover
+            .x-ico
+                color: var(--color-red-300)
+
     .date-input-container
         position: relative
         width: 100%
@@ -135,15 +149,4 @@ export default {
             display: block
             border: 0
             padding: 0
-
-    .calendar-icon
-        position: absolute
-        right: 12px
-        top: 50%
-        transform: translateY(-50%)
-        color: #6b7280
-        cursor: pointer
-        display: flex
-        align-items: center
-        justify-content: center
 </style>

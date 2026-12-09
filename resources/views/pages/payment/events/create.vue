@@ -22,6 +22,14 @@ export default {
             type: 'date',
             name: 'in_date',
             label: 'Дата',
+            hasClear: true
+        },
+        {
+            type: 'date',
+            name: 'in_date',
+            label: 'Дата',
+            isRange: true,
+            hasClear: true
         },
         {
             type: 'singleSelectPopup',

@@ -189,6 +189,7 @@ export default {
                 // Перейти или принять
                 type: 'render',
                 width: '125px',
+                position: 'center-center',
                 render: (row) => {
                     const action = this.getAppealActions(row).first;
                     return {
@@ -204,6 +205,7 @@ export default {
                 // Закрыть или возобновить
                 type: 'render',
                 width: '125px',
+                position: 'center-center',
                 render: (row) => {
                     const action = this.getAppealActions(row).second;
                     return {
