@@ -245,6 +245,14 @@ export default {
     created() {
         this.resourceTableStore.create(this.id)
 
+        const hasFiltersInStorage = Object.keys(this.resourceTableStore.getFilters(this.id)).length > 0
+
+        if (hasFiltersInStorage)
+            return
+
+        // Если фильтров в хранилище нет,
+        // Берём данные из запроса (если в пропсах данные null)
+        // Иначе берём из пропсов
         if (this.data === null) {
             http
                 .get(this.url)
@@ -299,6 +307,7 @@ export default {
             <ResourceTableFilters
                 :id
                 :filters
+                :url
             />
         </template>
 

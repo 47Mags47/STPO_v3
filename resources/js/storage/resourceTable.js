@@ -7,13 +7,7 @@ export const useResourceTableStore = defineStore('resourceTable', {
     }),
 
     getters: {
-        // FILTERS
-        getFilterValue:  (state) => (key, name) => state.tables[key]?.filters[name] ?? null,
-        getFilterParams: (state) => (key) => ({ filters: {...(state.tables[key]?.filters ?? {})} }),
-        isFiltersOpen:   (state) => (key) => state.tables[key]?.isFiltersOpen,
-        getFilters:      (state) => (key) => state.tables[key].filters,
-
-        // OTHER
+        // DATA, META, LINKS
         getData: (state) => (key) =>
             state.tables[key]?.data?.length
                 ? state.tables[key].data
@@ -28,6 +22,9 @@ export const useResourceTableStore = defineStore('resourceTable', {
             Object.keys(state.tables[key]?.links ?? {}).length
                 ? state.tables[key].links
                 : {},
+
+        // FILTERS
+        getFilters: (state) => (key) => ({...state.tables[key]?.filters})
     },
 
     actions: {
@@ -44,7 +41,7 @@ export const useResourceTableStore = defineStore('resourceTable', {
             }
         },
 
-        // SETTERS
+        // DATA, META, LINKS
         setData(key, data) {
             if (!this.tables[key])
                 return;
@@ -61,33 +58,37 @@ export const useResourceTableStore = defineStore('resourceTable', {
 
             this.tables[key].links = { ...links };
         },
+
+        // FILTERS
         setFilters(key, filters) {
             if (!this.tables[key]) return;
 
-            this.tables[key].filters = { ...filters };
-        },
-        toggleFiltersVisible(key) {
-            if (!this.tables[key])
-                return
+            const cleanedFilters = Object.fromEntries(
+                Object.entries(filters).filter(([name, value]) => {
+                    if (value === null || value === undefined || value === '') return false;
 
-            this.tables[key].isFiltersOpen = !this.tables[key]?.isFiltersOpen
-        },
+                    if (Array.isArray(value) || typeof value === 'string') {
+                        return value.length > 0;
+                    }
 
-        deleteFilterValue(key, name) {
-            if (!this.tables[key])
+                    if (typeof value === 'object') {
+                        return Object.keys(value).length > 0;
+                    }
+
+                    return true;
+                })
+            );
+
+            if (Object.keys(cleanedFilters).length === 0) {
+                this.tables[key].filters = {}
                 return;
+            }
 
-            delete this.tables[key].filters[name];
-        },
-        resetFilters(key) {
-            if (!this.tables[key])
-                return;
-
-            this.tables[key].filters = {};
+            this.tables[key].filters = cleanedFilters;
         },
 
-        destroy(key) {
-            delete this.tables[key];
-        },
+        isFiltersOpen(key) {
+            return this.tables[key].isFiltersOpen
+        }
     },
 });

@@ -52,7 +52,7 @@ export default defineConfig({
             ignored: [
                 '**/vendor/**',
                 '**/node_modules/**',
-                '**/storage/**',
+                './storage/**',
                 '**/tests/**',
             ],
         },
