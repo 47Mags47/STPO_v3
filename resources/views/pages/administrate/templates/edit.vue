@@ -6,49 +6,34 @@ export default {
     components: {
         ResourceForm,
     },
-    data() {
-        const template = usePage().props.template;
-        const templateStyles = usePage().props.templateStyles.data;
-        const templateTypes = usePage().props.templateTypes.data;
-
-        return { templateStyles, templateTypes, template };
-    },
+    computed: {
+        template: () => usePage().props.template.data,
+    }
 };
 </script>
 
 <template>
     <ResourceForm
         header="Редактировать запись (Шаблон)"
-        sbm="Сохранить"
         method="PUT"
-        :action="route('templates.update', { template: template.id })"
+        :action="route('administrate.templates.update', { template: template.id })"
         :inputs="[
             {
-                type: 'string',
-                name: 'name',
-                label: 'Наименование',
-                placeholder: 'Введите наименование',
-                value: template.name,
+                type: 'text',
+                name: 'description',
+                label: 'Описание',
+                value: template.description
             },
             {
-                type: 'singleSelect',
-                name: 'style_id',
-                label: 'Вид',
-                options: templateStyles,
-                value: template.style_id,
+                name: 'writer',
+                label: 'Класс',
+                value: template.writer
             },
             {
-                type: 'singleSelect',
-                name: 'type_id',
-                label: 'Тип',
-                options: templateTypes,
-                value: template.type_id,
-            },
-            {
-                type: 'number',
-                name: 'chunk',
-                label: 'Разбивать',
-                value: template.chunk,
+                type: 'bigFile',
+                name: 'file_id',
+                label: 'Файл шаблона',
+                placeholder: 'test'
             },
         ]"
     >

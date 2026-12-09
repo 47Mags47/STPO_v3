@@ -68,6 +68,15 @@ class ModulSeeder extends Seeder
         ]);
         $modul->permissions()->attach(Permission::byCode('laws_administrate'));
 
+        // Templates
+        $modul = Modul::firstOrCreate([
+            'in_production' => true,
+            'name'          => 'Шаблоны',
+            'route_name'    => 'administrate.templates.index',
+            'group_id'      => ModulGroup::byCode('administrate')->id,
+        ]);
+        $modul->permissions()->attach(Permission::byCode('template_administrate'));
+
         ### FSD
         ##################################################
         $modul = Modul::firstOrCreate([

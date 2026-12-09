@@ -23,6 +23,7 @@ class PermissionsSeeder extends Seeder
         Permission::create(['code' => 'financing_types_administrate',   'name' => 'Работа со справочником типов финансирования',    'group_id' => PermissionGroup::byCode('glossary_writer')->id]);
         Permission::create(['code' => 'payments_administrate',          'name' => 'Работа со справочником выплат',                  'group_id' => PermissionGroup::byCode('glossary_writer')->id]);
         Permission::create(['code' => 'laws_administrate',              'name' => 'Работа со справочником законов',                 'group_id' => PermissionGroup::byCode('glossary_writer')->id]);
+        Permission::create(['code' => 'template_administrate',          'name' => 'Работа со справочником шаблонов',                'group_id' => PermissionGroup::byCode('glossary_writer')->id]);
 
         ### FSD
         ##################################################

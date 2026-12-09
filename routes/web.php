@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\Administrate\Division;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -97,6 +96,7 @@ Route::middleware(['auth'])->group(function () {
             Route::allResource('/banks',                                   App\Http\Controllers\Administrate\BankController::class);
             Route::resource('/financing-types',                         App\Http\Controllers\Administrate\FinancingTypeController::class)->except('show');
             Route::resource('/laws',                                    App\Http\Controllers\Administrate\LawController::class)->except('show');
+            Route::resource('/templates',                               App\Http\Controllers\Administrate\TemplateController::class)->except('show');
         });
 
         Route::name('appeal.')->prefix('/appeal')->group(function () {
