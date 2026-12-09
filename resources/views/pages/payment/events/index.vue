@@ -3,14 +3,13 @@ import { DateTime } from "luxon";
 import { router, usePage } from "@inertiajs/vue3";
 import { route } from "ziggy-js"
 
-import { Table, TableRow, TableTd, BlueButton, Ico, ResourceTable, EditButton } from "@components"
+import { Table, TableRow, TableTd, BlueButton, Ico, ResourceTable } from "@components"
 
 export default {
     components: {
         Table, TableRow, TableTd,
         Ico,
         BlueButton,
-        EditButton,
         ResourceTable,
     },
 
