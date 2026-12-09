@@ -152,9 +152,10 @@ class ModulSeeder extends Seeder
             'route_name'    => 'payment.events.index',
             'group_id'      => ModulGroup::byCode('payments')->id,
         ]);
-        $modul->permissions()->attach(Permission::byCode('payment_event_view'));
+        $modul->permissions()->attach(Permission::byCode('payment_worker'));
+        $modul->permissions()->attach(Permission::byCode('payment_admin'));
 
-        ### Payments
+        ### Appeal
         ##################################################
         $modul = Modul::firstOrCreate([
             'in_production' => true,
@@ -171,6 +172,7 @@ class ModulSeeder extends Seeder
             'group_id'      => ModulGroup::byCode('appeals')->id,
         ]);
         $modul->permissions()->attach(Permission::byCode('appeal_theme'));
+
         ### Veteran
         ##################################################
         $modul = Modul::firstOrCreate([

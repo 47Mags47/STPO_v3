@@ -26,6 +26,8 @@ class Event extends BaseModel
         'in_date' => 'date',
     ];
 
+    public array $sortableColumns = ['id', 'in_date'];
+
     ### Методы
     ##################################################
     //

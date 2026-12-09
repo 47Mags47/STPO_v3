@@ -20,6 +20,7 @@ class EventController extends Controller
     {
         $this->authorizeResource(Event::class);
     }
+
     public function index(Request $request)
     {
         $date_start = CarbonImmutable::create(
@@ -30,11 +31,13 @@ class EventController extends Controller
         $date_end = $date_start->endOfMonth();
 
         $events = Event::whereBetween('in_date', [$date_start, $date_end])
-            ->orderBy('in_date')
-            ->paginate();
+            ->getResource(sort: 'in_date');
+
+        if (request()->ajax() and !request()->inertia())
+            return $events;
 
         return Inertia::render('payment/events/index', [
-            'events' => fn() => $events->toResourceCollection(),
+            'events' => fn() => $events,
             'current_date' => $date_start
         ]);
     }

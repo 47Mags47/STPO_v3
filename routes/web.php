@@ -125,6 +125,7 @@ Route::middleware(['auth'])->group(function () {
 
         Route::name('payment.')->prefix('/payment')->group(function () {
             Route::resource('/bank-contracts',                              App\Http\Controllers\Payment\BankContractController::class)->except('show');
+            Route::resource('/events',                                      App\Http\Controllers\Payment\EventController::class);
         });
 
         Route::name('veteran.')->prefix('/veteran')->group(function () {
