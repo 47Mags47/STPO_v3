@@ -91,19 +91,8 @@ export default {
                 labelKey: 'full_name',
                 caption: 'Отправители',
                 placeholder: 'Отправитель: выбрано -',
-                url: route('api.appeal.senders.index'),
+                url: route('appeal.senders.index'),
                 hasSearchInput: true,
-                filters: [
-                    {
-                        type: 'multiSelectPopup',
-                        label: 'Отправитель',
-                        name: 'sender_id',
-                        labelKey: 'full_name',
-                        caption: 'Отправители',
-                        placeholder: 'Отправитель: выбрано -',
-                        url: route('api.appeal.senders.index'),
-                    }
-                ],
                 columns: [
                     {
                         title: 'Фамилия',

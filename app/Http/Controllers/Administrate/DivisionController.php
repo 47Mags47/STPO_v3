@@ -18,6 +18,9 @@ class DivisionController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return Division::getResource();
+
         return Inertia::render('administrate/divisions/index', [
             'divisions' => fn() => Division::getResource(),
         ]);
