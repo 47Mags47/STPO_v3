@@ -54,6 +54,11 @@ export default {
         },
     },
 
+    computed: {
+        visibleInputs() {
+            return this.inputs.filter(input => !input.hidden)
+        }
+    }
 };
 </script>
 
@@ -65,7 +70,7 @@ export default {
 
         <template v-if="!('content' in $slots)" #content>
             <FormItem
-                v-for="input in inputs"
+                v-for="input in visibleInputs"
                 :name="input.name"
                 :label="input.label"
                 :for="input.type === 'checkbox' ? ( input.id ?? input.name ) : null"

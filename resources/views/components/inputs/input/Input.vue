@@ -53,6 +53,11 @@ export default {
 
                 return true;
             },
+        },
+
+        hidden: {
+            type: Boolean,
+            default: false,
         }
     }
 }
@@ -60,31 +65,31 @@ export default {
 
 <template>
     <!-- SIMPLE -->
-    <StringInput            v-if="type === 'string'"                                v-bind="$attrs" />
-    <TextInput              v-if="type === 'text'"                                  v-bind="$attrs" />
-    <NumberInput            v-if="type === 'number'"                                v-bind="$attrs" />
-    <PhoneInput             v-if="type === 'phone'"                                 v-bind="$attrs" />
-    <EmailInput             v-if="type === 'email'"                                 v-bind="$attrs" />
-    <PasswordInput          v-if="type === 'password'"                              v-bind="$attrs" />
-    <LoginInput             v-if="type === 'login'"                                 v-bind="$attrs" />
-    <SearchInput            v-if="type === 'search'"                                v-bind="$attrs" />
+    <StringInput            v-if="type === 'string'            && !hidden"  v-bind="$attrs" />
+    <TextInput              v-if="type === 'text'              && !hidden"  v-bind="$attrs" />
+    <NumberInput            v-if="type === 'number'            && !hidden"  v-bind="$attrs" />
+    <PhoneInput             v-if="type === 'phone'             && !hidden"  v-bind="$attrs" />
+    <EmailInput             v-if="type === 'email'             && !hidden"  v-bind="$attrs" />
+    <PasswordInput          v-if="type === 'password'          && !hidden"  v-bind="$attrs" />
+    <LoginInput             v-if="type === 'login'             && !hidden"  v-bind="$attrs" />
+    <SearchInput            v-if="type === 'search'            && !hidden"  v-bind="$attrs" />
 
-    <Checkbox               v-if="type === 'checkbox'"                              v-bind="$attrs" />
-    <Radio                  v-if="type === 'radio'"                                 v-bind="$attrs" />
-    <SwitcherInput          v-if="type === 'switcher'"                              v-bind="$attrs" />
+    <Checkbox               v-if="type === 'checkbox'          && !hidden"  v-bind="$attrs" />
+    <Radio                  v-if="type === 'radio'             && !hidden"  v-bind="$attrs" />
+    <SwitcherInput          v-if="type === 'switcher'          && !hidden"  v-bind="$attrs" />
 
-    <BigFileInput           v-if="type === 'bigFile'"                               v-bind="$attrs" />
-    <BigFilesInput          v-if="type === 'bigFiles'"                              v-bind="$attrs" />
+    <BigFileInput           v-if="type === 'bigFile'           && !hidden"  v-bind="$attrs" />
+    <BigFilesInput          v-if="type === 'bigFiles'          && !hidden"  v-bind="$attrs" />
 
-    <DatePicker             v-if="type === 'date'"                                  v-bind="$attrs" />
-    <DatePicker             v-if="type === 'month'"                 mode="month"    v-bind="$attrs" />
+    <DatePicker             v-if="type === 'date'              && !hidden"  v-bind="$attrs" />
+    <DatePicker             v-if="type === 'month'             && !hidden"  mode="month"  v-bind="$attrs" />
 
     <!-- SELECTS -->
-    <MonthSelect            v-if="type === 'monthSelect'"                           v-bind="$attrs" />
-    <YearSelect             v-if="type === 'yearSelect'"                            v-bind="$attrs" />
-    <MultiSelect            v-if="type === 'multiSelect'"                           v-bind="$attrs" />
-    <SingleSelect           v-if="type === 'singleSelect'"                          v-bind="$attrs" />
+    <MonthSelect            v-if="type === 'monthSelect'       && !hidden"  v-bind="$attrs" />
+    <YearSelect             v-if="type === 'yearSelect'        && !hidden"  v-bind="$attrs" />
+    <MultiSelect            v-if="type === 'multiSelect'       && !hidden"  v-bind="$attrs" />
+    <SingleSelect           v-if="type === 'singleSelect'      && !hidden"  v-bind="$attrs" />
 
-    <SingleSelectPopup      v-if="type === 'singleSelectPopup'"                     v-bind="$attrs" />
-    <MultiSelectPopup       v-if="type === 'multiSelectPopup'"                      v-bind="$attrs" />
+    <SingleSelectPopup      v-if="type === 'singleSelectPopup' && !hidden"  v-bind="$attrs" />
+    <MultiSelectPopup       v-if="type === 'multiSelectPopup'  && !hidden"  v-bind="$attrs" />
 </template>
