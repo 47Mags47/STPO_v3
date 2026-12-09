@@ -91,19 +91,8 @@ export default {
                 labelKey: 'full_name',
                 caption: 'Отправители',
                 placeholder: 'Отправитель: выбрано -',
-                url: route('api.appeal.senders.index'),
+                url: route('appeal.senders.index'),
                 hasSearchInput: true,
-                filters: [
-                    {
-                        type: 'multiSelectPopup',
-                        label: 'Отправитель',
-                        name: 'sender_id',
-                        labelKey: 'full_name',
-                        caption: 'Отправители',
-                        placeholder: 'Отправитель: выбрано -',
-                        url: route('api.appeal.senders.index'),
-                    }
-                ],
                 columns: [
                     {
                         title: 'Фамилия',
@@ -188,7 +177,8 @@ export default {
             {
                 // Перейти или принять
                 type: 'render',
-                width: '125px',
+                width: '100px',
+                position: 'center-center',
                 render: (row) => {
                     const action = this.getAppealActions(row).first;
                     return {
@@ -204,6 +194,7 @@ export default {
                 // Закрыть или возобновить
                 type: 'render',
                 width: '125px',
+                position: 'center-center',
                 render: (row) => {
                     const action = this.getAppealActions(row).second;
                     return {

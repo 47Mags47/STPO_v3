@@ -1,5 +1,4 @@
 <script>
-import Input from '../../../inputs/input/Input.vue';
 import Filter from '../../../inputs/filter/Filter.vue';
 import Ico from '../../../Ico.vue';
 import { http } from '../../../../../js/helpers/http.js';
@@ -8,7 +7,6 @@ import { DateTime } from 'luxon';
 
 export default {
     components: {
-        Input,
         Filter,
         Ico,
     },
@@ -22,21 +20,26 @@ export default {
             type: Array,
             default: () => []
         },
+        url: {
+            type: String,
+            default: window.location.pathname
+        },
     },
 
     data() {
         return {
             resourceTableStore: useResourceTableStore(),
-            filterValues: {}
+            localFilters: {}
         }
     },
 
     methods: {
         preparePropsFromFilter(filter) {
             const { type, label, ...rest } = filter
-            const storeValue = this.resourceTableStore.getFilterValue(this.id, rest.name)
+            const storeFilterValue = this.resourceTableStore.getFilters(this.id)[filter.name] ?? null
+            const localFilterValue = this.localFilters[filter.name] ?? null
 
-            rest.value = storeValue ?? rest.value ?? null
+            rest.value = storeFilterValue ?? localFilterValue ?? rest.value ?? null
 
             return rest;
         },
@@ -47,7 +50,7 @@ export default {
         },
 
         changeHandler(filter, value) {
-            const filters = { ...this.filterValues }
+            const filters = {...this.localFilters};
 
             switch (filter.type) {
                 case 'multiSelect':
@@ -58,21 +61,15 @@ export default {
                         item => String(item) === String(value)
                     );
 
-                    if (index !== -1) {
-                        values.splice(index, 1);
-                    } else {
-                        values.push(value);
-                    }
+                    if (index !== -1) values.splice(index, 1);
+                    else values.push(value);
 
-                    filters[filter.name] = [...values];
+                    filters[filter.name] = values;
                     break;
                 }
 
                 case 'date': {
                     if (filter.isRange) {
-                        if (value?.from === null && value?.to === null)
-                            return null
-
                         filters[filter.name] = {
                             from: value?.from
                                 ? DateTime.fromJSDate(value.from).toISODate()
@@ -80,50 +77,45 @@ export default {
                             to: value?.to
                                 ? DateTime.fromJSDate(value.to).toISODate()
                                 : null,
-                        }
-                    }
-                    else {
-                       filters[filter.name] = value
+                        };
+                    } else {
+                        filters[filter.name] = value
                             ? DateTime.fromJSDate(value).toISODate()
                             : null;
                     }
-
                     break;
                 }
 
                 default:
                     filters[filter.name] = value;
-                    break;
             }
 
-            this.filterValues = { ...filters }
+            this.localFilters = {...filters}
         },
 
         applyFiltersHandler() {
-            this.resourceTableStore.setFilters(this.id, this.filterValues);
-
-            this.filterValues = {
-                ...this.resourceTableStore.getFilters(this.id)
-            };
-
-            this.httpQuery(this.resourceTableStore.getFilterParams(this.id))
+            this.resourceTableStore.setFilters(this.id, {...this.localFilters})
+            this.httpQuery({
+                filters: {
+                    ...this.localFilters
+                }
+            })
         },
 
         resetFiltersHandler() {
-            this.filterValues = {}
-            this.resourceTableStore.resetFilters(this.id)
-            this.httpQuery(this.resourceTableStore.getFilterParams(this.id))
+            this.localFilters = {}
+            this.resourceTableStore.setFilters(this.id, {})
+            this.httpQuery()
         },
 
-        clearHandler(e, filter) {
-            this.resourceTableStore.deleteFilterValue(this.id, filter.name)
-            delete this.filterValues[filter.name]
+        clearHandler(event, filter) {
+            delete this.localFilters[filter.name]
         },
 
         // MATH
-        httpQuery(params) {
+        httpQuery(params = {}) {
             http
-                .get(window.location.pathname, {
+                .get(this.url, {
                     params: {
                         ...params
                     },
@@ -136,6 +128,10 @@ export default {
                 }.bind(this))
         }
     },
+
+    created() {
+        this.localFilters = {...this.resourceTableStore.getFilters(this.id)}
+    }
 };
 </script>
 

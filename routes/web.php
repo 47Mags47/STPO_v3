@@ -85,7 +85,7 @@ Route::middleware(['auth'])->group(function () {
 
         // BASE
         Route::name('base.')->prefix('/base')->group(function () {
-            Route::resource('/users',                                  App\Http\Controllers\Base\UserController::class)->only(['edit', 'update', 'show']);
+            Route::resource('/users',                                  App\Http\Controllers\Base\UserController::class)->only(['index', 'edit', 'update', 'show']);
         });
 
         // ADMINISTRATE
@@ -100,6 +100,7 @@ Route::middleware(['auth'])->group(function () {
         });
 
         Route::name('appeal.')->prefix('/appeal')->group(function () {
+            Route::resource('/senders',                                 App\Http\Controllers\Appeal\SenderController::class)->only(['index']);
             Route::resource('/theme-groups',                            App\Http\Controllers\Appeal\ThemeGroupController::class)->except('show');
             Route::resource('/themes',                                  App\Http\Controllers\Appeal\ThemeController::class)->except('show');
             Route::resource('/appeals',                                 App\Http\Controllers\Appeal\AppealController::class)->only(['index', 'create', 'store', 'show']);

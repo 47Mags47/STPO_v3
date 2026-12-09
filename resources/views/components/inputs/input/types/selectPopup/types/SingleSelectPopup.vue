@@ -17,8 +17,8 @@ export default {
             default: 'id'
         },
         value: {
-            type: Number,
-            default: null
+            type: Object,
+            default: () => ({})
         },
         placeholder: {
             type: String,

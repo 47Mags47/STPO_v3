@@ -40,7 +40,7 @@ export default {
                 type: 'singleSelectPopup',
                 name: 'division_id',
                 label: 'Организация',
-                url: route('api.administrate.divisions.index'),
+                url: route('administrate.divisions.index'),
                 onChange: selectDivisionHandler,
                 columns: [
                     {
@@ -54,7 +54,7 @@ export default {
                 name: 'user_id',
                 label: 'Пользователь',
                 labelKey: 'full_name',
-                url: route('api.base.users.index'),
+                url: route('base.users.index'),
                 urlParams: { filters: { division: division?.id }},
                 disabled: division === null,
                 onChange: selectUserHandler,

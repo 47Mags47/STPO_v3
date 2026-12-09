@@ -107,6 +107,15 @@ export default {
             immediate: true
         }
     },
+
+    computed: {
+        isClearVisible() {
+            if(Array.isArray(this.value))
+                return this.value.length !== 0 && this.hasClear
+            else
+                return this.value && this.hasClear
+        }
+    }
 }
 </script>
 
@@ -121,8 +130,8 @@ export default {
                     :class="{ 'filter': isFilter }"
                     @click.stop="isFilter ? openClickHandler($event) : null"
                 >
-                    <span> {{ placeholder }} </span>
-                    <button v-if="hasClear && value.length !== 0" @click.stop.prevent="clearHandler">
+                    <span> {{ placeholder }}</span>
+                    <button v-if="isClearVisible" @click.stop.prevent="clearHandler">
                         <Ico class="x-ico" type="x" />
                     </button>
                 </div>

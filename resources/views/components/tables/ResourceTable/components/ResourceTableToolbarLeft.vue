@@ -11,6 +11,12 @@ export default {
             type: String,
             default: null
         },
+        url: {
+            type: String,
+            default: window.location.pathname
+        },
+
+        // HANDLERS
         hasSearchInput: {
             type: Boolean,
             default: true
@@ -37,7 +43,8 @@ export default {
             this.searchInputTimer = setTimeout(
                 this.onSearchInput !== null
                     ? () => this.onSearchInput(e)
-                    : () => { router.get(window.location.pathname,
+                    : () => {
+                        router.get(this.url,
                         {
                             search: e.target.value
                         },
@@ -45,8 +52,8 @@ export default {
                             preserveState: true,
                             replace: true
                         }
-                    );
-            }, 1000)
+                    )}, 1000
+                )
         },
     },
 
@@ -65,7 +72,7 @@ export default {
             :form="id"
             class="string-input"
             placeholder="Поиск.."
-            name="search[appealId]"
+            name="search"
             :on-input="searchInputHandler"
         />
     </div>

@@ -32,6 +32,8 @@ class Theme extends BaseModel
         });
     }
 
+    public array $sortableColumns = ['id', 'group.name', 'name'];
+
     ### Связи
     ##################################################
     public function group(): BelongsTo
