@@ -95,8 +95,8 @@ export default {
             const value = this.getOptionValue(option);
 
             return this.type === "multi"
-                ? this.value?.some(item => String(item) === String(value))
-                : String(this.value) === String(value);
+                ? this.value?.some(item => Number(item) === Number(value))
+                : Number(this.value) === Number(value);
         },
         focusActiveOption() {
             this.$nextTick(() => {
@@ -128,7 +128,7 @@ export default {
             return option ? Object.get(option, this.labelKey) : null;
         },
         getOptionValue(option) {
-            return option ? Object.get(option, this.valueKey) : null;
+            return option ? Number(Object.get(option, this.valueKey)) : null;
         },
 
         // HANDLERS
@@ -167,7 +167,7 @@ export default {
             if (this.type === 'single')
                 this.closeHandler()
 
-            this.onChange(event, option, value)
+            this.onChange(event, option, Number(value))
         },
         keyDownHandler(e) {
             const keysAllowed = [

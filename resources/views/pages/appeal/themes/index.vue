@@ -8,6 +8,12 @@ export default {
     },
     computed: {
         themes: () => usePage().props.themes,
+        sortedThemes() {
+            return {
+                ...this.themes,
+                data: [...this.themes.data].sort((a, b) => a.group.name.localeCompare(b.group.name, 'ru')),
+            };
+        },
     }
 };
 </script>
@@ -21,21 +27,28 @@ export default {
         :has-edit-button="true"
         :has-search-input="true"
 
-        :data="themes.data"
-        :meta="themes.meta"
+        :data="sortedThemes.data"
+        :meta="sortedThemes.meta"
         :columns="[
             {
                 title: 'Группа',
                 width: '200px',
                 dataIndex: 'group.name',
                 rowspan: (row, index, data) => {
-                    const previous = data[index - 1]
+                    const groupName = row.group.name;
 
-                    if (previous?.group.name === row.group.name) {
-                        return 0
+                    if (index > 0 && data[index - 1].group.name === groupName) {
+                        return 0;
                     }
 
-                    return data.filter(item => item.group.name === row.group.name).length
+                    let count = 1;
+
+                    for (let i = index + 1; i < data.length; i++) {
+                        if (data[i].group.name !== groupName) break;
+                        count++;
+                    }
+
+                    return count;
                 },
             },
             {
