@@ -69,7 +69,8 @@ export default {
         >
             <div
                 v-if="![undefined, null, ''].includes(thValue.title)"
-                class="size-full flex items-center justify-between cursor-pointer"
+                class="size-full flex items-center justify-between"
+                :class="{ 'cursor-pointer': thValue.hasSort }"
                 @click="sortClickHandler(thValue.sortName)"
             >
                 <span>
