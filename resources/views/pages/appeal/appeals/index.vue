@@ -177,7 +177,7 @@ export default {
             {
                 // Перейти или принять
                 type: 'render',
-                width: '125px',
+                width: '100px',
                 position: 'center-center',
                 render: (row) => {
                     const action = this.getAppealActions(row).first;
