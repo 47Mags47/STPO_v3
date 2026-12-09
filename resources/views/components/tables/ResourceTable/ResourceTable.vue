@@ -251,7 +251,7 @@ export default {
             return
 
         // Если фильтров в хранилище нет,
-        // Берём данные из запроса (если в пропсах данные null)
+        // Берём данные из запроса при props.data === null
         // Иначе берём из пропсов
         if (this.data === null) {
             http
@@ -285,6 +285,7 @@ export default {
             <slot name="toolbar-left" />
             <ResourceTableToolbarLeft
                 :id
+                :url
                 :has-search-input
                 :on-search-input
             />

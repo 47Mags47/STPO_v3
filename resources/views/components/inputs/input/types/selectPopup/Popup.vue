@@ -130,12 +130,12 @@ export default {
         },
 
         searchInputHandler(e) {
-            const page = e.target?.value
-
-            this.httpQuery({ page: page })
+            this.httpQuery({
+                search: e.target.value
+            })
         },
         paginateClickHandler(page) {
-            this.httpQuery({ page: page })
+            this.httpQuery()
         },
         rowClickHandler(e, row) {
             // Если клик по инпуту

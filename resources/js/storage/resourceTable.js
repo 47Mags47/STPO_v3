@@ -84,7 +84,7 @@ export const useResourceTableStore = defineStore('resourceTable', {
                 return;
             }
 
-            this.tables[key].filters = cleanedFilters;
+            this.tables[key].filters = {...cleanedFilters};
         },
 
         isFiltersOpen(key) {
