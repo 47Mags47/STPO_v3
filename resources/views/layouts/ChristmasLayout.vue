@@ -1,5 +1,15 @@
 <script>
+import ChristmasTree from '../components/christmas/ChristmasTree.vue';
+
 export default {
+    provide() {
+        return {
+            isChristmas: () => this.isChristmas,
+            getYear: () => this.getYear,
+            ChristmasTree: ChristmasTree,
+        };
+    },
+
     data() {
         return {
             lights: Array.from({ length: 30 }, (_, i) => i + 1),
@@ -20,14 +30,14 @@ export default {
             const now = new Date();
             const month = now.getMonth();
 
-            return month >= 11 || (month === 0);
+            return month === 11 || (month === 0);
         },
 
         getYear() {
             const now = new Date();
             const month = now.getMonth();
 
-            return now.getFullYear() + (month >= 11 ? 1 : 0)
+            return now.getFullYear() + (month === 11 ? 1 : 0)
         },
     },
 };

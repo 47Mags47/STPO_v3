@@ -8,6 +8,8 @@ import Theme from './Theme.vue';
 import BlueButton from '../components/buttons/BlueButton.vue';
 
 export default {
+    inject: ['isChristmas', 'getYear'],
+
     components: {
         Ico,
         Menu,
@@ -15,17 +17,6 @@ export default {
         AlertsPopup,
         Theme,
         BlueButton,
-    },
-
-    props: {
-        isChristmas: {
-            type: Boolean,
-            default: false,
-        },
-        year: {
-            type: String,
-            default: null
-        }
     },
 
     methods: {
@@ -36,7 +27,6 @@ export default {
 
     computed: {
         current_user: () => usePage().props.current_user?.data,
-        pr: () => usePage().props,
     },
 };
 </script>
@@ -44,12 +34,12 @@ export default {
 <template>
     <div class="header-container">
         <div class="logo-container flex items-center gap-[10px]">
-            <h3 @click="gameOn">СТПО</h3>
+            <h3>СТПО</h3>
             <Theme/>
 
-            <div v-if="isChristmas" class="new-year">
+            <div v-if="isChristmas()" class="new-year">
                 <span class="new-year__star">✦</span>
-                <span class="new-year__year">{{ year }}</span>
+                <span class="new-year__year">{{ getYear() }}</span>
                 <span class="new-year__star">✧</span>
             </div>
         </div>
@@ -61,14 +51,14 @@ export default {
             <div class="user-name">
                 <span>{{ current_user?.full_name }}</span>
             </div>
-            <span v-if="isChristmas" class="santa-hat">
+            <span v-if="isChristmas()" class="santa-hat">
                 <span class="santa-hat__body"></span>
                 <span class="santa-hat__brim"></span>
                 <span class="santa-hat__pom"></span>
             </span>
         </BlueButton>
 
-        <Notifications v-if="current_user" :is-christmas/>
+        <Notifications v-if="current_user"/>
         <Menu />
         <AlertsPopup />
     </div>
