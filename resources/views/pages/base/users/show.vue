@@ -65,7 +65,7 @@ export default {
                 <div
                     class="avatar-wrapper flex items-center justify-center"
                 >
-                    <img v-if="![null, undefined].includes(user.avatar?.url)" :src="user.avatar?.url" />
+                    <img v-if="![null, undefined].includes(user.avatar)" :src="user.avatar" />
                     <Ico v-else class="avatar-mock-ico" type="circle-user" />
                     <input
                         ref="avatarInput"

@@ -73,8 +73,8 @@ export default {
                 <div class="message-sender" v-if="message.sender !== null">
                     <button class="flex items-center cursor-pointer gap-3 pr-10!" @click="routeTo">
                         <img
-                            v-if="![null, undefined].includes(message.sender.avatar?.url)"
-                            :src="message.sender.avatar?.url"
+                            v-if="![null, undefined].includes(message.sender.avatar)"
+                            :src="message.sender.avatar"
                         />
                         <Ico
                             v-else
