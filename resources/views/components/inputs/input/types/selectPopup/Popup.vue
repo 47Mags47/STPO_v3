@@ -116,10 +116,8 @@ export default {
         httpQuery(params = {}) {
             http
                 .get(this.url, {
-                    params: {
-                        ...this.urlParams,
-                        ...params
-                    },
+                    ...this.urlParams,
+                    ...params,
                     requestId: this.name
                 })
                 .then(function(response){
