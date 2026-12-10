@@ -16,7 +16,7 @@ export default {
         isFullSize: {
             type: Boolean,
             default: true
-        }
+        },
     },
 
     data() {
