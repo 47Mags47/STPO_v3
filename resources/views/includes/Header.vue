@@ -6,8 +6,6 @@ import Notifications from './Notifications.vue';
 import AlertsPopup from './AlertsPopup/AlertsPopup.vue'
 import Theme from './Theme.vue';
 import BlueButton from '../components/buttons/BlueButton.vue';
-import Leaf from './Leaf.vue';
-import { toggleSeason, getCurrentSeason } from '@/season';
 import ChristmasLayout from '../layouts/ChristmasLayout.vue';
 
 export default {
@@ -18,29 +16,13 @@ export default {
         AlertsPopup,
         Theme,
         BlueButton,
-        Leaf,
         ChristmasLayout,
-    },
-
-    data() {
-        return {
-            showLinks: false,
-            counter: 0,
-        }
     },
 
     methods: {
         toDashboard() {
             router.visit(route('dashboard'));
         },
-
-        gameOn() {
-            this.counter++;
-            if (this.counter === 10) {
-                toggleSeason()
-                this.counter = 0
-            }
-        }
     },
 
     computed: {
