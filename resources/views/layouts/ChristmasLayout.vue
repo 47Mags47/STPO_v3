@@ -1,12 +1,10 @@
 <script>
-import ChristmasTree from '../components/christmas/ChristmasTree.vue';
 
 export default {
     provide() {
         return {
             isChristmas: () => this.isChristmas,
             getYear: () => this.getYear,
-            ChristmasTree: ChristmasTree,
         };
     },
 
