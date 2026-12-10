@@ -63,8 +63,11 @@ export default {
 <template>
     <div class="message-container" :class="{ 'mine': isMine, 'is-system': message.is_system }">
         <template v-if="message.is_system">
-            <div class="w-full rounded-lg text-white text-2xl py-3! flex items-center justify-center bg-(--menu-background-color)">
+            <div class="relative w-full rounded-lg text-white text-2xl py-3! flex items-center justify-center bg-(--menu-background-color)">
                 {{ message.message }}
+                <span class="absolute right-2.5 bottom-1.5 text-[1rem]">
+                    {{ DateTime.fromISO(message.created_at).toFormat('HH:mm') }}
+                </span>
             </div>
         </template>
 
