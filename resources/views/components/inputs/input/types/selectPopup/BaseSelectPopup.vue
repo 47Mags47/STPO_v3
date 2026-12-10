@@ -149,21 +149,19 @@ export default {
             </template>
         </div>
 
-        <Teleport to="body">
-            <Transition name="popup">
-                <PopupWrapper
-                    v-if="localIsOpen"
-                    size="70%"
-                    :on-close="closeClickHandler"
-                >
-                    <Popup
-                        v-bind="$attrs"
-                        :name
-                        :value
-                    />
-                </PopupWrapper>
-            </Transition>
-        </Teleport>
+        <Transition name="popup">
+            <PopupWrapper
+                v-if="localIsOpen"
+                size="70%"
+                :on-close="closeClickHandler"
+            >
+                <Popup
+                    v-bind="$attrs"
+                    :name
+                    :value
+                />
+            </PopupWrapper>
+        </Transition>
     </div>
 </template>
 

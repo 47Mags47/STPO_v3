@@ -1,15 +1,36 @@
 export let outsideClick = {
-    mounted: function (el, binding, vnode) {
-        if (binding.value === null) return;
+    mounted(el, binding) {
+        const options = typeof binding.value === 'function'
+            ? { handler: binding.value }
+            : binding.value
+
+        if (!options || typeof options.handler !== 'function') return
 
         el.clickOutsideEvent = function (event) {
-            if (!(el == event.target || el.contains(event.target))) {
-                binding.value(event);
+            const popups = [...document.querySelectorAll('.popup')]
+
+            const currentIndex = popups.indexOf(el)
+
+            if (currentIndex === -1) return
+
+            const isInside = el.contains(event.target)
+
+            // Попапы, открытые после текущего
+            const childPopups = popups.slice(currentIndex + 1)
+
+            const isInsideChild = childPopups.some(popup =>
+                popup.contains(event.target)
+            )
+
+            if (!isInside && !isInsideChild) {
+                options.handler(event)
             }
-        };
-        document.body.addEventListener("click", el.clickOutsideEvent);
+        }
+
+        document.body.addEventListener('click', el.clickOutsideEvent)
     },
-    unmounted: function (el) {
-        document.body.removeEventListener("click", el.clickOutsideEvent);
-    },
-};
+
+    unmounted(el) {
+        document.body.removeEventListener('click', el.clickOutsideEvent)
+    }
+}

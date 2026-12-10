@@ -311,69 +311,70 @@ export default {
 </script>
 
 <template>
-    <div class="popup-wrapper fixed z-10000 inset-0 flex flex-col" :class="isDragging ? 'pointer-events-none select-none' : 'pointer-events-auto select-auto'">
-        <div
-            ref="popup"
-            class="popup fixed rounded-xl drop-shadow-xl bg-(--popup-background-color) flex flex-col overflow-hidden border border-(--header-background-color) pointer-events-auto"
-            :class="popupClass"
-            :style="popupStyle"
-            v-outsideClick="onClose"
-            v-bind="$attrs"
-        >
-            <PopupHeader
-                :on-close
-                :on-full-screen="fullScreenClickHandler"
-                :is-dragging
-                :is-full-screen
-                :has-resize
-                @mousedown="startDrag"
-            />
-
+    <Teleport to="body">
+        <div class="popup-wrapper fixed z-10000 inset-0 flex flex-col pointer-events-none" :class="isDragging ? 'select-none' : 'select-auto'">
             <div
-                class="w-full flex-1 overflow-y-auto"
-                :class="isDragging ? 'pointer-events-none select-none' : 'pointer-events-auto select-auto'"
+                ref="popup"
+                class="popup fixed rounded-xl shadow-xl bg-(--popup-background-color) flex flex-col overflow-hidden border border-(--header-background-color) pointer-events-auto"
+                :class="popupClass"
+                :style="popupStyle"
+                v-outsideClick="onClose"
+                v-bind="$attrs"
             >
-                <slot />
+                <PopupHeader
+                    :on-close
+                    :on-full-screen="fullScreenClickHandler"
+                    :is-dragging
+                    :is-full-screen
+                    :has-resize
+                    @mousedown="startDrag"
+                />
+
+                <div
+                    class="w-full flex-1 overflow-y-auto"
+                    :class="isDragging ? 'pointer-events-none select-none' : 'pointer-events-auto select-auto'"
+                >
+                    <slot />
+                </div>
+
+                <!-- RESIZE -->
+                <template v-if="hasResize">
+                    <div
+                        class="resize-top-handle absolute top-0 left-[12px] right-[12px] h-[4px] cursor-ns-resize"
+                        @mousedown="startResize($event,'top')"
+                    />
+                    <div
+                        class="resize-bottom-handle absolute bottom-0 left-[12px] right-[12px] h-[4px] cursor-ns-resize"
+                        @mousedown="startResize($event,'bottom')"
+                    />
+                    <div
+                        class="resize-left-handle absolute left-0 top-[12px] bottom-[12px] w-[4px] cursor-ew-resize"
+                        @mousedown="startResize($event,'left')"
+                    />
+                    <div
+                        class="resize-right-handle absolute right-0 top-[12px] bottom-[12px] w-[1px] cursor-ew-resize"
+                        @mousedown="startResize($event,'right')"
+                    />
+                    <div
+                        class="resize-top-left-handle absolute top-0 left-0 w-[12px] h-[4px] cursor-nwse-resize"
+                        @mousedown="startResize($event,'topLeft')"
+                    />
+                    <div
+                        class="resize-top-right-handle absolute top-0 right-0 w-[12px] h-[4px] cursor-nesw-resize"
+                        @mousedown="startResize($event,'topRight')"
+                    />
+                    <div
+                        class="resize-bottom-left-handle absolute bottom-0 left-0 w-[12px] h-[4px] cursor-nesw-resize"
+                        @mousedown="startResize($event,'bottomLeft')"
+                    />
+                    <div
+                        class="resize-bottom-right-handle absolute bottom-0 right-0 w-[12px] h-[4px] cursor-nwse-resize"
+                        @mousedown="startResize($event,'bottomRight')"
+                    />
+                </template>
             </div>
-
-            <!-- RESIZE -->
-            <template v-if="hasResize">
-                <div
-                    class="resize-top-handle absolute top-0 left-[12px] right-[12px] h-[4px] cursor-ns-resize"
-                    @mousedown="startResize($event,'top')"
-                />
-                <div
-                    class="resize-bottom-handle absolute bottom-0 left-[12px] right-[12px] h-[4px] cursor-ns-resize"
-                    @mousedown="startResize($event,'bottom')"
-                />
-                <div
-                    class="resize-left-handle absolute left-0 top-[12px] bottom-[12px] w-[4px] cursor-ew-resize"
-                    @mousedown="startResize($event,'left')"
-                />
-                <div
-                    class="resize-right-handle absolute right-0 top-[12px] bottom-[12px] w-[1px] cursor-ew-resize"
-                    @mousedown="startResize($event,'right')"
-                />
-                <div
-                    class="resize-top-left-handle absolute top-0 left-0 w-[12px] h-[4px] cursor-nwse-resize"
-                    @mousedown="startResize($event,'topLeft')"
-                />
-                <div
-                    class="resize-top-right-handle absolute top-0 right-0 w-[12px] h-[4px] cursor-nesw-resize"
-                    @mousedown="startResize($event,'topRight')"
-                />
-                <div
-                    class="resize-bottom-left-handle absolute bottom-0 left-0 w-[12px] h-[4px] cursor-nesw-resize"
-                    @mousedown="startResize($event,'bottomLeft')"
-                />
-                <div
-                    class="resize-bottom-right-handle absolute bottom-0 right-0 w-[12px] h-[4px] cursor-nwse-resize"
-                    @mousedown="startResize($event,'bottomRight')"
-                />
-            </template>
-
         </div>
-    </div>
+    </Teleport>
 </template>
 
 <stype lang="sass" scoped>

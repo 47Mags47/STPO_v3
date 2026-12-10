@@ -222,7 +222,8 @@ export default {
         table
             width: 100%
             height: 100%
-            td
+            :deep(tr td)
                 aspect-ratio: 1 / 1
                 height: auto
+                border: 0
 </style>
