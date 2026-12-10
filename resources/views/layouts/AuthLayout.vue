@@ -31,8 +31,6 @@ export default {
 
 <style lang="sass">
 .auth-layout
-    display: flex
-    flex-direction: column
     height: 100vh
 
     .content
