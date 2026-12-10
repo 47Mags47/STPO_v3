@@ -7,22 +7,32 @@ export let outsideClick = {
         if (!options || typeof options.handler !== 'function') return
 
         el.clickOutsideEvent = function (event) {
-            const popups = [...document.querySelectorAll('.popup')]
+            // Клик внутри самого элемента
+            if (el.contains(event.target)) return
 
+            // Обычный outsideClick
+            if (!el.classList.contains('popup')) {
+                options.handler(event)
+                return
+            }
+
+            // Вложенные попапы
+            const popups = [...document.querySelectorAll('.popup')]
             const currentIndex = popups.indexOf(el)
 
-            if (currentIndex === -1) return
+            if (currentIndex === -1) {
+                options.handler(event)
+                return
+            }
 
-            const isInside = el.contains(event.target)
-
-            // Попапы, открытые после текущего
+            // Проверяем попапы, открытые после текущего
             const childPopups = popups.slice(currentIndex + 1)
 
             const isInsideChild = childPopups.some(popup =>
                 popup.contains(event.target)
             )
 
-            if (!isInside && !isInsideChild) {
+            if (!isInsideChild) {
                 options.handler(event)
             }
         }
