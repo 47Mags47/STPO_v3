@@ -37,9 +37,9 @@ export default {
             <h3>СТПО</h3>
             <Theme/>
 
-            <div v-if="isChristmas()" class="new-year">
+            <div v-if="isChristmas?.()" class="new-year">
                 <span class="new-year__star">✦</span>
-                <span class="new-year__year">{{ getYear() }}</span>
+                <span class="new-year__year">{{ getYear?.() }}</span>
                 <span class="new-year__star">✧</span>
             </div>
         </div>
@@ -51,7 +51,7 @@ export default {
             <div class="user-name">
                 <span>{{ current_user?.full_name }}</span>
             </div>
-            <span v-if="isChristmas()" class="santa-hat">
+            <span v-if="isChristmas?.()" class="santa-hat">
                 <span class="santa-hat__body"></span>
                 <span class="santa-hat__brim"></span>
                 <span class="santa-hat__pom"></span>
