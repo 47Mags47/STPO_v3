@@ -92,7 +92,7 @@ export default {
                 caption: 'Отправители',
                 placeholder: 'Отправитель: выбрано -',
                 url: route('appeal.senders.index'),
-                hasSearchInput: true,
+                hasSearchInput: false,
                 columns: [
                     {
                         title: 'Фамилия',

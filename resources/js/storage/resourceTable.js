@@ -43,7 +43,7 @@ export const useResourceTableStore = defineStore('resourceTable', {
 
         // DATA, META, LINKS
         setData(key, data) {
-            if (!this.tables[key])
+            if (!this.tables[key] || !data)
                 return;
 
             this.tables[key].data = [...data];
