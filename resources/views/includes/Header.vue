@@ -6,7 +6,6 @@ import Notifications from './Notifications.vue';
 import AlertsPopup from './AlertsPopup/AlertsPopup.vue'
 import Theme from './Theme.vue';
 import BlueButton from '../components/buttons/BlueButton.vue';
-import ChristmasLayout from '../layouts/ChristmasLayout.vue';
 
 export default {
     components: {
@@ -16,7 +15,17 @@ export default {
         AlertsPopup,
         Theme,
         BlueButton,
-        ChristmasLayout,
+    },
+
+    props: {
+        isChristmas: {
+            type: Boolean,
+            default: false,
+        },
+        year: {
+            type: String,
+            default: null
+        }
     },
 
     methods: {
@@ -33,38 +42,36 @@ export default {
 </script>
 
 <template>
-    <ChristmasLayout v-slot="{ isChristmas, year }">
-        <div class="header-container">
-            <div class="logo-container flex items-center gap-[10px]">
-                <h3 @click="gameOn">СТПО</h3>
-                <Theme/>
+    <div class="header-container">
+        <div class="logo-container flex items-center gap-[10px]">
+            <h3 @click="gameOn">СТПО</h3>
+            <Theme/>
 
-                <div v-if="isChristmas" class="new-year">
-                    <span class="new-year__star">✦</span>
-                    <span class="new-year__year">{{ year }}</span>
-                    <span class="new-year__star">✧</span>
-                </div>
+            <div v-if="isChristmas" class="new-year">
+                <span class="new-year__star">✦</span>
+                <span class="new-year__year">{{ year }}</span>
+                <span class="new-year__star">✧</span>
             </div>
-
-            <BlueButton class="user-info-container" v-if="current_user" @click="toDashboard">
-                <img :src="current_user.avatar"
-                    class="rounded-full h-full aspect-square"
-                />
-                <div class="user-name">
-                    <span>{{ current_user?.full_name }}</span>
-                </div>
-                <span v-if="isChristmas" class="santa-hat">
-                    <span class="santa-hat__body"></span>
-                    <span class="santa-hat__brim"></span>
-                    <span class="santa-hat__pom"></span>
-                </span>
-            </BlueButton>
-
-            <Notifications v-if="current_user" :is-christmas/>
-            <Menu />
-            <AlertsPopup />
         </div>
-    </ChristmasLayout>
+
+        <BlueButton class="user-info-container" v-if="current_user" @click="toDashboard">
+            <img :src="current_user.avatar"
+                class="rounded-full h-full aspect-square"
+            />
+            <div class="user-name">
+                <span>{{ current_user?.full_name }}</span>
+            </div>
+            <span v-if="isChristmas" class="santa-hat">
+                <span class="santa-hat__body"></span>
+                <span class="santa-hat__brim"></span>
+                <span class="santa-hat__pom"></span>
+            </span>
+        </BlueButton>
+
+        <Notifications v-if="current_user" :is-christmas/>
+        <Menu />
+        <AlertsPopup />
+    </div>
 </template>
 
 <style lang="sass" scoped>

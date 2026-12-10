@@ -2,8 +2,8 @@
 export default {
     data() {
         return {
-            lights: Array.from({ length: 24 }, (_, i) => i + 1),
-            snowflakes: Array.from({ length: 35 }, (_, i) => ({
+            lights: Array.from({ length: 30 }, (_, i) => i + 1),
+            snowflakes: Array.from({ length: 65 }, (_, i) => ({
                 id: i,
                 left: `${Math.random() * 100}%`,
                 delay: `${Math.random() * 10}s`,
@@ -151,5 +151,5 @@ export default {
         transform: translate3d(var(--drift), 30px, 0) rotate(180deg)
 
     100%
-        transform: translate3d(0, 80px, 0) rotate(360deg)
+        transform: translate3d(0, 115px, 0) rotate(360deg)
 </style>
