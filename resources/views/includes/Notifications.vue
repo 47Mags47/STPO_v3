@@ -5,17 +5,12 @@ import { http } from '@/helpers/http';
 import Notification from '../components/Notifications/Notification.vue';
 
 export default {
+    inject: ['isChristmas'],
+
     components: {
         Ico,
         BlueButton,
         Notification
-    },
-
-    props: {
-        isChristmas: {
-            type: Boolean,
-            default: false
-        }
     },
 
     data() {
@@ -92,7 +87,7 @@ export default {
     <div class="notifications-container" v-outsideClick="outsideClickHandler">
         <BlueButton class="bell-container size-[40px]!" @click="togleOpen">
             <Ico type="bell" />
-            <span v-if="isChristmas" class="absolute top-[6px] left-[7px] text-[20px]!">🎀</span>
+            <span v-if="isChristmas()" class="absolute top-[6px] left-[7px] text-[20px]!">🎀</span>
             <div v-show="numberNots > 0" class="couner-container">
                 <span class="text-white!"> {{ numberNots <= 99 ? numberNots : '99+' }} </span>
             </div>

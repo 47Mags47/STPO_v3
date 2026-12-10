@@ -54,7 +54,7 @@ export default {
 
             if(this.hasErrorCollumn)
                 links.push({
-                    visible: (file) => file.file.errors > 0,
+                    isVisible: (file) => file.file.errors > 0,
                     ico: 'bug',
                     color: 'red',
                     onClick: (file) => router.get(route('files.errors', {file: file.file.id}))
@@ -96,6 +96,12 @@ export default {
                     if (index >= 0)
                         this.files.data[index] = data.file
                 })
+        }
+    },
+
+    beforeUnmount() {
+        if (this.fileChannel !== null) {
+            Echo.leave(this.fileChannel)
         }
     }
 }

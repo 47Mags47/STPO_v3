@@ -28,11 +28,9 @@ class ChatMessageResource extends JsonResource
                 [
                     'id' => $this->sender->id,
                     'name' => $this->sender->full_name,
-                    'avatar' => [
-                        'url' => $this->sender->avatar_id !== null
-                            ? route('files.show', ['file' => $this->sender->avatar_id])
-                            : null
-                    ]
+                    'avatar'            => $this->avatar_id !== null
+                        ? asset('storage/' . $this->avatar->localPath)
+                        : asset('storage/avatars/default.png')
                 ]
                 : null,
 

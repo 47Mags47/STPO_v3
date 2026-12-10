@@ -3,6 +3,7 @@ import { usePage, router } from '@inertiajs/vue3';
 
 import { Chat, Ico, BlueButton, RedButton } from '@components'
 import { DateTime } from 'luxon';
+import Echo from 'laravel-echo';
 
 export default {
     components: {
@@ -68,6 +69,10 @@ export default {
             .listen('.status.changed', (data) => {
                 this.status = data.status
             });
+    },
+
+    unmounted() {
+        Echo.leave('statuses')
     }
 }
 </script>

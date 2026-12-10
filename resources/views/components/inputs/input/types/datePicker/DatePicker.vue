@@ -300,8 +300,8 @@ export default {
                     const inputPopupRect = dateInputWrapperRef.getBoundingClientRect()
 
                     return {
-                        left: inputPopupRect.left + 'px',
-                        top: inputPopupRect.bottom + 'px'
+                        left: `${inputPopupRect.left}px`,
+                        top: `${inputPopupRect.bottom}px`
                     }
                 }"
             >

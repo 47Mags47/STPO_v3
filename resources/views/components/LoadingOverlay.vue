@@ -3,7 +3,6 @@
 import { watch } from 'vue';
 import { router } from '@inertiajs/vue3';
 import { httpLoading } from '@/helpers/http';
-import { silentRoutes } from '@/silentRoutes';
 
 export default {
     props: {
@@ -17,7 +16,7 @@ export default {
         isFullSize: {
             type: Boolean,
             default: true
-        }
+        },
     },
 
     data() {
@@ -83,15 +82,8 @@ export default {
             this.unsubscribeStart = router.on('start', event => {
                 const visit = event.detail.visit;
 
-                const isSilentRoute = silentRoutes.some(silentRoute => {
-                    return new RegExp(`^${silentRoute.url}$`).test(visit.url.href)
-                        && silentRoute.method === visit.method;
-                });
-
-                if (!isSilentRoute) {
-                    this.activeVisits.add(visit);
-                    this.updateLoading();
-                }
+                this.activeVisits.add(visit);
+                this.updateLoading();
             });
 
             this.unsubscribeFinish = router.on('finish', event => {
