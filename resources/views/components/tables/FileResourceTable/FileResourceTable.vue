@@ -97,6 +97,12 @@ export default {
                         this.files.data[index] = data.file
                 })
         }
+    },
+
+    beforeUnmount() {
+        if (this.fileChannel !== null) {
+            Echo.leave(this.fileChannel)
+        }
     }
 }
 </script>
