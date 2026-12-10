@@ -22,6 +22,11 @@ class Template extends FileModel
     public static string|null $storage_file_disk = 'templates';
     public static string|null $storage_file_path = 'payment';
 
+    public array $searchColumns = [
+        'description',
+        'writer'
+    ];
+
     ### Методы
     ##################################################
     public function writeTemplate(){
