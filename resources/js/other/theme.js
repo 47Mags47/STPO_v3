@@ -61,3 +61,4 @@ export function initTheme() {
     setTheme(theme.value);
 }
 
+initTheme();
