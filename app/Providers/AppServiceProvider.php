@@ -46,6 +46,10 @@ class AppServiceProvider extends ServiceProvider
             return $user->hasPermission('veteran_admin');
         });
 
+        Gate::define('viewPulse', function ($user) {
+            return $user->hasPermission('monitoring');
+        });
+
         ### Переопределения
         ##################################################
         // Валидация
