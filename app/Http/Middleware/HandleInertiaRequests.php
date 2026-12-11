@@ -66,13 +66,13 @@ class HandleInertiaRequests extends Middleware
 
         // Menu
         if (Auth::user() !== null and session()->has('current_division_id'))
-            $shared['menu'] = collect(
-                Modul::whereNull('group_id')->where('in_production', true)
+            $shared['menu'] = [
+                'modules'   =>  Modul::where('in_production', true)
                     ->get()
                     ->filter(fn(Modul $modul) => $modul->hasAccess())
-                    ->map(fn(Modul $modul) => MenuItemResource::make($modul)->toArray(request()))
-            )
-                ->merge(ModulGroup::all()->map(fn(ModulGroup $group) => MenuGroupResource::make($group)->toArray(request())));
+                    ->map(fn(Modul $modul) => MenuItemResource::make($modul)->toArray(request())),
+                'module_groups' => ModulGroup::all()->map(fn(ModulGroup $group) => MenuGroupResource::make($group)->toArray(request()))
+            ];
 
         return $shared;
     }

@@ -13,7 +13,7 @@ export default {
         },
         url: {
             type: String,
-            default: window.location.pathname
+            default: () => window.location.href
         },
 
         // HANDLERS

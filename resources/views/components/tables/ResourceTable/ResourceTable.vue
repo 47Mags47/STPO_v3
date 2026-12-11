@@ -29,11 +29,11 @@ export default {
         // DEFAULT
         id: {
             type: String,
-            default: `resource-table:${window.location.pathname}`
+            default: () => `resource-table:${window.location.href}`
         },
         url: {
             type: String,
-            default: window.location.pathname
+            default: () => window.location.href
         },
 
         // BUTTONS

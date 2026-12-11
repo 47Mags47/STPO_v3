@@ -74,11 +74,9 @@ export default {
 
 <style lang="sass" scoped>
 .christmas-layout
-    position: relative
-    min-height: 0
     display: flex
     flex-direction: column
-    flex: 1
+    height: 100%
     width: 100%
 
     .christmas-lights
@@ -158,10 +156,13 @@ export default {
 @keyframes snowfall
     0%
         transform: translate3d(0, -15px, 0) rotate(0deg)
+        opacity: 1
 
     50%
         transform: translate3d(var(--drift), 30px, 0) rotate(180deg)
+        opacity: 0.75
 
     100%
-        transform: translate3d(0, 115px, 0) rotate(360deg)
+        transform: translate3d(0, 110px, 0) rotate(360deg)
+        opacity: 0
 </style>

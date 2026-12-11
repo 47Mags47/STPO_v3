@@ -3,7 +3,7 @@ import createServer from '@inertiajs/vue3/server';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { ZiggyVue } from 'ziggy-js';
-import { Ziggy } from './ziggy';
+import { Ziggy } from './other/ziggy';
 import MainLayout from '../views/layouts/MainLayout.vue';
 
 const layoutExceptions = ['httpError/', 'NoEmail'];

@@ -9,12 +9,7 @@ export default {
 
     methods: {
         clickHandler() {
-            router.get(route('appeal.appeals.index'),
-                {},
-                {
-                    hasFilters: true
-                }
-            )
+            router.get(route('appeal.appeals.index'))
         }
     }
 }

@@ -9,17 +9,14 @@ import { createInertiaApp } from "@inertiajs/vue3";
 // JS
 import './bootstrap'
 import './helpers';
-import './reset';
-import { initTheme } from './theme';
+import './other/theme';
 import * as derectives from "./derectives";
 
 // VUE
 import MainLayout from '../views/layouts/MainLayout.vue';
 import LoadingOverlay from '../views/components/LoadingOverlay.vue';
 
-initTheme();
-
-const layoutExceptions = ['httpError/', 'NoEmail'];
+const pagesWithoutLayout = ['httpError/', 'NoEmail'];
 const pinia = createPinia()
 
 createInertiaApp({
@@ -30,7 +27,7 @@ createInertiaApp({
     },
 
     // Штатный механизм layout'ов Inertia v3 вместо мутации page.default.layout
-    layout: (name) => layoutExceptions.some(n => name.startsWith(n)) ? null : MainLayout,
+    layout: (name) => pagesWithoutLayout.some(n => name.startsWith(n)) ? null : MainLayout,
 
     defaults: {
         visitOptions: (href, options) => {

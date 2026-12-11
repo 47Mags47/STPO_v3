@@ -1,5 +1,5 @@
 <script>
-import { theme, toggleTheme } from '@/theme';
+import { theme, toggleTheme } from '@/other/theme';
 import Ico from '../components/Ico.vue';
 import BlueButton from '../components/buttons/BlueButton.vue'
 
