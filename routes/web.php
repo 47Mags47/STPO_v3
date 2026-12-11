@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ChristmasTreeController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -137,4 +138,7 @@ Route::middleware(['auth'])->group(function () {
             Route::get('/report',                                           [App\Http\Controllers\Veteran\ReportController::class, 'report'])->name('report');
         });
     });
+
+    // CHRISTMAS
+    Route::resource('/christmas-tree',                                      App\Http\Controllers\Christmas\ChristmasTreeController::class)->only(['index', 'update']);
 });
