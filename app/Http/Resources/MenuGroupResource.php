@@ -10,8 +10,8 @@ class MenuGroupResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            'id'   => $this->id,
             'name' => $this->name,
-            'moduls' => MenuItemResource::collection($this->moduls()->orderBy('name')->get()->filter(fn($modul) => $modul->hasAccess())),
         ];
     }
 }

@@ -10,8 +10,9 @@ class MenuItemResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'name' => $this->name,
-            'route_name' => $this->route_name,
+            'group_id'      => $this->group->id,
+            'name'          => $this->name,
+            'route_name'    => $this->route_name,
         ];
     }
 }
