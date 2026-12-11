@@ -5,6 +5,7 @@ namespace App\Models\Payment;
 use App\Classes\FileModel;
 use App\Models\Administrate\Bank;
 use App\Models\Administrate\Division;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -28,6 +29,10 @@ class PaymentFile extends FileModel
         'amount' => 'float',
     ];
 
+    public array $filterableColumns = [
+        'event_id'
+    ];
+
     public static string|null $storage_file_disk = 'payments';
     public static string|null $storage_file_path = 'payment-files';
     public static string|null $channel = 'payment.payment-files';
@@ -35,6 +40,21 @@ class PaymentFile extends FileModel
     ### Методы
     ##################################################
     //
+
+    ### Ограничения
+    ##################################################
+    public function scopeHasAccess(Builder $builder): Builder
+    {
+        return $builder->where(function ($query) {
+            $query->whereNull('id', null);
+
+            if (user()->hasPermission('payment_admin'))
+                $query->orWhereNotNull('id');
+
+            if (user()->hasPermission('payment_worker'))
+                $query->orWhere('division_id', user()->getCurrentDivision()->id);
+        });
+    }
 
     ### Связи
     ##################################################
