@@ -24,27 +24,22 @@ class ChristmasTree extends Model
 
     ### Методы
     ##################################################
-    public static function getCurrentTree(): self
+    public static function getCurrentTree(): ?self
     {
         $today = today();
 
-        $tree = self::whereBetween($today, [
-            'started_at',
-            'ended_at',
-        ])->first();
+        // Если сегодняшний месяц isChristmas = null | не праздник
+        if (!in_array($today->month, [1, 12])) {
+            return null;
+        }
 
-        if ($tree)
-            return $tree;
-
-        // Если сейчас январь 2027 года, ёлка началась в декабре 2026 года.
-        // Если сейчас декабрь 2026 года, ёлка началась в декабре 2026 года.
         $year = $today->month === 1
             ? $today->year - 1
             : $today->year;
 
-        return self::create([
-            'started_at' => now()->setYear($year)->month(12)->startOfMonth(),
-            'ended_at'   => now()->setYear($year + 1)->month(1)->endOfMonth(),
+        return self::firstOrCreate([
+            'started_at' => now()->setDate($year, 12, 1)->format('Y-m-d'),
+            'ended_at' => now()->setDate($year + 1, 1, 31)->format('Y-m-d'),
         ]);
     }
 

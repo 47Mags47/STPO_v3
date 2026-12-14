@@ -14,15 +14,11 @@ class ChristmasTreeController extends Controller
 {
     public function index()
     {
-        $tree = ChristmasTree::getCurrentTree()
-            ->load('decorations.user');
-
         return Inertia::render('Christmas/index', [
-            'tree' => $tree,
+            // Если вернёт NULL, значит, сегодня не декабрь/январь
+            'tree' => ChristmasTree::getCurrentTree(),
         ]);
     }
-
-
     public function update(Request $request)
     {
         $data = $request->validate([
