@@ -23,10 +23,16 @@ export default {
         hasErrorCollumn: {
             type: Boolean,
             default: true
+        },
+        propName: {
+            type: String,
+            default: 'files'
         }
     },
     computed: {
-        files: () => usePage().props.files,
+        files() {
+            return usePage().props[this.propName]
+        },
         newColumns() {
             return [
                 {
@@ -85,6 +91,7 @@ export default {
 
     mounted() {
         if (this.fileChannel !== null){
+            console.log(this.fileChannel)
             // HACK додумать логику, что бы при быстрой смене статуса флажок не мигал
             Echo.private(this.fileChannel)
                 .listen('.update', (data) => {

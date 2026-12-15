@@ -5,8 +5,7 @@ use App\Models\Administrate\Division;
 use App\Models\Administrate\Payment;
 use App\Models\Administrate\Template;
 use App\Models\Base\File;
-use App\Models\Payment\Archive;
-use App\Models\Payment\BankRaport;
+use App\Models\Payment\BankReport;
 use App\Models\Payment\Event;
 use App\Models\Payment\PaymentFile;
 use Illuminate\Database\Migrations\Migration;
@@ -25,7 +24,7 @@ return new class extends Migration
 
             $table->foreignId('bank_id')->constrained(Bank::getTableName());
             $table->foreignId('template_id')->constrained(Template::getTableName())
-                ->cascadeOnDelete();;
+                ->cascadeOnDelete();
 
             $table->timestamps();
         });
@@ -42,11 +41,11 @@ return new class extends Migration
         Schema::create('payment__payment_files', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('file_id')->constrained(File::getTableName())
-                ->cascadeOnDelete();
             $table->foreignId('bank_id')->constrained(Bank::getTableName());
             $table->foreignId('event_id')->constrained(Event::getTableName());
             $table->foreignId('division_id')->constrained(Division::getTableName());
+            $table->foreignId('file_id')->constrained(File::getTableName())
+                ->cascadeOnDelete();
 
             $table->timestamps();
         });
@@ -72,52 +71,27 @@ return new class extends Migration
             $table->text('p_div')->nullable();
         });
 
-        Schema::create('payment__bank_raports', function (Blueprint $table) {
+        Schema::create('payment__bank_reports', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('file_id')->constrained(File::getTableName())
-                ->cascadeOnDelete();
             $table->foreignId('bank_id')->constrained(Bank::getTableName());
             $table->foreignId('event_id')->constrained(Event::getTableName());
+            $table->foreignId('file_id')->constrained(File::getTableName())
+                ->cascadeOnDelete();
 
             $table->timestamps();
         });
 
-        Schema::create('payment__bank_raport_files', function (Blueprint $table) {
+        Schema::create('payment__bank_report_files', function (Blueprint $table) {
             $table->id();
-
-            $table->foreignId('file_id')
-                ->constrained(File::getTableName())
-                ->cascadeOnDelete();
-
-            $table->foreignId('raport_id')
-                ->constrained(BankRaport::getTableName())
-                ->cascadeOnDelete();
 
             $table->integer('npp');
 
-            $table->timestamps();
-        });
-
-        Schema::create('payment__archives', function (Blueprint $table) {
-            $table->id();
-
-            $table->foreignId('file_id')->constrained(File::getTableName())
+            $table->foreignId('report_id')
+                ->constrained(BankReport::getTableName())
                 ->cascadeOnDelete();
-            $table->foreignId('event_id')->constrained(Event::getTableName());
-
-            $table->timestamps();
-        });
-
-        Schema::create('payment__archive_files', function (Blueprint $table) {
-            $table->id();
-
             $table->foreignId('file_id')
                 ->constrained(File::getTableName())
-                ->cascadeOnDelete();
-
-            $table->foreignId('archive_id')
-                ->constrained(Archive::getTableName())
                 ->cascadeOnDelete();
 
             $table->timestamps();

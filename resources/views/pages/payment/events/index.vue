@@ -33,6 +33,9 @@ export default {
                 year: nextDate.year,
             })
         },
+        goToBankReports(event){
+            router.get(route('payment.bank-reports.index', { event: event.id }))
+        },
         hasPermission,
     },
 }
@@ -74,6 +77,12 @@ export default {
                 title: 'Наименование',
                 dataIndex: 'payment.name',
             },
+        ]"
+        :rowLinks="[
+            {
+                ico: 'file-archive',
+                onClick: goToBankReports
+            }
         ]"
     >
         <template #toolbar-left>

@@ -17,7 +17,6 @@ class LocalSeeder extends Seeder
         $this->call(Administrate\CitySeeder::class);
         $this->call(Administrate\DivisionSeeder::class);
         $this->call(Administrate\BankSeeder::class);
-        $this->call(Administrate\TemplateSeeder::class);
         $this->call(Administrate\LawSeeder::class);
         $this->call(Administrate\PaymentSeeder::class);
 
@@ -36,6 +35,7 @@ class LocalSeeder extends Seeder
         $this->call(Payment\BankContractSeeder::class);
         $this->call(Payment\EventSeeder::class);
         $this->call(Payment\PaymentFileSeeder::class);
+        $this->call(Payment\RecipientSeeder::class);
 
         $this->call(Veteran\DateSeeder::class);
         $this->call(Veteran\ReportSeeder::class);

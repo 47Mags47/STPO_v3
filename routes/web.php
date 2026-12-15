@@ -126,9 +126,10 @@ Route::middleware(['auth'])->group(function () {
 
         Route::name('payment.')->prefix('/payment')->group(function () {
             Route::resource('/bank-contracts',                              App\Http\Controllers\Payment\BankContractController::class)->except('show');
-            Route::resource('/events',                                      App\Http\Controllers\Payment\EventController::class);
+            Route::resource('/events',                                      App\Http\Controllers\Payment\EventController::class)->only(['index', 'create', 'store', 'destroy']);
             Route::resource('/payment-files',                               App\Http\Controllers\Payment\PaymentFileController::class)->only(['index', 'create', 'store', 'destroy']);
             Route::resource('/payment-files/{paymentFile}/recipients',      App\Http\Controllers\Payment\RecipientController::class)->only(['index']);
+            Route::resource('/events/{event}/bank-reports',                 App\Http\Controllers\Payment\BankReportController::class)->only(['index', 'create', 'store', 'destroy']);
         });
 
         Route::name('veteran.')->prefix('/veteran')->group(function () {

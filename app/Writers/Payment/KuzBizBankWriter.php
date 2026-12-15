@@ -2,9 +2,9 @@
 
 namespace App\Writers\Payment;
 
-use App\Classes\BankRaportWriter;
+use App\Classes\BankReportWriter;
 
-class KuzBizBankWriter extends BankRaportWriter
+class KuzBizBankWriter extends BankReportWriter
 {
     protected string $encoding = 'WINDOWS-1251';
 
