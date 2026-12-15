@@ -100,10 +100,8 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('payment__archive_files');
-        Schema::dropIfExists('payment__archives');
-        Schema::dropIfExists('payment__bank_raport_files');
-        Schema::dropIfExists('payment__bank_raports');
+        Schema::dropIfExists('payment__bank_report_files');
+        Schema::dropIfExists('payment__bank_reports');
         Schema::dropIfExists('payment__recipients');
         Schema::dropIfExists('payment__payment_files');
         Schema::dropIfExists('payment__events');

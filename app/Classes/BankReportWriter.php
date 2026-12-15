@@ -20,8 +20,6 @@ use ZipArchive;
 
 class BankReportWriter extends FileWriter
 {
-    protected string $template_type = 'blade';
-
     protected ?int $delimiter = null;
 
     protected BankReport $report;

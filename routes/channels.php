@@ -61,8 +61,3 @@ Broadcast::channel('payment.bank-reports', function (User $user) {
     return true;
 });
 
-Broadcast::channel('payment.archives', function (User $user) {
-    // DEV дописать логику проверки
-    return true;
-});
-

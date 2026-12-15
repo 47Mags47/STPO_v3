@@ -26,12 +26,4 @@ class Template extends FileModel
         'description',
         'writer'
     ];
-
-    ### Методы
-    ##################################################
-    public function writeTemplate(){
-        dd(new ($this->writer)());
-        if($this->writer !== null)
-            new ($this->writer)();
-    }
 }

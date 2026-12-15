@@ -43,10 +43,10 @@ class PaymentFile extends FileModel
 
     ### Ограничения
     ##################################################
-    public function scopeHasAccess(Builder $builder): Builder
+    public static function scopeHasAccess(Builder $builder): Builder
     {
         return $builder->where(function ($query) {
-            $query->whereNull('id', null);
+            $query->whereNull('id');
 
             if (user()->hasPermission('payment_admin'))
                 $query->orWhereNotNull('id');

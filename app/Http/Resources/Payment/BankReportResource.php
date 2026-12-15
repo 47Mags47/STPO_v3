@@ -22,8 +22,8 @@ class BankReportResource extends JsonResource
                 'name' => $this->bank->name,
             ],
             'event' => [
-                'id' => $this->bank->id,
-                'in_date' => $this->bank->in_date,
+                'id' => $this->event->id,
+                'in_date' => $this->event->in_date,
             ],
             'file'=> $this->file->toResource(),
         ];
