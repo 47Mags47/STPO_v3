@@ -91,7 +91,6 @@ export default {
 
     mounted() {
         if (this.fileChannel !== null){
-            console.log(this.fileChannel)
             // HACK додумать логику, что бы при быстрой смене статуса флажок не мигал
             Echo.private(this.fileChannel)
                 .listen('.update', (data) => {
