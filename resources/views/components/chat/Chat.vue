@@ -1,7 +1,7 @@
 <script>
 import { DateTime } from 'luxon';
 import { http } from '@/helpers/http';
-import Ico from '../Ico.vue';
+import Ico from '../other/Ico.vue';
 import Message from './components/Message.vue';
 import Footer from './components/Footer.vue';
 

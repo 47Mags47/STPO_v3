@@ -2,16 +2,16 @@
 import { defineAsyncComponent } from 'vue';
 import { usePage, router } from '@inertiajs/vue3';
 import { DateTime } from 'luxon';
-import BlueButton from '../../buttons/BlueButton.vue';
-import Ico from '../../Ico.vue';
+import { Button } from '../../button/Button.vue';
+import Ico from '../../other/Ico.vue';
 import PreviewImage from './PreviewImage.vue';
 import { route } from 'ziggy-js';
 
 export default {
     components: {
         Ico,
-        FileTypeIco: defineAsyncComponent(() => import('../../FileTypeIco.vue')),
-        BlueButton,
+        FileTypeIco: defineAsyncComponent(() => import('../../other/FileTypeIco.vue')),
+        Button,
         PreviewImage
     },
 

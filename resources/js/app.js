@@ -14,7 +14,7 @@ import * as derectives from "./derectives";
 
 // VUE
 import MainLayout from '../views/layouts/MainLayout.vue';
-import LoadingOverlay from '../views/components/LoadingOverlay.vue';
+import LoadingOverlay from '../views/components/other/LoadingOverlay.vue';
 
 const pagesWithoutLayout = ['httpError/', 'NoEmail'];
 const pinia = createPinia()

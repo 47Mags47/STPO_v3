@@ -1,11 +1,11 @@
 <script>
-import Ico from '../../Ico.vue';
-import BlueButton from '../../buttons/BlueButton.vue';
+import Ico from '../../other/Ico.vue';
+import Button from '../../button/Button.vue';
 
 export default {
     components: {
         Ico,
-        BlueButton
+        Button
     },
 
     props: {
@@ -137,12 +137,12 @@ export default {
                 </span>
             </div>
 
-            <BlueButton class="absolute left-10 h-[40px]! w-[60px]!" @click.stop="prevPreviewImage">
+            <Button type="main" class="absolute left-10 h-[40px]! w-[60px]!" @click.stop="prevPreviewImage">
                 <Ico type="arrow-left" />
-            </BlueButton>
-            <BlueButton class="absolute right-10 h-[40px]! w-[60px]!" @click.stop="nextPreviewImage">
+            </Button>
+            <Button type="main" class="absolute right-10 h-[40px]! w-[60px]!" @click.stop="nextPreviewImage">
                 <Ico type="arrow-right" />
-            </BlueButton>
+            </Button>
 
             <button
                 class="absolute right-10 top-10 size-[40px] cursor-pointer"

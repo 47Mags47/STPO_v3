@@ -1,6 +1,6 @@
 <script>
 import { router, usePage } from "@inertiajs/vue3";
-import Ico from '../../Ico.vue';
+import Ico from '../../other/Ico.vue';
 import BaseDashNavigation from './components/BaseDashNavigation.vue';
 import { route } from "ziggy-js";
 

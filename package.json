@@ -4,6 +4,7 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
+        "knip": "knip",
         "prebuild:ssr": "php artisan ziggy:generate",
         "build:ssr": "vite build --ssr",
         "dev": "vite",
@@ -12,6 +13,7 @@
     "devDependencies": {
         "@tailwindcss/vite": "^4.2.2",
         "concurrently": "^10.0.7",
+        "knip": "^6.56.0",
         "laravel-echo": "^2.3.3",
         "laravel-vite-plugin": "^3.2.1",
         "pusher-js": "^8.5.0",

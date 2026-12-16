@@ -1,15 +1,13 @@
 <script>
 import { http } from '@/helpers/http';
-import BlueButton from '../../buttons/BlueButton.vue';
 import Investment from './Investment.vue'
-import Ico from '../../Ico.vue';
+import Ico from '../../other/Ico.vue';
 import MessageTextInput from './MessageTextInput.vue';
 import { uploadFile } from '../../../../js/helpers/uploadFile.js';
 
 export default {
     components: {
         Investment,
-        BlueButton,
         Ico,
         MessageTextInput
     },
