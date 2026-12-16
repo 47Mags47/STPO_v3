@@ -36,23 +36,29 @@ export default {
             </template>
 
             <template #content>
-                <Button type="main" :on-click="() => routeTo('email.edit')">
+                <Button type="main" class="user-edit-button" :on-click="() => routeTo('email.edit')">
                     Сменить почту
                 </Button>
-                <Button type="main" :on-click="() => routeTo('password.edit')">
+                <Button type="main" class="user-edit-button" :on-click="() => routeTo('password.edit')">
                     Сменить пароль
                 </Button>
                 <Button
                     v-if="this.current_user.divisions.length > 1"
                     type="main"
+                    class="user-edit-button"
                     :on-click="() => routeTo('select-division.index')"
                 >
                     Сменить организацию
                 </Button>
-                <Button type="main" :on-click="toggleTheme">
+                <Button type="main" class="user-edit-button" :on-click="toggleTheme">
                     Сменить тему
                 </Button>
             </template>
         </VerticalForm>
     </DashboardLayout>
 </template>
+
+<style lang="sass" scoped>
+:deep(.user-edit-button.button)
+    width: 100%
+</style>
