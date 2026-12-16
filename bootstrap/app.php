@@ -30,6 +30,7 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (\Throwable $e, $request) {
+            // Логирование ошибки 403
             if (config('app.env') === 'local') {
                 logger()->debug('403', [
                     'message' => $e->getMessage(),
@@ -37,6 +38,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 ]);
             }
 
+            // Вызов кастомной страницы ошибок (Авторизация и http)
             if (
                 $e instanceof AuthorizationException ||
                 ($e instanceof HttpException)
@@ -47,6 +49,16 @@ return Application::configure(basePath: dirname(__DIR__))
                 ])
                     ->toResponse($request)
                     ->setStatusCode($e->getStatusCode());
+            }
+
+            // Вызов исключения при удалении родительской модели
+            if (str_contains($e->getMessage(), '1451') || str_contains($e->getMessage(), 'Cannot delete or update a parent row')) {
+                logger()->error('403', [
+                    'message' => $e->getMessage(),
+                    'trace' => $e->getTrace()
+                ]);
+
+                abort(500);
             }
 
             return null;
