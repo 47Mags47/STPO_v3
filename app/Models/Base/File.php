@@ -141,6 +141,26 @@ class File extends BaseModel
 
         fclose($toFileCursor);
 
+        // Удаляем части после успешного слияния в единый файл
+        $this->deleteParts();
+
+        return $this;
+    }
+
+    /**
+     * Удаляет части файла вместе с их содержимым в хранилище.
+     *
+     * @return self
+     */
+    public function deleteParts(): self
+    {
+        $parts = $this->parts()->get();
+
+        // Удаляем модели, чтобы сработали события и очистилось хранилище
+        foreach ($parts as $part) {
+            $part->delete();
+        }
+
         return $this;
     }
 
