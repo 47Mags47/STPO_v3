@@ -1,6 +1,6 @@
 <script>
 import { usePage } from "@inertiajs/vue3";
-import ResourceForm from "./../../../components/forms/ResourceForm.vue";
+import { ResourceForm } from '@components';
 
 export default {
     components: {

@@ -1,7 +1,7 @@
 <script>
 import { usePage, router } from "@inertiajs/vue3";
 import { DashboardLayout } from "@layouts";
-import { VerticalForm, BlueButton } from '@components';
+import { VerticalForm, Button } from '@components';
 import { toggleTheme } from '@/other/theme';
 import { route } from "ziggy-js";
 
@@ -9,7 +9,7 @@ export default {
     components: {
         DashboardLayout,
         VerticalForm,
-        BlueButton
+        Button
     },
 
     computed: {
@@ -36,21 +36,22 @@ export default {
             </template>
 
             <template #content>
-                <BlueButton :on-click="() => routeTo('email.edit')">
+                <Button type="main" :on-click="() => routeTo('email.edit')">
                     Сменить почту
-                </BlueButton>
-                <BlueButton :on-click="() => routeTo('password.edit')">
+                </Button>
+                <Button type="main" :on-click="() => routeTo('password.edit')">
                     Сменить пароль
-                </BlueButton>
-                <BlueButton
+                </Button>
+                <Button
                     v-if="this.current_user.divisions.length > 1"
+                    type="main"
                     :on-click="() => routeTo('select-division.index')"
                 >
                     Сменить организацию
-                </BlueButton>
-                <BlueButton :on-click="toggleTheme">
+                </Button>
+                <Button type="main" :on-click="toggleTheme">
                     Сменить тему
-                </BlueButton>
+                </Button>
             </template>
         </VerticalForm>
     </DashboardLayout>

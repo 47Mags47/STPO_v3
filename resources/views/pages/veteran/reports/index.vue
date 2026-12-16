@@ -20,7 +20,7 @@ export default {
 
 <template>
     <ResourceTable
-        :caption="`отчет на ${ dateString }`"
+        :header="`отчет на ${ dateString }`"
         :hasDeleteButton="true"
         :data="reports.data"
         :meta="reports.meta"

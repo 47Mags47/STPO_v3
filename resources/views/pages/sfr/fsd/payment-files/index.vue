@@ -10,7 +10,7 @@ export default {
 
 <template>
     <FileResourceTable
-        caption="Федеральная социальная доплата (Файлы выплат)"
+        header="Федеральная социальная доплата (Файлы выплат)"
         fileChannel="sfr.fsd.payment-files"
         :hasCreateButton="true"
         :hasDeleteButton="true"

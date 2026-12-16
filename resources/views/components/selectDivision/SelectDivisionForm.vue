@@ -1,7 +1,7 @@
 <script>
-import { default as FormItem } from '../FormItem.vue'
-import { default as VerticalForm } from '../forms/VerticalForm.vue'
-import { default as DivisionItem } from './DivisionItem.vue'
+import FormItem     from '../other/FormItem.vue'
+import VerticalForm from '../form/VerticalForm.vue'
+import DivisionItem from './DivisionItem.vue'
 
 export default {
     components: {

@@ -116,7 +116,7 @@ async function request(method, url, options = {}) {
     }
 }
 
-export const http = {
+const http = {
     request,
 
     get: (url, options = {}) =>
@@ -140,3 +140,5 @@ export const http = {
             data: toFormData(data),
         }),
 };
+
+globalThis.http = http

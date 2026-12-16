@@ -1,11 +1,11 @@
 <script>
 import { defineAsyncComponent } from 'vue';
-import Ico from '../../Ico.vue';
+import Ico from '../../other/Ico.vue';
 
 export default {
     components: {
         Ico,
-        FileTypeIco: defineAsyncComponent(() => import('../../FileTypeIco.vue')),
+        FileTypeIco: defineAsyncComponent(() => import('../../other/FileTypeIco.vue')),
     },
 
     props: {

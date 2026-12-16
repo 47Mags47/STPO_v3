@@ -1,5 +1,5 @@
 <script>
-import Ico from '../Ico.vue';
+import Ico from '../other/Ico.vue';
 
 export default {
     components: {
@@ -22,7 +22,7 @@ export default {
 
 <template>
     <div
-        class="h-[100px] w-full bg-(--item-background-color) flex items-center gap-5 p-4! hover:bg-(--item-background-hover-color) cursor-pointer rounded-xl"
+        class="h-[100px] w-full bg-(--item-background-color) transition duration-500 flex items-center gap-5 p-4! hover:bg-(--item-background-hover-color) cursor-pointer rounded-xl"
         @click="clickHandler(division.id)"
     >
         <div class="size-[74px] rounded-full bg-(--item-ico-background-color) p-4! overflow-hidden">

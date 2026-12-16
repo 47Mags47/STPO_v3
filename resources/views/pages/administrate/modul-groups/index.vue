@@ -14,7 +14,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Группы модулей"
+        header="Группы модулей"
 
         :hasCreateButton="true"
         :hasDeleteButton="true"

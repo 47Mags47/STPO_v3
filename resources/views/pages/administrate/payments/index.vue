@@ -14,7 +14,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Выплаты (реестры выплат)"
+        header="Выплаты (реестры выплат)"
         :hasCreateButton="true"
         :hasDeleteButton="true"
         :hasEditButton="true"

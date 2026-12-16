@@ -1,5 +1,5 @@
 <script>
-import ResourceForm from "./../../../components/forms/ResourceForm.vue";
+import { ResourceForm } from '@components';
 
 export default {
     components: {
