@@ -29,6 +29,9 @@ class DateController extends Controller
 
     public function store(DateStoreRequest $request)
     {
+        if($request->validated('is_active'))
+            Date::query()->update(['is_active' => false]);
+
         Date::create($request->validated());
 
         return redirect()->route('veteran.dates.index')->with('success', 'Запись успешно создана');

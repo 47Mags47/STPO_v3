@@ -20,6 +20,8 @@ class SFRPaymentCategory extends BaseModel
         'name',
     ];
 
+    public array $sortableColumns = ['id', 'name'];
+
     ### Связи
     ##################################################
     public function aspPaymentCategories(): HasMany
