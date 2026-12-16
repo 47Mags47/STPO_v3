@@ -9,12 +9,49 @@ use App\Models\Base\User;
 use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Auth\Middleware\Authorize;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Override;
 use Tests\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase
 {
+    use RefreshDatabase;
+
+    ##################################################
+    ### SETUP
+    ##################################################
+    /**
+     * Признак того, что продовые данные уже заполнены
+     */
+    protected static bool $seeded = false;
+
+    #[Override]
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seedProdOnce();
+    }
+
+    /**
+     * Заполняет БД продовыми данными один раз за весь прогон тестов.
+     * Коммитим транзакцию, чтобы данные пережили rollback текущего теста.
+     */
+    protected function seedProdOnce(): void
+    {
+        if (static::$seeded) {
+            return;
+        }
+
+        $this->runProdSeeder();
+
+        DB::commit();
+        DB::beginTransaction();
+
+        static::$seeded = true;
+    }
+
     ##################################################
     ### ROUTE PARAMS
     ##################################################
@@ -302,13 +339,6 @@ abstract class TestCase extends BaseTestCase
 
     protected function runProdSeeder()
     {
-        if (DB::transactionLevel() > 0) {
-            DB::rollBack();
-        }
-        Artisan::call('migrate:fresh', ['--force' => true]);
-
         $this->runSeeder(\Database\Seeders\Prod\ProdSeeder::class);
-
-        DB::beginTransaction();
     }
 }
