@@ -23,10 +23,16 @@ export default {
         hasErrorCollumn: {
             type: Boolean,
             default: true
+        },
+        propName: {
+            type: String,
+            default: 'files'
         }
     },
     computed: {
-        files: () => usePage().props.files,
+        files() {
+            return usePage().props[this.propName]
+        },
         newColumns() {
             return [
                 {

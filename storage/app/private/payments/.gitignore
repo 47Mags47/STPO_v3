@@ -1,5 +1,4 @@
 *
 !.gitignore
-!archives-to-bank/
+!bank-reports/
 !payment-files/
-!raports-to-bank/

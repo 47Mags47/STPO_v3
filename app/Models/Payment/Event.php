@@ -3,7 +3,6 @@
 namespace App\Models\Payment;
 
 use App\Classes\BaseModel;
-use App\Models\Administrate\Bank;
 use App\Models\Administrate\Payment;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -39,18 +38,8 @@ class Event extends BaseModel
         return $this->belongsTo(Payment::class, 'payment_id');
     }
 
-    public function paymentFiles(): HasMany
+    public function bankReports(): HasMany
     {
-        return $this->hasMany(PaymentFile::class, 'event_id')->orderBy('created_at', 'desc');
-    }
-
-    public function bankRaports(Bank $bank): HasMany
-    {
-        return $this->hasMany(BankRaport::class, 'event_id')->where('bank_id', $bank->id)->orderBy('id', 'desc');
-    }
-
-    public function archives()
-    {
-        return $this->hasMany(Archive::class, 'event_id')->orderBy('created_at', 'desc');
+        return $this->hasMany(BankReport::class, 'event_id');
     }
 }

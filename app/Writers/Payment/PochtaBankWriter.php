@@ -2,9 +2,9 @@
 
 namespace App\Writers\Payment;
 
-use App\Classes\BankRaportWriter;
+use App\Classes\BankReportWriter;
 
-class PochtaBankWriter extends BankRaportWriter
+class PochtaBankWriter extends BankReportWriter
 {
     protected string $encoding = 'WINDOWS-1251';
 

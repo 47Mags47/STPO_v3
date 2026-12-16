@@ -2,12 +2,12 @@
 
 namespace App\Writers\Payment;
 
-use App\Classes\BankRaportWriter;
+use App\Classes\BankReportWriter;
 use App\Classes\FileModel;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 
-class DefaultWriter extends BankRaportWriter
+class DefaultWriter extends BankReportWriter
 {
     public function fileName(): string
     {
@@ -26,6 +26,7 @@ class DefaultWriter extends BankRaportWriter
         $sheet = $spreadsheet->getActiveSheet();
 
         // Пишем массив
+        $excelIndex = 1;
         foreach ($data['recipients'] as $rowIndex => $recipient) {
             $excelIndex = $rowIndex + 2;
 

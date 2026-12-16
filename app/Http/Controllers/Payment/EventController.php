@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Payment;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Payment\EventStoreRequest;
-use App\Http\Requests\Payment\EventUpdateRequest;
 use App\Models\Administrate\Payment;
 use App\Models\Payment\Event;
 use Carbon\CarbonImmutable;
@@ -54,21 +53,6 @@ class EventController extends Controller
         Event::create($request->validated());
 
         return redirect()->route('payment.events.index')->with('success', 'Запись успешно создана');
-    }
-
-    public function edit(Event $event)
-    {
-        return Inertia::render('payment/events/edit', [
-            'event'     => fn() => $event->toResource(),
-            'payments'  => fn() => Payment::all()->toResourceCollection(),
-        ]);
-    }
-
-    public function update(EventUpdateRequest $request, Event $event)
-    {
-        $event->update($request->validated());
-
-        return redirect()->route('payment.events.index')->with('success', 'Запись успешно обновлена');
     }
 
     public function destroy(Event $event)

@@ -18,4 +18,6 @@ class EventControllerTest extends RESTControllerTestCase
     ];
 
     public bool $hasShow = false;
+    public bool $hasEdit = false;
+    public bool $hasUpdate = false;
 }

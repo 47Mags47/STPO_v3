@@ -155,6 +155,15 @@ class ModulSeeder extends Seeder
         $modul->permissions()->attach(Permission::byCode('payment_worker'));
         $modul->permissions()->attach(Permission::byCode('payment_admin'));
 
+        $modul = Modul::firstOrCreate([
+            'in_production' => true,
+            'name'          => 'Файлы на выплату',
+            'route_name'    => 'payment.payment-files.index',
+            'group_id'      => ModulGroup::byCode('payments')->id,
+        ]);
+        $modul->permissions()->attach(Permission::byCode('payment_worker'));
+        $modul->permissions()->attach(Permission::byCode('payment_admin'));
+
         ### Appeal
         ##################################################
         $modul = Modul::firstOrCreate([

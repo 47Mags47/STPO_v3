@@ -7,31 +7,31 @@ export default {
         ResourceForm,
     },
     computed: {
-        event: () => usePage().props.event.data,
+        event: () => usePage().props.event.data
     }
 }
 </script>
 
 <template>
 <ResourceForm
-    header="Редактировать запись (Календарь выплат)"
-    method="PUT"
-    :action="route('payment.events.update', { event: event.id })"
+    header="Новая запись (Файл в банк)"
+    sbm="Сгенерировать"
+    :action="route('payment.bank-reports.store', { event: event.id })"
     :inputs="[
         {
-            type: 'date',
-            name: 'in_date',
-            label: 'Дата',
-            value: event.in_date
-        },
-        {
             type: 'singleSelectPopup',
+<<<<<<< HEAD:resources/views/pages/payment/events/edit.vue
             name: 'payment_id',
             label: 'Выплата',
             header: 'Выплаты',
             url: route('api.administrate.payments.index'),
+=======
+            name: 'bank_id',
+            label: 'Банк',
+            caption: 'Банк',
+            url: route('administrate.banks.index'),
+>>>>>>> main:resources/views/pages/payment/bank-reports/create.vue
             hasSearchInput: true,
-            value: event.payment,
             columns: [
                 {
                     title: 'Код',
@@ -39,8 +39,8 @@ export default {
                     width: '150px'
                 },
                 {
-                    title: 'КБК',
-                    dataIndex: 'kbk',
+                    title: 'Номер',
+                    dataIndex: 'number',
                     width: '200px',
                 },
                 {

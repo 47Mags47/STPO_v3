@@ -10,9 +10,9 @@ class RecipientSeeder extends Seeder
 {
     public function run(): void
     {
-        PaymentFile::get('id')->each(function ($file) {
+        PaymentFile::get('id')->each(function ($fileId) {
             Recipient::factory(5)->create([
-                'file_id' => $file->id,
+                'file_id' => $fileId,
             ]);
         });
     }

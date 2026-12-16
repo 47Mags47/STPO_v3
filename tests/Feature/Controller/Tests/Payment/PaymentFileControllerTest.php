@@ -4,9 +4,7 @@ namespace Tests\Feature\Controller\Tests\Payment;
 
 use App\Http\Controllers\Payment\PaymentFileController;
 use App\Models\Payment\PaymentFile;
-use App\Models\Payment\Event;
 use Tests\Feature\Controller\Cases\RESTControllerTestCase;
-use Illuminate\Database\Eloquent\Model;
 use App\Models\Base\UploadFile;
 use Override;
 
@@ -24,10 +22,18 @@ class PaymentFileControllerTest extends RESTControllerTestCase
     public bool $hasEdit = false;
     public bool $hasUpdate = false;
 
+    /**
+     * file_id (File) пустого файла, который проставится целевой модели
+     */
+    protected ?int $emptyFileId = null;
+
     #[Override]
     public function modifySendData(array $data): array
     {
-        $data['file_id'] = UploadFile::emptyFile()->id;
+        $uploadFile = UploadFile::emptyFile();
+        $this->emptyFileId = $uploadFile->file_id;
+
+        $data['file_id'] = $uploadFile->id;
         $data['file_ids'] = [$data['file_id']];
         return $data;
     }
@@ -36,17 +42,10 @@ class PaymentFileControllerTest extends RESTControllerTestCase
     public function modifyCheckData(array $data): array
     {
         unset($data['file_ids']);
-        $data['file_id'] = UploadFile::emptyFile()->file_id;
+
+        // Целевой модели проставляется file_id перемещаемого файла
+        $data['file_id'] = $this->emptyFileId;
+
         return $data;
-    }
-
-    #[Override]
-    public function modifyRouteParams(?array $params = [], ?Model $record = null): array
-    {
-        $params['event'] = $record !== null
-            ? $record->event->id
-            : Event::randomOrCreate();
-
-        return $params;
     }
 }

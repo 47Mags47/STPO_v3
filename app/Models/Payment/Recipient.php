@@ -37,6 +37,8 @@ class Recipient extends BaseModel
         'p_date' => 'date',
     ];
 
+    public array $sortableColumns = ['last_name', 'first_name', 'middle_name'];
+
     ### Связи
     ##################################################
     public function paymentFile(): BelongsTo

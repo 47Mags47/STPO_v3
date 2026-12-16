@@ -14,7 +14,7 @@ export default {
     props: {
         actions: {
             type: Array,
-            default: [],
+            default: () => [],
         },
         hasCreateButton: {
             type: Boolean,
