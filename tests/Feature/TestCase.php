@@ -284,7 +284,7 @@ abstract class TestCase extends BaseTestCase
         $division = Division::randomOrCreate();
         $user->divisions()->attach($division->id);
 
-        $this->withSession(['division_id' => $division->id]);
+        $this->withSession(['current_division_id' => $division->id]);
 
         return $user;
     }
