@@ -24,10 +24,18 @@ class PaymentFileControllerTest extends RESTControllerTestCase
     public bool $hasEdit = false;
     public bool $hasUpdate = false;
 
+    /**
+     * file_id (File) пустого файла, который проставится целевой модели
+     */
+    protected ?int $emptyFileId = null;
+
     #[Override]
     public function modifySendData(array $data): array
     {
-        $data['file_id'] = UploadFile::emptyFile()->id;
+        $uploadFile = UploadFile::emptyFile();
+        $this->emptyFileId = $uploadFile->file_id;
+
+        $data['file_id'] = $uploadFile->id;
         $data['file_ids'] = [$data['file_id']];
         // Запрос ожидает in_date в формате Y-m
         $data['in_date'] = now()->format('Y-m');
@@ -38,9 +46,13 @@ class PaymentFileControllerTest extends RESTControllerTestCase
     public function modifyCheckData(array $data): array
     {
         unset($data['file_ids']);
-        $data['file_id'] = UploadFile::emptyFile()->file_id;
+
+        // Целевой модели проставляется file_id перемещаемого файла
+        $data['file_id'] = $this->emptyFileId;
+
         // Модель нормализует in_date к началу месяца
         $data['in_date'] = Carbon::make($data['in_date'])->startOfMonth()->format('Y-m-d');
+
         return $data;
     }
 }
