@@ -50,7 +50,7 @@ export {
     Bug                         as bug,
 
     Database                    as database,
-    Landmark                    as 'building-columns',
+    Landmark                    as landmark,
 
     LoaderCircle                as spinner,
 

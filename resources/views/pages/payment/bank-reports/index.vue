@@ -13,7 +13,8 @@ export default {
     methods: {
         downloadButtonClickHandler(bankRaport) {
             window.location.href = route('files.download', { 'file': bankRaport.file.id})
-        }
+        },
+        
     }
 }
 </script>
@@ -40,6 +41,12 @@ export default {
             {
                 ico: 'download',
                 onClick: downloadButtonClickHandler
+            }
+        ]"
+        :actions="[
+            {
+                ico: 'landmark',
+                onClick: goToBankReports
             }
         ]"
     />

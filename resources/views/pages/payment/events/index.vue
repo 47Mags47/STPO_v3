@@ -48,7 +48,7 @@ export default {
         :hasSearchInput="false"
         :hasCreateButton="true"
         :hasEditButton="true"
-        :hasShowButton="false /* HACK поменять иконку на file */"
+        :hasShowButton="false"
         :hasDeleteButton="true"
         :data="paymentEvents.data"
         :meta="paymentEvents.meta"
@@ -80,7 +80,7 @@ export default {
         ]"
         :rowLinks="[
             {
-                ico: 'file-archive',
+                ico: 'landmark',
                 onClick: goToBankReports
             }
         ]"
