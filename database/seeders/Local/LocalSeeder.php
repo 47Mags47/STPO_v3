@@ -17,8 +17,8 @@ class LocalSeeder extends Seeder
         $this->call(Administrate\CitySeeder::class);
         $this->call(Administrate\DivisionSeeder::class);
         $this->call(Administrate\BankSeeder::class);
-        $this->call(Administrate\TemplateSeeder::class);
         $this->call(Administrate\LawSeeder::class);
+        $this->call(Administrate\PaymentSeeder::class);
 
         $this->call(Auth\TestUserSeeder::class);
 

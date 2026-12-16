@@ -5,24 +5,27 @@ namespace App\Models\Payment;
 use App\Classes\FileModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class BankRaportFile extends FileModel
+class BankReportFile extends FileModel
 {
     ### Настройки
     ##################################################
-    protected $table = 'payment__bank_raport_files';
+    protected $table = 'payment__bank_report_files';
 
     protected $fillable = [
-        'file_id',
-        'raport_id',
-        'npp'
+        'npp',
+        'report_id',
+        'file_id'
     ];
 
     public static string|null $storage_file_disk = 'temp';
+    public static string|null $storage_file_path = '';
+
+    public array $searchCollumns = [];
 
     ### Связи
     ##################################################
-    public function raport(): BelongsTo
+    public function report(): BelongsTo
     {
-        return $this->belongsTo(BankRaport::class, 'raport_id');
+        return $this->belongsTo(BankReport::class, 'report_id');
     }
 }

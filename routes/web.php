@@ -99,6 +99,7 @@ Route::middleware(['auth'])->group(function () {
             Route::resource('/templates',                               App\Http\Controllers\Administrate\TemplateController::class)->except('show');
         });
 
+        // APPEALS
         Route::name('appeal.')->prefix('/appeal')->group(function () {
             Route::resource('/senders',                                 App\Http\Controllers\Appeal\SenderController::class)->only(['index']);
             Route::resource('/theme-groups',                            App\Http\Controllers\Appeal\ThemeGroupController::class)->except('show');
@@ -111,6 +112,7 @@ Route::middleware(['auth'])->group(function () {
             });
         });
 
+        // FSD
         Route::name('sfr.')->prefix('/sfr')->group(function () {
             Route::name('fsd.')->prefix('/fsd')->group(function () {
                 Route::resource('/sfr-files',                               App\Http\Controllers\SFR\FSD\SFRFileController::class)->only(['index', 'create', 'store', 'show']);
@@ -124,11 +126,16 @@ Route::middleware(['auth'])->group(function () {
             });
         });
 
+        // PAYMENTS
         Route::name('payment.')->prefix('/payment')->group(function () {
             Route::resource('/bank-contracts',                              App\Http\Controllers\Payment\BankContractController::class)->except('show');
-            Route::resource('/events',                                      App\Http\Controllers\Payment\EventController::class);
+            Route::resource('/events',                                      App\Http\Controllers\Payment\EventController::class)->only(['index', 'create', 'store', 'destroy']);
+            Route::resource('/payment-files',                               App\Http\Controllers\Payment\PaymentFileController::class)->only(['index', 'create', 'store', 'destroy']);
+            Route::resource('/payment-files/{paymentFile}/recipients',      App\Http\Controllers\Payment\RecipientController::class)->only(['index']);
+            Route::resource('/events/{event}/bank-reports',                 App\Http\Controllers\Payment\BankReportController::class)->only(['index', 'create', 'store', 'destroy']);
         });
 
+        // VETERAN
         Route::name('veteran.')->prefix('/veteran')->group(function () {
             Route::resource('/accesses',                                    App\Http\Controllers\Veteran\AccessController::class)->only(['index', 'create', 'store']);
             Route::delete('/accesses',                                      [App\Http\Controllers\Veteran\AccessController::class, 'destroy'])->name('accesses.destroy');

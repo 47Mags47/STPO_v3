@@ -9,7 +9,7 @@ class EventSeeder extends Seeder
 {
     public function run(): void
     {
-        Event::factory(25)->create([
+        Event::factory(5)->create([
             'in_date' => now()->addDays(rand(0, 3)),
         ]);
     }

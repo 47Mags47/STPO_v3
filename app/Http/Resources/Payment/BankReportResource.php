@@ -5,7 +5,7 @@ namespace App\Http\Resources\Payment;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class BankRaportResource extends JsonResource
+class BankReportResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -17,7 +17,15 @@ class BankRaportResource extends JsonResource
         return [
             'id' => $this->id,
             'created_at' => $this->created_at,
-            'file' => $this->file->toResource(),
+            'bank' => [
+                'id' => $this->bank->id,
+                'name' => $this->bank->name,
+            ],
+            'event' => [
+                'id' => $this->event->id,
+                'in_date' => $this->event->in_date,
+            ],
+            'file'=> $this->file->toResource(),
         ];
     }
 }

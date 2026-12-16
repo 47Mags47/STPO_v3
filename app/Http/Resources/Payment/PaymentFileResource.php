@@ -21,7 +21,7 @@ class PaymentFileResource extends JsonResource
             'file'              => $this->file->toResource(),
             'bank'              => $this->bank->toResource(),
             'division'          => $this->division->toResource(),
-            'payment'           => $this->event->payment->toResource(),
+            'event'             => $this->event->toResource(),
         ];
     }
 }

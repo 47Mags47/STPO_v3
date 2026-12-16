@@ -7,31 +7,24 @@ export default {
         ResourceForm,
     },
     computed: {
-        event: () => usePage().props.event.data,
+        event: () => usePage().props.event.data
     }
 }
 </script>
 
 <template>
 <ResourceForm
-    header="Редактировать запись (Календарь выплат)"
-    method="PUT"
-    :action="route('payment.events.update', { event: event.id })"
+    header="Новая запись (Файл в банк)"
+    sbm="Сгенерировать"
+    :action="route('payment.bank-reports.store', { event: event.id })"
     :inputs="[
         {
-            type: 'date',
-            name: 'in_date',
-            label: 'Дата',
-            value: event.in_date
-        },
-        {
             type: 'singleSelectPopup',
-            name: 'payment_id',
-            label: 'Выплата',
-            caption: 'Выплаты',
-            url: route('api.administrate.payments.index'),
+            name: 'bank_id',
+            label: 'Банк',
+            caption: 'Банк',
+            url: route('administrate.banks.index'),
             hasSearchInput: true,
-            value: event.payment,
             columns: [
                 {
                     title: 'Код',
@@ -39,8 +32,8 @@ export default {
                     width: '150px'
                 },
                 {
-                    title: 'КБК',
-                    dataIndex: 'kbk',
+                    title: 'Номер',
+                    dataIndex: 'number',
                     width: '200px',
                 },
                 {

@@ -208,10 +208,6 @@ export default {
                 headValues.push({ title: '' })
             })
 
-            this.actions.forEach(col => {
-                headValues.push({ title: '' })
-            })
-
             if (this.hasEditButton)
                 headValues.push({ title: '' })
             if (this.hasShowButton)

@@ -69,7 +69,6 @@ export default {
             {
                 title: 'Выдан',
                 type: 'render',
-                width: '600px',
                 render: (recipient) => ({
                     component: 'p',
                     props: {

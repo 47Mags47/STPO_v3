@@ -9,8 +9,8 @@ use App\Models\Administrate\Template;
 use App\Models\Base\Config;
 use App\Models\Base\File;
 use App\Models\Payment\BankContract;
-use App\Models\Payment\BankRaport;
-use App\Models\Payment\BankRaportFile;
+use App\Models\Payment\BankReport;
+use App\Models\Payment\BankReportFile;
 use App\Models\Payment\Event;
 use App\Models\Payment\Recipient;
 use Illuminate\Support\Collection;
@@ -18,13 +18,11 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\LazyCollection;
 use ZipArchive;
 
-class BankRaportWriter extends FileWriter
+class BankReportWriter extends FileWriter
 {
-    protected string $template_type = 'blade';
-
     protected ?int $delimiter = null;
 
-    protected BankRaport $raport;
+    protected BankReport $report;
     protected Bank $bank;
     protected BankContract $contract;
     protected Event $event;
@@ -38,13 +36,14 @@ class BankRaportWriter extends FileWriter
 
     protected LazyCollection|Collection $recipientChunks;
 
-    public function __construct(BankRaport $raport)
+    public function __construct(BankReport $bankReport)
     {
         parent::__construct();
 
         $this->config = Config::array('payments');
 
-        $this->raport = BankRaport::whereKey($raport)
+        // Перезагружаем отчет со всеми данными
+        $this->report = BankReport::whereKey($bankReport->id)
             ->with([
                 'bank',
                 'bank.payment_template',
@@ -56,12 +55,13 @@ class BankRaportWriter extends FileWriter
             ->get()
             ->first();
 
-        $this->bank         = $this->raport->bank;
-        $this->contract     = $this->raport->bank->payment_contract;
-        $this->event        = $this->raport->event;
-        $this->payment      = $this->raport->event->payment;
-        $this->law          = $this->raport->event->payment->law;
-        $this->template     = $this->raport->bank->payment_template;
+        // Устанавливаем переменные
+        $this->bank         = $this->report->bank;
+        $this->contract     = $this->report->bank->payment_contract;
+        $this->event        = $this->report->event;
+        $this->payment      = $this->report->event->payment;
+        $this->law          = $this->report->event->payment->law;
+        $this->template     = $this->report->bank->payment_template;
 
         $this->recipientChunks = Recipient::query()
             ->whereHas(
@@ -81,7 +81,7 @@ class BankRaportWriter extends FileWriter
             'bank'          => $this->bank,
             'contract'      => $this->contract,
             'event'         => $this->event,
-            'raport'        => $this->raport,
+            'report'        => $this->report,
             'payment'       => $this->payment,
             'law'           => $this->law,
             'config'        => $this->config,
@@ -90,25 +90,25 @@ class BankRaportWriter extends FileWriter
 
     public function getFileNPP(): int
     {
-        return BankRaportFile::query()
-            ->whereHas('raport', fn($query) => $query->where('bank_id', $this->bank->id)->where('event_id', $this->event->id))
-            ->whereHas('raport.event', fn($query) => $query->whereBetween('in_date', [$this->event->in_date->startOfYear(), $this->event->in_date->endOfYear()]))
+        return BankReportFile::query()
+            ->whereHas('report', fn($query) => $query->where('bank_id', $this->bank->id)->where('event_id', $this->event->id))
+            ->whereHas('report.event', fn($query) => $query->whereBetween('in_date', [$this->event->in_date->startOfYear(), $this->event->in_date->endOfYear()]))
             ->max('npp') + 1;
     }
 
     public function write(): bool
     {
         $zip = new ZipArchive();
-        $zip->open($this->raport->fullPath, ZipArchive::CREATE);
+        $zip->open($this->report->fullPath, ZipArchive::CREATE);
 
-        foreach ($this->recipientChunks as $in_raport_npp => $recipients) {
+        foreach ($this->recipientChunks as $in_report_npp => $recipients) {
             $npp = $this->getFileNPP();
             $this->npp = $npp;
 
-            $file = File::createAndLinkToChild(BankRaportFile::class, [
-                'raport_id'     => $this->raport->id,
+            $file = File::createAndLinkToChild(BankReportFile::class, [
+                'report_id'     => $this->report->id,
                 'npp'           => $npp,
-                'origin_name'   => $this->getFileName($in_raport_npp + 1)
+                'origin_name'   => $this->getFileName($in_report_npp + 1)
             ]);
             $this->files[] = $file;
 
@@ -120,15 +120,14 @@ class BankRaportWriter extends FileWriter
             $this->writeFileContent($file, $data);
         }
 
-        // HACK прописать в job генерацию файла. по завершению пихать в архив
-        // HACK добавить удаление временных файлов после операции
+        // // HACK прописать в job генерацию файла. по завершению пихать в архив
+        // // HACK добавить удаление временных файлов после операции
 
         foreach ($this->files as $file) {
             $zip->addFile($file->fullPath, $file->origin_name);
         }
 
         $flag = $zip->close();
-
         return $flag;
     }
 
@@ -142,10 +141,10 @@ class BankRaportWriter extends FileWriter
         $file->write($file_content);
     }
 
-    public function getFileName(int $in_raport_npp): string
+    public function getFileName(int $in_report_npp): string
     {
         // HACK сделать разбивку на имя файла и расширение
-        return $this->fileName . '_' . $in_raport_npp;
+        return $this->fileName . '_' . $in_report_npp;
     }
 
     public function afterTemplateRender(string $content, array $data): string

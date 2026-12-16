@@ -2,9 +2,9 @@
 
 namespace App\Writers\Payment;
 
-use App\Classes\BankRaportWriter;
+use App\Classes\BankReportWriter;
 
-class LevoberegBankWriter extends BankRaportWriter
+class LevoberegBankWriter extends BankReportWriter
 {
     protected string $encoding = 'CP866';
 

@@ -33,6 +33,9 @@ export default {
                 year: nextDate.year,
             })
         },
+        goToBankReports(event){
+            router.get(route('payment.bank-reports.index', { event: event.id }))
+        },
         hasPermission,
     },
 }
@@ -45,7 +48,7 @@ export default {
         :hasSearchInput="false"
         :hasCreateButton="true"
         :hasEditButton="true"
-        :hasShowButton="false /* HACK поменять иконку на file */"
+        :hasShowButton="false"
         :hasDeleteButton="true"
         :data="paymentEvents.data"
         :meta="paymentEvents.meta"
@@ -74,6 +77,12 @@ export default {
                 title: 'Наименование',
                 dataIndex: 'payment.name',
             },
+        ]"
+        :rowLinks="[
+            {
+                ico: 'landmark',
+                onClick: goToBankReports
+            }
         ]"
     >
         <template #toolbar-left>

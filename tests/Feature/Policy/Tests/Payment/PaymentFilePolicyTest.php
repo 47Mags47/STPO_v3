@@ -12,9 +12,9 @@ class PaymentFilePolicyTest extends PolicyTestCase
 {
     public string $modelClass = PaymentFile::class;
     public array $permissions = [
-        'viewAny'       => ['payment_file_upload'],
-        'create'        => ['payment_file_upload'],
-        'delete'        => ['payment_file_upload'],
+        'viewAny'       => ['payment_admin'],
+        'create'        => ['payment_admin'],
+        'delete'        => ['payment_admin'],
     ];
 
     public bool $hasView = false;
