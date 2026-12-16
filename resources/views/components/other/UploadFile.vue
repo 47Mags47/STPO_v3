@@ -1,6 +1,5 @@
 <script>
 import { usePage } from '@inertiajs/vue3';
-import { http } from '@/helpers/http';
 import Ico from './Ico.vue';
 import ProgressBar from './ProgressBar.vue';
 

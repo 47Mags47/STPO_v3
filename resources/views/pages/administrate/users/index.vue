@@ -14,7 +14,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Пользователи"
+        header="Пользователи"
 
         :hasDeleteButton="true"
 

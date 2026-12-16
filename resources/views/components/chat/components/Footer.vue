@@ -1,5 +1,4 @@
 <script>
-import { http } from '@/helpers/http';
 import Investment from './Investment.vue'
 import Ico from '../../other/Ico.vue';
 import MessageTextInput from './MessageTextInput.vue';

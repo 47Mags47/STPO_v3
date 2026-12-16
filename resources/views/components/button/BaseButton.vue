@@ -5,10 +5,6 @@ export default {
             type: String,
             default: null,
         },
-        color: {
-            type: String,
-            default: null,
-        },
         text: {
             type: String,
             default: null
@@ -40,7 +36,6 @@ export default {
                 button: true,
             };
 
-            if (this.color !== null) classes[`${this.color}-button`] = true;
             if (this.active) classes['active'] = true;
 
             if (this.class !== null) classes[this.class] = true;
@@ -64,30 +59,32 @@ export default {
 </template>
 
 <style lang="sass" scoped>
-.button
+button
     display: flex
     justify-content: center
     align-items: center
     gap: 5px
     width: fit-content
+    height: 35px
+    cursor: pointer
 
     border: none
-    background: none
-
+    color: var(--button-text)
     padding: 5px
 
-    border-radius: $border-radius
+    border-radius: $button-border-radius
 
     font-size: 1rem
     font-weight: 600
-    color: white
+
+    white-space: nowrap
 
     &.disabled
         cursor: not-allowed
-        background: #ccc !important
+        background: var(--color-gray-400)
         &:hover, &.active
-            background: #ccc !important
-            box-shadow: none !important
+            background: var(--color-gray-400)
+            box-shadow: none
     &.ico-button
         width: 35px
         height: 35px

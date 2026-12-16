@@ -18,7 +18,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Выплаты (Получатели)"
+        header="Выплаты (Получатели)"
         :data="recipients.data"
         :meta="recipients.meta"
         :columns="[

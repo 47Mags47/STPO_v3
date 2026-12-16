@@ -20,7 +20,7 @@ export default {
 
 <template>
     <FileResourceTable
-        caption="Федеральная социальная доплата (Файлы проезда)"
+        header="Федеральная социальная доплата (Файлы проезда)"
         fileChannel="sfr.fsd.transit-files"
         :hasCreateButton="true"
         :columns="[

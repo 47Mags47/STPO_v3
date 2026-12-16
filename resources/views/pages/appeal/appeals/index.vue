@@ -75,24 +75,24 @@ export default {
 <template>
     <ResourceTable
         id="appeals-table-1"
-        caption="Обращения"
+        header="Обращения"
         :hasCreateButton="true"
         :hasSearchInput="true"
         :data="appealList"
         :meta="appeals.meta"
         :filters="[
             {
-                type: 'date',
+                type: 'dateFilter',
                 isRange: true,
                 label: 'Дата создания',
                 name: 'created_at',
             },
             {
-                type: 'multiSelectPopup',
+                type: 'multiSelectPopupFilter',
                 label: 'Отправитель',
                 name: 'sender_id',
                 labelKey: 'full_name',
-                caption: 'Отправители',
+                header: 'Отправители',
                 placeholder: 'Отправитель: выбрано -',
                 url: route('appeal.senders.index'),
                 hasSearchInput: false,
@@ -112,14 +112,14 @@ export default {
                 ]
             },
             {
-                type: 'multiSelect',
+                type: 'multiSelectFilter',
                 label: 'Тема',
                 name: 'theme_id',
                 placeholder: 'Тема: выбрано -',
                 options: themes,
             },
             {
-                type: 'multiSelect',
+                type: 'multiSelectFilter',
                 label: 'Статус',
                 name: 'status_id',
                 placeholder: 'Статус: выбрано -',

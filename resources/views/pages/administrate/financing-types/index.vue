@@ -14,7 +14,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Источники финансирования"
+        header="Источники финансирования"
         :hasCreateButton="true"
         :hasEditButton="true"
         :hasDeleteButton="true"

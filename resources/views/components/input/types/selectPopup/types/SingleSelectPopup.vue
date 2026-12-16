@@ -81,6 +81,7 @@ export default {
 
 <template>
     <BaseSelectPopup
+        type="single"
         :value="localValue"
         :placeholder="placeholderValue"
         :on-change="changeOptionHandler"

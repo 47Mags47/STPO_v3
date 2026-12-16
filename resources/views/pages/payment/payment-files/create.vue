@@ -23,7 +23,7 @@ export default {
                 type: 'singleSelectPopup',
                 name: 'bank_id',
                 label: 'Банк',
-                caption: 'Банки',
+                header: 'Банки',
                 url: route('api.administrate.banks.index'),
                 hasSearchInput: true,
                 columns: [

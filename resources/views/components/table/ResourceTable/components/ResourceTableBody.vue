@@ -183,25 +183,7 @@ export default {
 
         // HANDLERS
         deleteClickHandler(row, confirmed=false) {
-            if (this.checkHasDeleteWarningPopup(row) && !confirmed)
-                http.delete(this.getDeleteWarningUrl(row), {
-                    data: {
-                        id: row.id,
-                        confirmed: false,
-                    }
-                })
-                .then((response) => {
-                    this.deleteWarningRow = {
-                        id: row.id,
-                        ...response.data
-                    };
-                })
-
-            else
-                this.onDelete(row, {
-                    id: row.id,
-                    confirmed: true
-                });
+            this.onDelete(row);
         },
 
         closeDeletePopupHandler(row) {
@@ -239,14 +221,6 @@ export default {
                 <Button type="red" @click.stop="() => deleteClickHandler(row)">
                     <Ico :type="typeof deleteButtonIco === 'function' ? deleteButtonIco(row) : deleteButtonIco" />
                 </Button>
-                <Transition name="popup">
-                    <DeletePopupWarning
-                        v-if="checkHasDeleteWarningPopup(row) && deleteWarningRow.id === row.id"
-                        :row="deleteWarningRow"
-                        :on-close="closeDeletePopupHandler"
-                        :on-delete="deleteClickHandler"
-                    />
-                </Transition>
             </TableTd>
 
             <TableTd v-if="checkRowHasShowButton(row)">

@@ -34,7 +34,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption='Доступ к модулю "Ветеран труда"'
+        header='Доступ к модулю "Ветеран труда"'
         :hasCreateButton="true"
         :data="permissions"
         :meta="users.meta"

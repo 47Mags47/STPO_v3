@@ -15,7 +15,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Модули"
+        header="Модули"
 
         :hasCreateButton="true"
         :hasDeleteButton="true"

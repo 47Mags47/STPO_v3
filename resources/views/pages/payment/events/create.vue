@@ -27,7 +27,7 @@ export default {
             type: 'singleSelectPopup',
             name: 'payment_id',
             label: 'Выплата',
-            caption: 'Выплаты',
+            header: 'Выплаты',
             url: route('api.administrate.payments.index'),
             hasSearchInput: true,
             columns: [

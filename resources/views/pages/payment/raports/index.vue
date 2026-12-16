@@ -30,7 +30,7 @@ export default {
 </script>
 <template>
     <FileResourceTable
-        caption="Выплаты (отчет на банк)"
+        header="Выплаты (отчет на банк)"
         fileChannel="payment.raports"
         :hasErrorCollumn="false"
         :hasCreateButton="true"

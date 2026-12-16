@@ -41,7 +41,7 @@ table
             border-top: none
         th
             position: relative
-            background: var(--table-header-background)
+            background: var(--table-header-background-color)
             &:first-child
                 border-right: none
             &:last-child

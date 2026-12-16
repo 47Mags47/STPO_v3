@@ -20,7 +20,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Темы обращений"
+        header="Темы обращений"
 
         :has-create-button="true"
         :has-delete-button="true"

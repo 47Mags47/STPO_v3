@@ -75,7 +75,7 @@ export default {
     justify-content: space-between
     gap: 10px
 
-    color: white
+    color: white !important
     background: var(--menu-background-color)
 
     z-index: 1000
@@ -88,7 +88,7 @@ export default {
         flex: 1
         font-weight: bold
 
-    .user-info-container
+    :deep(.user-info-container)
         position: relative
         display: flex
         align-items: center

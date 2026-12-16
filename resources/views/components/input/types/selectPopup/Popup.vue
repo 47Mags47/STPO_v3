@@ -173,7 +173,7 @@ export default {
     flex-direction: column
     gap: 5px
 
-    background-color: var(--background)
+    background-color: var(--background-color)
 
     @include scroll()
 </style>

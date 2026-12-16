@@ -93,9 +93,9 @@ export default {
             <input type="hidden" :name :value="serverConfig.id">
             <input type="file" class="upload-input" ref="uploadInput" @change="changeFileInputHandler">
             <StringInput class="file-name-input" :value="file.name ?? placeholder" readonly />
-            <BlueButton class="add-file-button" :onClick="addFileButtonClickHandler">
+            <Button type="main" class="add-file-button" :onClick="addFileButtonClickHandler">
                 <Ico type="file" />
-            </BlueButton>
+            </Button>
         </div>
         <ProgressBar v-if="isUploading" :procentage="uploadedChunks / totalChunks" :label="file.name?.slice(0, 10) + '.. ' + '.' + file.name?.split('.').pop()"/>
     </div>

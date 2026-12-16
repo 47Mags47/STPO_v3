@@ -14,7 +14,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Федеральная социальная доплата (Эквиваленты по проезду)"
+        header="Федеральная социальная доплата (Эквиваленты по проезду)"
         :hasCreateButton="true"
         :data="equivalents.data"
         :meta="equivalents.meta"

@@ -52,7 +52,12 @@ export default {
 
 <template>
     <label class="checkbox-container" :class="{ 'active': isChecked }">
-        <Input type="checkbox" hidden v-bind="$attrs" :on-change="checkboxChangeHandler" :checked="isChecked"/>
+        <Input
+            type="checkbox"
+            hidden v-bind="$attrs"
+            :on-change="checkboxChangeHandler"
+            :checked="isChecked"
+        />
         <span> {{ placeholder }} </span>
     </label>
 </template>

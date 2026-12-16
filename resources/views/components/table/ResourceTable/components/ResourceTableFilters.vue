@@ -250,16 +250,8 @@ export default {
                 opacity: 1
                 visibility: visible
 
-            &:hover
-                background: var(--button-background-hover)
-                cursor: pointer
-
         :deep(.filter-showbtn)
             width: 120px
-
-            &:hover
-                background: var(--button-background-hover)
-                cursor: pointer
 
             &.active
                 .filter-btn-item-icon

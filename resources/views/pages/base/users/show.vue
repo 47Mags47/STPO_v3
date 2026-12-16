@@ -84,7 +84,7 @@ export default {
 
         <template #footer>
             <ResourceTable
-                caption="Подразделения"
+                header="Подразделения"
                 :data="user.divisions"
                 :has-search-input="false"
                 :columns="[

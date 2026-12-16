@@ -54,6 +54,10 @@ export default {
             type: Function,
             default: () => {}
         },
+        onChange: {
+            type: Function,
+            default: () => {}
+        },
 
         // OTHER
         isFilter: {
@@ -71,8 +75,11 @@ export default {
         icoButton: {
             type: String,
             default: 'book-text'
+        },
+        type: {
+            type: String,
+            default: 'multi'
         }
-
     },
 
     data() {
@@ -97,6 +104,15 @@ export default {
         clearHandler(event) {
             this.onClear(event)
         },
+
+        changeHandler(e, row) {
+            if (this.type === 'single') {
+                this.closeClickHandler(e)
+                this.onChange(e, row)
+            }
+            else if (this.type === 'multi')
+                this.onChange(e, row)
+        }
     },
 
     watch: {
@@ -159,6 +175,7 @@ export default {
                     v-bind="$attrs"
                     :name
                     :value
+                    :on-change="changeHandler"
                 />
             </BasePopup>
         </Transition>
@@ -195,7 +212,7 @@ export default {
             cursor: pointer
             transition: background-color .5s ease, color .5s ease
             &:hover
-                background-color: var(--menu-background)
+                background-color: var(--menu-background-color)
                 color: white
 
     :deep(.blue-button)

@@ -27,7 +27,7 @@ export default {
 </script>
 <template>
     <FileResourceTable
-        caption="Выплаты (отчет по выплате)"
+        header="Выплаты (отчет по выплате)"
         fileChannel="payment.archives"
         :hasErrorCollumn="false"
         :hasCreateButton="true"

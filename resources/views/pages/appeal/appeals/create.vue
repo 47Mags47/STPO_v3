@@ -17,7 +17,7 @@ export default{
             type: 'singleSelectPopup',
             name: 'theme_id',
             label: 'Тема',
-            caption: 'Темы',
+            header: 'Темы',
             hasSearchInput: true,
             url: route('appeal.themes.index'),
             columns: [

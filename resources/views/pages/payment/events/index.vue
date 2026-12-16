@@ -38,7 +38,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Календарь выплат"
+        header="Календарь выплат"
         id="payment-event-resource-table"
         :hasSearchInput="false"
         :hasCreateButton="true"
@@ -107,7 +107,7 @@ export default {
     span
         white-space: nowrap
 
-    .blue-button
+    :deep(button)
         width: 35px
         flex-shrink: 0
 </style>

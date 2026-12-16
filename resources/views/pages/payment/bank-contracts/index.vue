@@ -14,7 +14,7 @@ export default {
 </script>
 <template>
     <ResourceTable
-        caption="Выплаты (Договора с банками)"
+        header="Выплаты (Договора с банками)"
         :hasCreateButton="true"
         :hasDeleteButton="true"
         :hasEditButton="true"

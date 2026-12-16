@@ -20,7 +20,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Шаблоны"
+        header="Шаблоны"
         :hasCreateButton="true"
         :hasEditButton="true"
         :hasDeleteButton="true"

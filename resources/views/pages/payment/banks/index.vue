@@ -29,7 +29,7 @@ export default {
 </script>
 <template>
     <ResourceTable
-        caption="Выплаты (Свод по банкам)"
+        header="Выплаты (Свод по банкам)"
         :data="banks.data"
         :meta="banks.meta"
         :actions="[

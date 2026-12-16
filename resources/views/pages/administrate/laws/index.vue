@@ -14,7 +14,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Законы"
+        header="Законы"
         :hasCreateButton="true"
         :hasDeleteButton="true"
         :hasEditButton="true"

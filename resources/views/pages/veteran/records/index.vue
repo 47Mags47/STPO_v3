@@ -22,7 +22,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Записи отчёта"
+        header="Записи отчёта"
         :hasCreateButton="true"
         :hasDeleteButton="true"
         :data="records.data"
