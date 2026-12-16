@@ -14,7 +14,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Федеральная социальная доплата (получатели выплат)"
+        header="Федеральная социальная доплата (получатели выплат)"
         :data="recipients.data"
         :meta="recipients.meta"
         :columns="[

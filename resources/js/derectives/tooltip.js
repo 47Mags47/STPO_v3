@@ -1,6 +1,6 @@
 
 import { createVNode, render } from 'vue';
-import Tooltip from '../../views/components/Tooltip.vue';
+import Tooltip from '../../views/components/other/Tooltip.vue';
 
 const getText = (value) => typeof value === 'string'
     ? value

@@ -1,7 +1,6 @@
 <script>
-import ResourceForm from '../../components/forms/ResourceForm.vue'
-import { router, usePage } from '@inertiajs/vue3';
-import { route } from 'ziggy-js';
+import { usePage }      from '@inertiajs/vue3';
+import { ResourceForm } from '@components'
 
 export default {
     components: {

@@ -27,7 +27,7 @@ export default {
 
 <template>
     <FileResourceTable
-        caption="Федеральная социальная доплата (Отчётные файлы)"
+        header="Федеральная социальная доплата (Отчётные файлы)"
         fileChannel="sfr.fsd.result-files"
         :hasCreateButton="true"
         :onCreateButtonClick="createButtonClickHandler"

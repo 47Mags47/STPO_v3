@@ -1,0 +1,20 @@
+
+{
+    "entry": [
+        "resources/js/app.js",
+        "resources/js/ssr.js",
+        "resources/views/pages/**/*.vue",
+        "resources/views/includes/**/*.vue"
+    ],
+    "project": [
+        "resources/**/*.{js,vue}"
+    ],
+    "paths": {
+        "@storage": ["resources/js/storage/index.js"],
+        "@components": ["resources/views/components/index.js"],
+        "@layouts": ["resources/views/layouts/index.js"],
+        "@js/*": ["resources/js/*"],
+        "@/*": ["resources/js/*"]
+    },
+    "ignoreBinaries": ["php"]
+}

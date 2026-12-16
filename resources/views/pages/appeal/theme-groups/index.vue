@@ -14,7 +14,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Группы тем обращений"
+        header="Группы тем обращений"
 
         :hasCreateButton="true"
         :hasDeleteButton="true"

@@ -14,7 +14,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Федеральная социальная доплата (Категории СФР)"
+        header="Федеральная социальная доплата (Категории СФР)"
         :hasCreateButton="true"
         :hasEditButton="true"
         :hasDeleteButton="true"

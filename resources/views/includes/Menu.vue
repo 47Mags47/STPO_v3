@@ -1,14 +1,14 @@
 <script>
-import { router, usePage } from "@inertiajs/vue3";
-import Ico from "../components/Ico.vue";
-import BlueButton from "../components/buttons/BlueButton.vue";
-import { List } from "./../components/List";
+import { router, usePage }  from '@inertiajs/vue3';
+import Ico                  from '../components/other/Ico.vue';
+import Button               from '../components/button/Button.vue';
+import List                 from '../components/list/List.vue';
 
 export default {
     components: {
         Ico,
         List,
-        BlueButton
+        Button
     },
 
     data() {
@@ -65,9 +65,9 @@ export default {
 
 <template>
     <div class="menu-container" v-if="menuList.length > 0" v-outsideClick="outsideClickHandler">
-        <BlueButton class="button-container size-[40px]!" @click="togleOpen">
+        <Button type="main" class="button-container size-[40px]!" @click="togleOpen">
             <Ico type="bars" />
-        </BlueButton>
+        </Button>
         <div :class="{ 'menu-list-container': true, open: isOpen }">
             <List :items="menuList" :onItemClick="(item) => menuItemClickHandler(item)" />
         </div>

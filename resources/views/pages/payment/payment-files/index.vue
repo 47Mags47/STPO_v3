@@ -30,7 +30,7 @@ export default {
 
 <template>
     <FileResourceTable
-        caption="Выплаты (Файлы на выплату)"
+        header="Выплаты (Файлы на выплату)"
         fileChannel="payment.payment-files"
         :hasCreateButton="hasPermission('payment_worker')"
         :hasDeleteButton="true"

@@ -15,7 +15,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Ошибки файла"
+        header="Ошибки файла"
         :data="errors.data"
         :meta="errors.meta"
         :columns="[

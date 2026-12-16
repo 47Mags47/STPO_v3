@@ -1,5 +1,5 @@
 <script>
-import Ico from '../../components/Ico.vue';
+import { Ico } from '@components';
 
 export default {
     components: {

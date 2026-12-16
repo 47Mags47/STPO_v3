@@ -57,7 +57,7 @@ export async function toggleTheme(event) {
     );
 }
 
-export function initTheme() {
+function initTheme() {
     setTheme(theme.value);
 }
 

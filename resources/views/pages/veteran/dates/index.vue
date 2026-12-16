@@ -21,7 +21,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Даты отчета"
+        header="Даты отчета"
         :hasCreateButton="true"
         :hasDeleteButton="true"
         :hasShowButton="true"

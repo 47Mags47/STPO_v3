@@ -23,7 +23,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Организации"
+        header="Организации"
 
         :hasCreateButton="true"
         :hasDeleteButton="true"

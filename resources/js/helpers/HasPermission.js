@@ -1,6 +1,6 @@
 import { usePage } from "@inertiajs/vue3";
 
-export function hasPermission(code) {
+function hasPermission(code) {
     if (typeof code !== 'string') {
         console.error('Тип параметра функции должен быть string')
         return false
