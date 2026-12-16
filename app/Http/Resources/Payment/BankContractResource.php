@@ -19,8 +19,8 @@ class BankContractResource extends JsonResource
             'number'    => $this->number,
             'signed_at' => $this->signed_at,
             'bank'      => [
-                'id'    => $this->bank->id,
-                'name'  => $this->bank->name,
+                'id'    => $this->bank?->id,
+                'name'  => $this->bank?->name,
             ],
             'template'  => [
                 'id'            => $this->template->id,

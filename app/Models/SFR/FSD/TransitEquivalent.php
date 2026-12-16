@@ -26,6 +26,9 @@ class TransitEquivalent extends BaseModel
         'date_end'   => 'date',
     ];
 
+    public array $sortableColumns = ['date_start', 'date_end'];
+
+
     ### Методы
     ##################################################
     //

@@ -11,7 +11,7 @@ class FileErrorController extends Controller
     public function index(File $file)
     {
         return Inertia::render('base/file-errors/index', [
-            'errors' => fn() => $file->errors()->getResource()
+            'errors' => fn() => $file->errors()->getResource(sort: ['error'])
         ]);
     }
 }
