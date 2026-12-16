@@ -38,8 +38,9 @@ class ReadSFRFileJob implements ShouldQueue
 
         $fileCursor = openFile($this->sfrFile);
 
-        $date_start = $this->sfrFile->in_date->startOfMonth();
-        $date_end = $this->sfrFile->in_date->endOfMonth();
+        // copy(), т.к. in_date возвращает кэшированный Carbon-инстанс
+        $date_start = $this->sfrFile->in_date->copy()->startOfMonth();
+        $date_end = $this->sfrFile->in_date->copy()->endOfMonth();
 
         while (! feof($fileCursor)) {
             $line = mb_convert_encoding(fgets($fileCursor), 'UTF-8', 'CP-866');
