@@ -58,15 +58,9 @@ export default {
             {
                 type: 'singleSelectPopup',
                 name: 'bank_id',
-<<<<<<< HEAD
-                label: 'Банк',
-                header: 'Банки',
-                url: route('api.administrate.banks.index'),
-=======
                 label: 'Банк:',
                 caption: 'Банки',
                 url: route('administrate.banks.index'),
->>>>>>> main
                 hasSearchInput: true,
                 columns: [
                     {

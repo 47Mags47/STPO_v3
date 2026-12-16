@@ -20,17 +20,10 @@ export default {
     :inputs="[
         {
             type: 'singleSelectPopup',
-<<<<<<< HEAD:resources/views/pages/payment/events/edit.vue
-            name: 'payment_id',
-            label: 'Выплата',
-            header: 'Выплаты',
-            url: route('api.administrate.payments.index'),
-=======
             name: 'bank_id',
             label: 'Банк',
             caption: 'Банк',
             url: route('administrate.banks.index'),
->>>>>>> main:resources/views/pages/payment/bank-reports/create.vue
             hasSearchInput: true,
             columns: [
                 {
