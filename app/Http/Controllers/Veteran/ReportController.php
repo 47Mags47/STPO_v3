@@ -22,7 +22,7 @@ class ReportController extends Controller
 
        return Date::getActive()
             ? redirect()->route('veteran.reports.create', ['date' => Date::getActive()->id])
-            : redirect()->route('veteran.dates.index')->with('warning', 'создайте или назначьте активную запись!');
+            : redirect()->route('veteran.dates.index')->with('warning', 'Создайте или назначьте активную запись!');
     }
 
     public function index(Date $date, Report $report)
