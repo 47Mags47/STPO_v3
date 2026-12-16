@@ -10,13 +10,13 @@ extends PolicyTestCase
 {
     public string $modelClass = Event::class;
     public array $permissions = [
-        'viewAny'       => ['payment_event_view'],
-        'create'        => ['payment_event_view'],
-        'update'        => ['payment_event_view'],
-        'delete'        => ['payment_event_view'],
+        'viewAny'       => ['payment_admin'],
+        'create'        => ['payment_admin'],
+        'delete'        => ['payment_admin'],
     ];
 
     public bool $hasView = false;
+    public bool $hasUpdate = false;
     public bool $hasRestore = false;
     public bool $hasForceDelete = false;
 

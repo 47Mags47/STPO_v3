@@ -4,9 +4,7 @@ namespace Tests\Feature\Controller\Tests\Payment;
 
 use App\Http\Controllers\Payment\PaymentFileController;
 use App\Models\Payment\PaymentFile;
-use App\Models\Payment\Event;
 use Tests\Feature\Controller\Cases\RESTControllerTestCase;
-use Illuminate\Database\Eloquent\Model;
 use App\Models\Base\UploadFile;
 use Override;
 
@@ -38,15 +36,5 @@ class PaymentFileControllerTest extends RESTControllerTestCase
         unset($data['file_ids']);
         $data['file_id'] = UploadFile::emptyFile()->file_id;
         return $data;
-    }
-
-    #[Override]
-    public function modifyRouteParams(?array $params = [], ?Model $record = null): array
-    {
-        $params['event'] = $record !== null
-            ? $record->event->id
-            : Event::randomOrCreate();
-
-        return $params;
     }
 }
