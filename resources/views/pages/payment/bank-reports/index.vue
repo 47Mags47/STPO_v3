@@ -14,7 +14,21 @@ export default {
         downloadButtonClickHandler(bankRaport) {
             window.location.href = route('files.download', { 'file': bankRaport.file.id})
         },
-        
+        reformButtonClickHandler(bankReport) {
+            const confirmed = window.confirm(
+                'Переформировать отчёт? Текущий отчёт будет удалён, после чего будет сформирован новый.'
+            )
+
+            if (!confirmed)
+                return
+
+            router.post(route('payment.bank-reports.reform', {
+                bankReport: bankReport.id,
+            }))
+        },
+        downloadAchive(){
+
+        }
     }
 }
 </script>
@@ -41,12 +55,17 @@ export default {
             {
                 ico: 'download',
                 onClick: downloadButtonClickHandler
+            },
+            {
+                ico: 'arrow-rotate-left',
+                onClick: reformButtonClickHandler,
+                isVisible: (bankReport) => bankReport.file.status.code !== 'creating'
             }
         ]"
         :actions="[
             {
-                ico: 'landmark',
-                onClick: goToBankReports
+                ico: 'file-arhive',
+                onClick: downloadAchive
             }
         ]"
     />
