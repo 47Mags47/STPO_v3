@@ -10,7 +10,7 @@ export default {
     data() {
         return {
             lights: Array.from({ length: 30 }, (_, i) => i + 1),
-            snowflakes: Array.from({ length: 300 }, (_, i) => ({
+            snowflakes: Array.from({ length: 150 }, (_, i) => ({
                 id: i,
                 left: `${Math.random() * 100}%`,
                 delay: `${Math.random() * 10}s`,
