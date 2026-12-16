@@ -1,11 +1,10 @@
 <script>
 import { defineAsyncComponent } from 'vue';
-import { usePage, router } from '@inertiajs/vue3';
-import { DateTime } from 'luxon';
-import { Button } from '../../button/Button.vue';
-import Ico from '../../other/Ico.vue';
-import PreviewImage from './PreviewImage.vue';
-import { route } from 'ziggy-js';
+import { usePage, router }      from '@inertiajs/vue3';
+import { DateTime }             from 'luxon';
+import Button                   from '../../button/Button.vue';
+import Ico                      from '../../other/Ico.vue';
+import PreviewImage             from './PreviewImage.vue';
 
 export default {
     components: {

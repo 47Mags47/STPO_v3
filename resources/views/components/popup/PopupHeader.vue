@@ -1,11 +1,11 @@
 <script>
-import BlueButton from '../buttons/BlueButton.vue';
-import RedButton from '../buttons/RedButton.vue';
-import Ico from '../Ico.vue';
+import Button from '../button/Button.vue';
+import Ico from '../other/Ico.vue';
 
 export default {
     components: {
-        BlueButton, RedButton, Ico
+        Button,
+        Ico
     },
 
     props: {
@@ -41,21 +41,23 @@ export default {
         class="popup-header w-full min-h-[40px] h-[40px] cursor-grab bg-(--header-background-color) flex gap-3 items-center justify-end px-3!"
         :class="{ 'cursor-grabbing': isDragging }"
     >
-        <BlueButton
+        <Button
             v-if="hasResize"
+            type="main"
             class="size-[25px]!"
             @mousedown.stop
             @click.stop="onFullScreen"
         >
                 <Ico :type=" isFullScreen ? 'minimize' : 'maximize'"/>
-        </BlueButton>
+        </Button>
 
-        <RedButton
+        <Button
+            type="red"
             class="size-[25px]!"
             @mousedown.stop
             @click.stop="onClose"
         >
-            <span class="text-white! font-bold! select-none"> X </span>
-        </RedButton>
+            <span class="text-white font-bold select-none"> X </span>
+        </Button>
     </div>
 </template>

@@ -13,7 +13,7 @@ import './other/theme';
 import * as derectives from "./derectives";
 
 // VUE
-import MainLayout from '../views/layouts/MainLayout.vue';
+import { MainLayout } from '@layouts';
 import LoadingOverlay from '../views/components/other/LoadingOverlay.vue';
 
 const pagesWithoutLayout = ['httpError/', 'NoEmail'];

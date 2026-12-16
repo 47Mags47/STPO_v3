@@ -2,14 +2,12 @@
 import { DateTime } from "luxon";
 import { router, usePage } from "@inertiajs/vue3";
 import { route } from "ziggy-js"
-
-import { Table, TableRow, TableTd, BlueButton, Ico, ResourceTable } from "@components"
+import { Button, Ico, ResourceTable } from "@components"
 
 export default {
     components: {
-        Table, TableRow, TableTd,
         Ico,
-        BlueButton,
+        Button,
         ResourceTable,
     },
 
@@ -78,17 +76,17 @@ export default {
     >
         <template #toolbar-left>
             <div class="month-picker-container">
-                <BlueButton :onClick="prevMonthButtonClickHandler">
+                <Button type="main" :onClick="prevMonthButtonClickHandler">
                     <Ico type="arrow-left" />
-                </BlueButton>
+                </Button>
 
                 <div class="w-[120px] flex items-center justify-center">
                     <span class=""> {{  currentDate.setLocale('ru').toFormat('LLLL yyyy') }} </span>
                 </div>
 
-                <BlueButton :onClick="nextMonthButtonClickHandler">
+                <Button type="main" :onClick="nextMonthButtonClickHandler">
                     <Ico type="arrow-right" />
-                </BlueButton>
+                </Button>
             </div>
         </template>
         <template #colgroup>

@@ -1,12 +1,12 @@
 <script>
 import { theme, toggleTheme } from '@/other/theme';
-import Ico from '../components/Ico.vue';
-import BlueButton from '../components/buttons/BlueButton.vue'
+import Ico                    from '../components/other/Ico.vue';
+import Button                 from '../components/button/Button.vue'
 
 export default {
     components: {
         Ico,
-        BlueButton
+        Button
     },
 
     computed: {
@@ -25,7 +25,7 @@ export default {
 </script>
 
 <template>
-    <BlueButton class="size-[40px]!" @click="toggleTheme">
+    <Button type="main" class="size-[40px]!" @click="toggleTheme">
         <Ico
             v-if="isDark"
             type="moon"
@@ -36,5 +36,5 @@ export default {
             type="sun"
             class="cursor-pointer"
         />
-    </BlueButton>
+    </Button>
 </template>

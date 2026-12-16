@@ -15,5 +15,6 @@
         "@layouts": ["resources/views/layouts/index.js"],
         "@js/*": ["resources/js/*"],
         "@/*": ["resources/js/*"]
-    }
+    },
+    "ignoreBinaries": ["php"]
 }

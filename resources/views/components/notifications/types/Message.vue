@@ -1,15 +1,15 @@
 <script>
 import { router } from "@inertiajs/vue3";
 
-import Ico from "../../Ico.vue";
-import BlueButton from "../../buttons/BlueButton.vue"
+import Ico from "../../other/Ico.vue";
+import Button from "../../button/Button.vue"
 import BaseNotification from "./../BaseNotification.vue"
 
 export default {
     components: {
         BaseNotification,
         Ico,
-        BlueButton
+        Button
     },
     props: {
         message: {
@@ -41,10 +41,14 @@ export default {
             <p class="message-text">{{ message }}</p>
         </template>
         <template #action>
-            <BlueButton v-if="context.target_url" class="go-to-message" @click="goToMessageClickHandler">
+            <Button
+                v-if="context.target_url"
+                type="main" class="go-to-message"
+                @click="goToMessageClickHandler"
+            >
                 Перейти в чат
                 <Ico type="arrow-right" />
-            </BlueButton>
+            </Button>
         </template>
     </BaseNotification>
 </template>

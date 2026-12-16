@@ -1,15 +1,13 @@
 <script>
 import { router } from "@inertiajs/vue3";
 
-import Ico from "../../Ico.vue";
-import BlueButton from "../../buttons/BlueButton.vue"
+import Ico from "../../other/Ico.vue";
 import BaseNotification from "./../BaseNotification.vue"
 
 export default {
     components: {
         BaseNotification,
         Ico,
-        BlueButton
     },
     props: {
         message: {

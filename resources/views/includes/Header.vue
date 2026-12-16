@@ -1,11 +1,11 @@
 <script>
 import { usePage, router } from '@inertiajs/vue3';
-import Ico from './../components/Ico.vue';
+import Ico from './../components/other/Ico.vue';
 import Menu from './Menu.vue';
 import Notifications from './Notifications.vue';
 import AlertsPopup from './AlertsPopup/AlertsPopup.vue'
 import Theme from './Theme.vue';
-import BlueButton from '../components/buttons/BlueButton.vue';
+import Button from '../components/button/Button.vue';
 
 export default {
     inject: ['isChristmas', 'getYear'],
@@ -16,7 +16,7 @@ export default {
         Notifications,
         AlertsPopup,
         Theme,
-        BlueButton,
+        Button,
     },
 
     methods: {
@@ -44,7 +44,7 @@ export default {
             </div>
         </div>
 
-        <BlueButton class="user-info-container" v-if="current_user" @click="toDashboard">
+        <Button type="main" class="user-info-container" v-if="current_user" @click="toDashboard">
             <img :src="current_user.avatar"
                 class="rounded-full h-full aspect-square"
             />
@@ -56,7 +56,7 @@ export default {
                 <span class="santa-hat__brim"></span>
                 <span class="santa-hat__pom"></span>
             </span>
-        </BlueButton>
+        </Button>
 
         <Notifications v-if="current_user"/>
         <Menu />

@@ -1,5 +1,4 @@
-// HACK сделать код чище
-export function fixPopupOverflow(el) {
+function fixPopupOverflow(el) {
     if (typeof el !== 'object') {
         console.error('Аргумент не является объектом!')
         return

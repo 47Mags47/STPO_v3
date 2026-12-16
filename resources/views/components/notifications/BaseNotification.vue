@@ -1,6 +1,6 @@
 <script>
 import { DateTime } from 'luxon';
-import Ico from '../Ico.vue';
+import Ico from '../other/Ico.vue';
 
 export default {
     components: { Ico },

@@ -1,15 +1,15 @@
 <script>
-import { usePage } from '@inertiajs/vue3';
-import { Ico, BlueButton } from '@components';
-import { http } from '@/helpers/http';
-import Notification from '../components/Notifications/Notification.vue';
+import { usePage }      from '@inertiajs/vue3';
+import { Ico, Button }  from '@components';
+import { http }         from '@/helpers/http';
+import Notification     from '../components/notifications/Notification.vue';
 
 export default {
     inject: ['isChristmas'],
 
     components: {
         Ico,
-        BlueButton,
+        Button,
         Notification
     },
 
@@ -85,13 +85,13 @@ export default {
 
 <template>
     <div class="notifications-container" v-outsideClick="outsideClickHandler">
-        <BlueButton class="bell-container size-[40px]!" @click="togleOpen">
+        <Button type="main" class="bell-container size-[40px]!" @click="togleOpen">
             <Ico type="bell" />
             <span v-if="isChristmas?.()" class="absolute top-[6px] left-[7px] text-[20px]!">🎀</span>
             <div v-show="numberNots > 0" class="couner-container">
                 <span class="text-white!"> {{ numberNots <= 99 ? numberNots : '99+' }} </span>
             </div>
-        </BlueButton>
+        </Button>
 
         <div class="notification-list-container" :class="{ 'open': isOpen }">
             <div class="notification-list" v-if="notifications.length > 0" ref="notificationList">

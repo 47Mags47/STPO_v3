@@ -1,13 +1,13 @@
 <script>
-import Ico from "../../Ico.vue";
-import BlueButton from "../../buttons/BlueButton.vue"
+import Ico from "../../other/Ico.vue";
+import Button from "../../button/Button.vue"
 import BaseNotification from "./../BaseNotification.vue"
 
 export default {
     components: {
         BaseNotification,
         Ico,
-        BlueButton
+        Button
     },
     props: {
         message: {
@@ -41,10 +41,10 @@ export default {
             </p>
         </template>
         <template #action>
-            <BlueButton v-if="context.file_id" class="go-to-file" @click="goToFileClickHandler">
+            <Button type="main" v-if="context.file_id" class="go-to-file" @click="goToFileClickHandler">
                 Загрузить файл
                 <Ico type="download" />
-            </BlueButton>
+            </Button>
         </template>
     </BaseNotification>
 </template>

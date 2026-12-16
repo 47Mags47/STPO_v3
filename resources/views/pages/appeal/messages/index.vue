@@ -1,14 +1,17 @@
 <script>
 import { usePage, router } from '@inertiajs/vue3';
 
-import { Chat, Ico, BlueButton, RedButton } from '@components'
+import { Chat, Ico } from '@components'
 import { DateTime } from 'luxon';
+import MainButton from '../../../components/button/types/MainButton.vue';
+import RedButton from '../../../components/button/types/RedButton.vue';
 
 export default {
     components: {
         Chat,
         Ico,
-        BlueButton, RedButton
+        MainButton,
+        RedButton,
     },
 
     data() {
@@ -43,7 +46,7 @@ export default {
             const canReaccept = status === 'closed' && (isSender || isWorker)
 
             return {
-                component: canClose ? RedButton : canReaccept ? BlueButton : null,
+                component: canClose ? RedButton : canReaccept ? MainButton : null,
                 text: canClose ? 'Закрыть' : canReaccept ? 'Возобновить' : null,
                 onClick: () => {
                     if (canClose)
@@ -77,9 +80,9 @@ export default {
         <div
             class="flex gap-5 h-[50px] items-center px-4! py-2! border-b border-b-(--border-color)"
         >
-            <BlueButton @click="backClickHandler" class="w-[48px]!">
+            <MainButton @click="backClickHandler" class="w-[48px]!">
                 <Ico type="arrow-left" />
-            </BlueButton>
+            </MainButton>
             <div>
                 <span class="font-bold!"> №: </span>
                 <span> {{ appeal.id }} </span>

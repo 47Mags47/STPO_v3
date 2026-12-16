@@ -1,11 +1,14 @@
 <script>
 import { router, usePage } from "@inertiajs/vue3";
-import { ResourceTable, BlueButton, RedButton } from "@components";
+import { ResourceTable } from "@components";
 import { shallowRef } from "vue";
+import MainButton from "../../../components/button/types/MainButton.vue";
+import RedButton from "../../../components/button/types/RedButton.vue";
 
 export default {
     components: {
         ResourceTable,
+        MainButton
     },
     computed: {
         appeals:            () => usePage().props.appeals,
@@ -16,7 +19,7 @@ export default {
     },
     data(){
         return {
-            BlueButton: shallowRef(BlueButton),
+            MainButton: shallowRef(MainButton),
             RedButton: shallowRef(RedButton),
             appealList: [...usePage().props.appeals.data],
             router, hasPermission,
@@ -38,7 +41,7 @@ export default {
 
             return {
                 first: {
-                    component: (canAccept || canGo) ? this.BlueButton : null,
+                    component: (canAccept || canGo) ? this.MainButton : null,
                     text: canAccept ? 'Принять' : canGo ? 'Перейти' : null,
                     onClick: () => {
                         if (canAccept)
@@ -48,7 +51,7 @@ export default {
                     }
                 },
                 second: {
-                    component: canClose ? this.RedButton : canReaccept ? this.BlueButton : null,
+                    component: canClose ? this.RedButton : canReaccept ? this.MainButton : null,
                     text: canClose ? 'Закрыть' : canReaccept ? 'Возобновить' : null,
                     onClick: () => {
                         if (canClose)
