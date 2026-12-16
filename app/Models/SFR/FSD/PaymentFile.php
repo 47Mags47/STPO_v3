@@ -40,6 +40,8 @@ class PaymentFile extends FileModel
     public static string|null $storage_file_path = 'payment';
     public static string|null $channel = 'sfr.fsd.payment-files';
 
+    public array $sortableColumns = ['in_date', 'file_id'];
+
     ### Методы
     ##################################################
     //

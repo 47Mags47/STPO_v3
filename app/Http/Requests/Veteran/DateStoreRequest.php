@@ -15,7 +15,7 @@ class DateStoreRequest extends FormRequest
     {
         return [
             'in_date'       => ['required', 'date', 'after:today'],
-            'is_active'     => ['required', 'boolean']
+            'is_active'     => ['nullable', 'boolean']
         ];
     }
 }

@@ -25,14 +25,16 @@ class Date extends BaseModel
         'is_active' => 'boolean',
     ];
 
+    public array $sortableColumns = ['in_date'];
+
     ### Методы
     ##################################################
-    public static function getActive(): self
+    public static function getActive(): ?self
     {
         $query = self::query()->where('is_active', true);
         return $query->count() > 0
             ? $query->get()->first()
-            : abort(404);
+            : null;
     }
 
     ### Связи
