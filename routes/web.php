@@ -54,6 +54,7 @@ Route::middleware(['auth'])->group(function () {
         // SYSTEM
         Route::post('/notifications-readed',                             [App\Http\Controllers\Base\NotificationController::class, 'readAll'])->name('notifications-readAll');
         Route::post('/notification-readed',                              [App\Http\Controllers\Base\NotificationController::class, 'read'])->name('notification-read');
+        Route::post('/notifications-destroy',                            [App\Http\Controllers\Base\NotificationController::class, 'destroyAll'])->name('notifications.destroy');
         Route::post('/game',                                             [App\Http\Controllers\Base\GameController::class, 'updateScore'])->name('update-score');
 
         // DASHBOARD
