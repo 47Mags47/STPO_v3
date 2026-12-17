@@ -20,6 +20,7 @@ export default {
         header="Федеральная социальная доплата (Запросы СФР)"
         fileChannel="sfr.fsd.sfr-files"
         :hasCreateButton="true"
+        :hasDeleteButton="true"
         :rowLinks="[
             {
                 ico: 'file',
