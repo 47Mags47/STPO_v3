@@ -39,6 +39,11 @@ export default {
         outsideClickHandler() {
             this.isOpen = false
         },
+
+        deleteNotificationsClickHandler(e) {
+            http.post(route('notifications.destroy'))
+            this.notifications = []
+        }
     },
 
     watch: {
@@ -93,7 +98,7 @@ export default {
         </Button>
 
         <div class="notification-list-container" :class="{ 'open': isOpen }">
-            <div class="notification-list" v-if="notifications.length > 0" ref="notificationList">
+            <div v-if="notifications.length > 0" class="notification-list" ref="notificationList">
                 <template v-for="notification in notifications">
                     <Notification v-bind="notification" :closeFunction="closePopup" />
                 </template>
@@ -101,7 +106,11 @@ export default {
 
             <div v-else class="empty-notifications-container">
                 <Ico type="circle-check"/>
-                <span> уведомлений нет </span>
+                <span> уведомлений нет :) </span>
+            </div>
+
+            <div class="notification-footer">
+                <Button type="red" text="очистить" @click="deleteNotificationsClickHandler"/>
             </div>
         </div>
     </div>
@@ -135,28 +144,14 @@ export default {
             background: red
 
             user-select: none
-    .empty-notifications-container
-        width: 100%
-        height: 100%
-
-        display: flex
-        flex-direction: column
-        gap: 10px
-        justify-content: center
-        align-items: center
-        .ico-container
-            width: 125px
-            height: 125px
-            color: var(--notifications-empty-ico-color)
-        span
-            font-size: 2rem
-            font-weight: bold
-            color: white
 
     .notification-list-container
         position: absolute
         top: 100%
         right: 6px
+
+        display: flex
+        flex-direction: column
 
         width: 350px
         height: 0
@@ -172,7 +167,8 @@ export default {
             width: 350px
         .notification-list
             width: 100%
-            height: 100%
+            flex: 1
+            min-height: 0
 
             display: flex
             flex-direction: column
@@ -182,4 +178,39 @@ export default {
 
             transition: .5s
             @include hidden-scroll()
+
+        .empty-notifications-container
+            width: 100%
+            flex: 1
+            min-height: 0
+
+            display: flex
+            flex-direction: column
+            gap: 10px
+            justify-content: center
+            align-items: center
+
+            background: var(--menu-background-color)
+            .ico-container
+                width: 125px
+                height: 125px
+                color: var(--color-green-400)
+            span
+                font-size: 2rem
+                font-weight: bold
+                color: white
+
+        .notification-footer
+            flex-shrink: 0
+            height: 40px
+            display: flex
+            align-items: center
+            justify-content: center
+            background: var(--menu-background-color)
+            border-top: var(--table-border)
+            padding: 0.6rem
+
+            :deep(button)
+                height: 100%
+                width: 100%
 </style>
