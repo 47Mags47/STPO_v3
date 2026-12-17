@@ -111,7 +111,7 @@ export default {
                 .get(this.url, {
                     ...this.urlParams,
                     ...params,
-                    requestId: this.name
+                    requestId: `popup-table-${this.name}`
                 })
                 .then(function(response){
                     this.data = response.data.data

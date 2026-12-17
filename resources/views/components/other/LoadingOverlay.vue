@@ -105,6 +105,7 @@ export default {
 </script>
 
 <template>
+    <!-- HACK если isFullSize = true телепортировать в body -->
     <div
         v-if="isLoading"
         :class="isFullSize ? 'fixed inset-0' : 'absolute size-full'"
