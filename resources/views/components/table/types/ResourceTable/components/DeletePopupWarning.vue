@@ -1,6 +1,6 @@
 <script>
-import BasePopup from '../../../popup/BasePopup.vue';
-import Button from '../../../button/Button.vue';
+import BasePopup from '../../../../popup/BasePopup.vue';
+import Button from '../../../../button/Button.vue';
 
 export default {
     components: {

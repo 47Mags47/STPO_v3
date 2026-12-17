@@ -1,10 +1,10 @@
 <script>
-import { FileResourceTable } from "@components";
-import { router, usePage } from "@inertiajs/vue3";
+import { usePage }  from "@inertiajs/vue3";
+import { Table }    from "@components";
 
 export default {
     components: {
-        FileResourceTable,
+        Table,
     },
     computed: {
         files: () => usePage().props.files,
@@ -14,12 +14,13 @@ export default {
         downloadButtonClickHandler(bankRaport) {
             window.location.href = route('files.download', { 'file': bankRaport.file.id})
         },
-        
+
     }
 }
 </script>
 <template>
-    <FileResourceTable
+    <Table
+        type="file"
         caption="Выплаты (Файлы в банк)"
         fileChannel="payment.bank-reports"
         :hasErrorCollumn="false"

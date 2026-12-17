@@ -1,9 +1,9 @@
 <script>
-import { useResourceTableStore } from '@storage';
-import { DateTime } from 'luxon';
-import Input from '../../../input/Input.vue';
-import Ico from '../../../other/Ico.vue';
-import Button from '../../../button/Button.vue';
+import { useResourceTableStore }    from '@storage';
+import { DateTime }                 from 'luxon';
+import Input                        from '../../../../input/Input.vue';
+import Ico                          from '../../../../other/Ico.vue';
+import Button                       from '../../../../button/Button.vue';
 
 export default {
     components: {

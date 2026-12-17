@@ -1,10 +1,10 @@
 <script>
-import { usePage } from "@inertiajs/vue3";
-import { ResourceTable } from '@components'
+import { usePage }  from "@inertiajs/vue3";
+import { Table }    from '@components'
 
 export default {
     components: {
-        ResourceTable,
+        Table,
     },
     computed: {
         divisions: () => usePage().props.divisions,
@@ -22,13 +22,12 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
+    <Table
+        type="main"
         header="Организации"
-
         :hasCreateButton="true"
         :hasDeleteButton="true"
         :hasEditButton="true"
-
         :data="divisions.data"
         :meta="divisions.meta"
         :columns="[

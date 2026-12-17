@@ -1,13 +1,13 @@
 <script>
-import { router, usePage } from "@inertiajs/vue3";
-import { ResourceTable } from "@components";
-import { shallowRef } from "vue";
-import MainButton from "../../../components/button/types/MainButton.vue";
-import RedButton from "../../../components/button/types/RedButton.vue";
+import { router, usePage }  from "@inertiajs/vue3";
+import { shallowRef }       from "vue";
+import { Table }            from "@components";
+import MainButton           from "../../../components/button/types/MainButton.vue";
+import RedButton            from "../../../components/button/types/RedButton.vue";
 
 export default {
     components: {
-        ResourceTable,
+        Table,
         MainButton
     },
     computed: {
@@ -73,7 +73,8 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
+    <Table
+        type="main"
         id="appeals-table-1"
         header="Обращения"
         :hasCreateButton="true"

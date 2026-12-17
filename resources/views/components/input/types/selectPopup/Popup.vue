@@ -1,6 +1,6 @@
 <script>
-import Ico from '../../../other/Ico.vue';
-import ResourceTable from '../../../table/ResourceTable/ResourceTable.vue';
+import Ico   from '../../../other/Ico.vue';
+import Table from '../../../table/Table.vue';
 import Input from '../../Input.vue';
 
 export default {
@@ -12,7 +12,7 @@ export default {
 
     components: {
         Input,
-        ResourceTable,
+        Table,
         Ico,
     },
 
@@ -147,7 +147,8 @@ export default {
 
 <template>
     <div class="select-popup-content size-full overflow-y-auto">
-        <ResourceTable
+        <Table
+            type="main"
             v-bind="$attrs"
             :id="`popup-table-${name}`"
             :has-create-button="false"

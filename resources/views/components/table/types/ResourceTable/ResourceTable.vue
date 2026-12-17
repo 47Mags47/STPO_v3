@@ -1,19 +1,19 @@
 <script>
-import { defineAsyncComponent } from 'vue';
-import { router } from '@inertiajs/vue3';
-import { useResourceTableStore } from '@storage';
-import Table from '../Table.vue';
-import ResourceTableToolbarLeft from './components/ResourceTableToolbarLeft.vue';
-import ResourceTableToolbarRight from './components/ResourceTableToolbarRight.vue';
-import ResourceTableFilters from './components/ResourceTableFilters.vue';
-import ResourceTableBody from './components/ResourceTableBody.vue';
-import ResourceTableHead from './components/ResourceTableHead.vue';
-import LoadingOverlay from '../../other/LoadingOverlay.vue';
+import { defineAsyncComponent }     from 'vue';
+import { router }                   from '@inertiajs/vue3';
+import { useResourceTableStore }    from '@storage';
+import BaseTable                    from '../../BaseTable.vue';
+import ResourceTableToolbarLeft     from './components/ResourceTableToolbarLeft.vue';
+import ResourceTableToolbarRight    from './components/ResourceTableToolbarRight.vue';
+import ResourceTableFilters         from './components/ResourceTableFilters.vue';
+import ResourceTableBody            from './components/ResourceTableBody.vue';
+import ResourceTableHead            from './components/ResourceTableHead.vue';
+import LoadingOverlay               from '../../../other/LoadingOverlay.vue';
 
 export default {
     inheritAttrs: false,
     components: {
-        Table,
+        BaseTable,
         ResourceTableToolbarLeft,
         ResourceTableToolbarRight,
         ResourceTableFilters,
@@ -300,7 +300,7 @@ export default {
 </script>
 
 <template>
-    <Table v-bind="$attrs" class="resource-table">
+    <BaseTable v-bind="$attrs" class="resource-table">
         <!-- HEADER -->
         <template #toolbar-left>
             <slot name="toolbar-left" />
@@ -378,7 +378,7 @@ export default {
         <template v-if="table.meta.last_page > 1" #paginator-bottom>
             <TablePaginator v-bind="table.meta" />
         </template>
-    </Table>
+    </BaseTable>
 </template>
 
 <style lang="sass" scoped>

@@ -1,8 +1,8 @@
 <script>
-import TableRow from '../../components/TableRow.vue';
-import TableTh from '../../components/TableTh.vue';
-import Ico from '../../../other/Ico.vue';
-import { useResourceTableStore } from '@storage';
+import { useResourceTableStore }    from '@storage';
+import TableRow                     from '../../components/TableRow.vue';
+import TableTh                      from '../../components/TableTh.vue';
+import Ico                          from '../../../../other/Ico.vue';
 
 export default {
     components: {
