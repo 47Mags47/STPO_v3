@@ -1,10 +1,10 @@
 <script>
-import { usePage } from "@inertiajs/vue3";
-import { ResourceTable } from "@components";
+import { usePage }          from "@inertiajs/vue3";
+import { Table }    from "@components";
 
 export default {
     components: {
-        ResourceTable,
+        Table,
     },
     computed: {
         recipients: () => usePage().props.recipients,
@@ -13,7 +13,8 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
+    <Table
+        type="main"
         header="Федеральная социальная доплата (получатели выплат)"
         :data="recipients.data"
         :meta="recipients.meta"

@@ -1,6 +1,6 @@
 <script>
-import Button from './../../../button/Button.vue';
-import Ico from '../../../other/Ico.vue';
+import Button   from './../../../../button/Button.vue';
+import Ico      from '../../../../other/Ico.vue';
 
 export default {
     components: {

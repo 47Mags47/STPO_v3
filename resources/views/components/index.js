@@ -11,7 +11,6 @@ export { default as Button }                from './button/Button.vue'
 
 export { default as Chat }                  from './chat/Chat.vue'
 
-export { default as ResourceTable }         from './table/ResourceTable/ResourceTable.vue'
-export { default as FileResourceTable }     from './table/ResourceFileTable/ResourceFileTable.vue'
+export { default as Table }                 from './table/Table.vue'
 
 export { default as Input }                 from './input/Input.vue'

@@ -1,11 +1,10 @@
 <script>
-import { router, usePage } from "@inertiajs/vue3";
-import { FileResourceTable } from "@components";
-import { route } from "ziggy-js";
+import { router, usePage }  from "@inertiajs/vue3";
+import { Table }            from "@components";
 
 export default {
     components: {
-        FileResourceTable,
+        Table,
     },
     computed: {
         SFRFile: () => usePage().props.SFRFile.data,
@@ -26,7 +25,8 @@ export default {
 </script>
 
 <template>
-    <FileResourceTable
+    <Table
+        type="file"
         header="Федеральная социальная доплата (Отчётные файлы)"
         fileChannel="sfr.fsd.result-files"
         :hasCreateButton="true"

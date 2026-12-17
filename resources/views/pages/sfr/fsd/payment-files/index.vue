@@ -1,15 +1,16 @@
 <script>
-import { FileResourceTable } from "@components";
+import { Table } from "@components";
 
 export default {
     components: {
-        FileResourceTable,
+        Table,
     },
 }
 </script>
 
 <template>
-    <FileResourceTable
+    <Table
+        type="file"
         header="Федеральная социальная доплата (Файлы выплат)"
         fileChannel="sfr.fsd.payment-files"
         :hasCreateButton="true"

@@ -1,11 +1,11 @@
 <script>
-import { FileResourceTable } from "@components";
-import { router, usePage } from "@inertiajs/vue3";
-import { DateTime } from "luxon";
+import { Table }            from "@components";
+import { router, usePage }  from "@inertiajs/vue3";
+import { DateTime }         from "luxon";
 
 export default {
     components: {
-        FileResourceTable,
+        Table,
     },
     computed: {
         current_user: () => usePage().props.current_user.data,
@@ -29,7 +29,8 @@ export default {
 </script>
 
 <template>
-    <FileResourceTable
+    <Table
+        type="file"
         header="Выплаты (Файлы на выплату)"
         fileChannel="payment.payment-files"
         :hasCreateButton="hasPermission('payment_worker')"

@@ -1,8 +1,8 @@
 <script>
-import Input from '../../../input/Input.vue';
-import Button from '../../../button/Button.vue';
-import CreateButton from '../../components/buttons/CreateButton.vue';
-import Ico from '../../../other/Ico.vue';
+import Input            from '../../../../input/Input.vue';
+import Button           from '../../../../button/Button.vue';
+import Ico              from '../../../../other/Ico.vue';
+import CreateButton     from '../../components/buttons/CreateButton.vue';
 
 export default {
     components: {

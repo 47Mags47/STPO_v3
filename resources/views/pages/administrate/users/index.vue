@@ -1,10 +1,10 @@
 <script>
-import { usePage } from "@inertiajs/vue3";
-import { ResourceTable } from "@components";
+import { usePage }  from "@inertiajs/vue3";
+import { Table }    from "@components";
 
 export default {
     components: {
-        ResourceTable,
+        Table,
     },
     computed: {
         users: () => usePage().props.users,
@@ -13,11 +13,10 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
+    <Table
+        type="main"
         header="Пользователи"
-
         :hasDeleteButton="true"
-
         :data="users.data"
         :meta="divisions.meta"
         :columns="[

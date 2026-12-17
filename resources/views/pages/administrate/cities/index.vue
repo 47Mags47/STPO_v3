@@ -1,10 +1,10 @@
 <script>
-import { usePage } from "@inertiajs/vue3";
-import { ResourceTable } from '@components'
+import { usePage }  from "@inertiajs/vue3";
+import { Table }    from '@components'
 
 export default {
     components: {
-        ResourceTable,
+        Table,
     },
     computed: {
         cities: () => usePage().props.cities,
@@ -22,13 +22,12 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
+    <Table
+        type="main"
         header="Города"
-
         :hasCreateButton="true"
         :hasDeleteButton="true"
         :hasEditButton="true"
-
         :data="cities.data"
         :meta="cities.meta"
         :columns="[

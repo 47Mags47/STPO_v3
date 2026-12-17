@@ -1,10 +1,10 @@
 <script>
-import { usePage } from "@inertiajs/vue3";
-import { ResourceTable } from "@components";
+import { usePage }  from "@inertiajs/vue3";
+import { Table }    from "@components";
 
 export default {
     components: {
-        ResourceTable,
+        Table,
     },
     computed: {
         themes: () => usePage().props.themes,
@@ -19,14 +19,13 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
+    <Table
+        type="main"
         header="Темы обращений"
-
         :has-create-button="true"
         :has-delete-button="true"
         :has-edit-button="true"
         :has-search-input="true"
-
         :data="sortedThemes.data"
         :meta="sortedThemes.meta"
         :columns="[
