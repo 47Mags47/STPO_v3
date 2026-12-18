@@ -22,8 +22,8 @@ return new class extends Migration
                 ->cascadeOnDelete()
                 ->cascadeOnUpdate();
 
-            $table->json('filters');
-            $table->json('sort');
+            $table->json('filters')->nullable();
+            $table->json('sort')->nullable();
 
             $table->integer('page');
 

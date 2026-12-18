@@ -33,8 +33,8 @@ class UserTableParam extends BaseModel
             'user_id' => user()->id,
             'model' => $modelClass,
         ], [
-            'sort' => [],
-            'filters' => [],
+            'sort' => null,
+            'filters' => null,
             'page' => 1
         ]);
     }
