@@ -28,26 +28,26 @@ class Appeal extends BaseModel
         'theme_id',
     ];
 
-    public array $searchColumns = [
+    public static array $searchColumns = [
         'id',
         'comment',
     ];
 
-    public array $filterableColumns = [
+    public static array $filterableColumns = [
         'created_at',
         'sender_id',
         'theme_id',
         'status_id',
     ];
 
-    public array $filterOperators = [
+    public static array $filterOperators = [
         'created_at' => 'between',
         'sender_id' => 'in',
         'theme_id' => 'in',
         'status_id' => 'in',
     ];
 
-    public array $sortableColumns = [
+    public static array $sortableColumns = [
         'id',
         'created_at',
         'theme.name',

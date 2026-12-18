@@ -27,13 +27,13 @@ class BankContract extends BaseModel
         'signed_at' => 'date',
     ];
 
-    public array $searchColumns = [
+    public static array $searchColumns = [
         'number',
         'bank.name',
         'template.description',
     ];
 
-    public array $filterOperators = [
+    public static array $filterOperators = [
         'number'                => 'like',
         'signed_at'             => 'between',
         'bank.name'             => 'like',

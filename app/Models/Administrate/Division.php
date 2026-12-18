@@ -21,11 +21,11 @@ class Division extends BaseModel
         'city_id',
     ];
 
-    public array $searchColumns = [
+    public static array $searchColumns = [
         'name',
     ];
 
-    public array $sortableColumns = ['name', 'city.name'];
+    public static array $sortableColumns = ['name', 'city.name'];
 
     ### Связи
     ##################################################

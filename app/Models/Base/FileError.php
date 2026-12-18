@@ -17,9 +17,9 @@ class FileError extends BaseModel
         'error'
     ];
 
-    public array $searchCollumns = [
+    public static array $searchCollumns = [
         'error',
     ];
 
-    public array $sortableColumns = ['error'];
+    public static array $sortableColumns = ['error'];
 }

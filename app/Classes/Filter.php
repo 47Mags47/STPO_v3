@@ -57,8 +57,8 @@ class Filter
 
     private function prepareFilter(string $column, mixed $value)
     {
-        $operator = array_key_exists($column, $this->model->filterOperators)
-            ? $this->model->filterOperators[$column]
+        $operator = array_key_exists($column, $this->model::$filterOperators)
+            ? $this->model::$filterOperators[$column]
             : '=';
         $operatorMethod = 'where';
         $subOperator = null;
@@ -131,7 +131,7 @@ class Filter
         $this->builder->where(function (Builder $query) use ($filters) {
             foreach ($filters as $column => $value) {
                 // Проверяем, что по этой колонке можно фильтровать
-                if (!in_array($column, $this->model->filterableColumns))
+                if (!in_array($column, $this->model::$filterableColumns))
                     throw new \RuntimeException("Поле $column не указано в доступных для фильтрации");
 
                 // Если существует кастомный метод, используем его
@@ -200,7 +200,7 @@ class Filter
             $methodName = Str::camel('sort_' . str_replace('.', '_', $column));
 
             // Проверяем, что по этой колонке можно фильтровать
-            if (!in_array($column, $this->model->sortableColumns) and !method_exists($this, $methodName))
+            if (!in_array($column, $this->model::$sortableColumns) and !method_exists($this, $methodName))
                 throw new \RuntimeException("Поле $column не указано в доступных для сортировки");
 
             // Если существует кастомный метод, используем его

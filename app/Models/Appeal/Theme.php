@@ -32,7 +32,7 @@ class Theme extends BaseModel
         });
     }
 
-    public array $sortableColumns = ['id', 'group.name', 'name'];
+    public static array $sortableColumns = ['id', 'group.name', 'name'];
 
     ### Связи
     ##################################################
