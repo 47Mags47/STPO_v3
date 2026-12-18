@@ -1,5 +1,5 @@
 <script>
-import { router }   from '@inertiajs/vue3';
+import { useResourceTableStore }    from '@storage';
 import Input        from '../../../../input/Input.vue';
 
 export default {
@@ -30,6 +30,7 @@ export default {
     data() {
         return {
             searchInputTimer: null,
+            resourceTableStore: useResourceTableStore(),
         }
     },
 
@@ -39,17 +40,26 @@ export default {
 
             this.searchInputTimer = setTimeout(
                 this.onSearchInput !== null
-                    ? () => this.onSearchInput(e)
+                    ? () => {
+                        this.onSearchInput(e)
+                    }
                     : () => {
-                        router.get(this.url,
+                        http.get(this.url,
                         {
-                            search: e.target.value
-                        },
-                        {
-                            preserveState: true,
-                            replace: true
-                        }
-                    )}, 1000
+                            requestId: this.id,
+                            params: {
+                                search: e.target.value,
+                                filters: {
+                                    ...this.resourceTableStore.getFilters(this.id)
+                                    // HACK sort
+                                }
+                            }
+                        }).then(function(response){
+                            this.resourceTableStore.setData(this.id, response.data.data)
+                            this.resourceTableStore.setMeta(this.id, response.data.meta)
+                            this.resourceTableStore.setLinks(this.id, response.data.links)
+                        }.bind(this))
+                    }, 1000
                 )
         },
     },

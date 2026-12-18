@@ -241,6 +241,8 @@ export default {
                 if (val === null)
                     return
 
+                // console.log(3, val, this.meta)
+
                 this.resourceTableStore.setData(this.id,  val)
                 this.resourceTableStore.setMeta(this.id,  this.meta)
                 this.resourceTableStore.setLinks(this.id, this.links)
@@ -313,7 +315,7 @@ export default {
         </template>
 
         <template v-if="table.meta.last_page > 1" #paginator-top>
-            <TablePaginator v-bind="table.meta" />
+            <TablePaginator v-bind="table.meta" :id />
         </template>
 
         <template #toolbar-right>
@@ -352,7 +354,9 @@ export default {
         </template>
 
         <template #tbody>
-            <LoadingOverlay :request-id="id"/>
+            <LoadingOverlay :is-full-size="false" :position="{
+                top: '5rem'
+            }" :request-id="id"/>
             <ResourceTableBody
                 :id
                 :url
@@ -376,7 +380,7 @@ export default {
 
         <!-- FOOTER -->
         <template v-if="table.meta.last_page > 1" #paginator-bottom>
-            <TablePaginator v-bind="table.meta" />
+            <TablePaginator v-bind="table.meta" :id />
         </template>
     </BaseTable>
 </template>

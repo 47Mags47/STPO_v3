@@ -109,9 +109,11 @@ export default {
         httpQuery(params = {}) {
             http
                 .get(this.url, {
-                    ...this.urlParams,
-                    ...params,
-                    requestId: `popup-table-${this.name}`
+                    requestId: `popup-table-${this.name}`,
+                    params: {
+                        ...this.urlParams,
+                        ...params,
+                    },
                 })
                 .then(function(response){
                     this.data = response.data.data
@@ -126,7 +128,7 @@ export default {
             })
         },
         paginateClickHandler(page) {
-            this.httpQuery()
+            this.httpQuery({ page: page })
         },
         rowClickHandler(e, row) {
             // Если клик по инпуту

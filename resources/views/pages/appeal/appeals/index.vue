@@ -95,9 +95,14 @@ export default {
                 labelKey: 'full_name',
                 header: 'Отправители',
                 placeholder: 'Отправитель: выбрано -',
-                url: route('appeal.senders.index'),
-                hasSearchInput: false,
+                // url: route('appeal.senders.index'),
+                url: route('appeal.appeals.index'),
+                hasSearchInput: true,
                 columns: [
+                    {
+                        id: 'id',
+                        dataIndex: 'id'
+                    },
                     {
                         title: 'Фамилия',
                         dataIndex: 'last_name',
@@ -110,7 +115,7 @@ export default {
                         title: 'Отчество',
                         dataIndex: 'middle_name',
                     }
-                ]
+                ],
             },
             {
                 type: 'multiSelectFilter',

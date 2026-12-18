@@ -1,5 +1,4 @@
 <script>
-import { router }           from '@inertiajs/vue3';
 import TablePaginatorLink   from './TablePaginatorLink.vue'
 import Input                from '../../../../input/Input.vue';
 
@@ -19,6 +18,14 @@ export default {
     },
 
     props: {
+        id: {
+            type: String,
+            default: () => `resource-table:${window.location.href}`
+        },
+        url: {
+            type: String,
+            default: () => window.location.href
+        },
         current_page: {
             type: Number,
             default: 1,
@@ -65,22 +72,7 @@ export default {
         }
     },
 
-    computed:{
-        getURL(){
-            return new URL(typeof location !== 'undefined' ? location.href : 'http://localhost');
-        },
-    },
-
     methods:{
-        generateLink(page){
-
-            let url = this.getURL;
-
-            url.searchParams.set("page", page)
-
-            return url.href
-        },
-
         inputHandler(event) {
             const page = event?.target?.value ?? '';
             this.inputText = page
@@ -103,14 +95,12 @@ export default {
                         this.inputText = 1
                     }
 
-                    router.get(
-                        this.generateLink(pageNumber),
-                        {},
-                        {
-                            preserveState: true,
-                            preserveScroll: true,
+                    http.get(this.url, {
+                        requestId: this.id,
+                        params: {
+                            page: pageNumber
                         }
-                    );
+                    })
                 }, 1000
             );
         },
@@ -130,9 +120,9 @@ export default {
 <template>
     <div class="paginate-container">
         <ul :class="['paginate-list-container', position]">
-            <TablePaginatorLink v-if="current_page > 3" :page="1" icoType="chevron-left"   :url="generateLink(1)"                />
-            <TablePaginatorLink v-if="current_page > 2" :page="current_page - 2"           :url="generateLink(current_page - 2)" />
-            <TablePaginatorLink v-if="current_page > 1" :page="current_page - 1"           :url="generateLink(current_page - 1)" />
+            <TablePaginatorLink v-if="current_page > 3" :page="1" icoType="chevron-left"                        :url :id />
+            <TablePaginatorLink v-if="current_page > 2" :page="current_page - 2"                                :url :id />
+            <TablePaginatorLink v-if="current_page > 1" :page="current_page - 1"                                :url :id />
 
             <Input
                 type="number"
@@ -146,9 +136,9 @@ export default {
                 :on-input="inputHandler"
             />
 
-            <TablePaginatorLink v-if="current_page < last_page"     :page="current_page + 1" :url="generateLink(current_page + 1)" />
-            <TablePaginatorLink v-if="current_page < last_page - 1" :page="current_page + 2" :url="generateLink(current_page + 2)" />
-            <TablePaginatorLink v-if="current_page < last_page - 2" :page="last_page" icoType="chevron-right"  :url="generateLink(last_page)"        />
+            <TablePaginatorLink v-if="current_page < last_page"     :page="current_page + 1"                    :url :id />
+            <TablePaginatorLink v-if="current_page < last_page - 1" :page="current_page + 2"                    :url :id />
+            <TablePaginatorLink v-if="current_page < last_page - 2" :page="last_page" icoType="chevron-right"   :url :id />
         </ul>
     </div>
 </template>

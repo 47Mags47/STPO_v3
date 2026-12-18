@@ -23,7 +23,7 @@ export default {
         },
         url: {
             type: String,
-            default: window.location.pathname
+            default: () => window.location.pathname
         },
     },
 
@@ -99,6 +99,7 @@ export default {
             this.httpQuery({
                 filters: {
                     ...this.localFilters
+                    // HACK SEARCH SORT
                 }
             })
         },
@@ -106,7 +107,7 @@ export default {
         resetFiltersHandler() {
             this.localFilters = {}
             this.resourceTableStore.setFilters(this.id, {})
-            this.httpQuery()
+            this.httpQuery()// HACK Clear all
         },
 
         clearHandler(event, filter) {
@@ -117,10 +118,10 @@ export default {
         httpQuery(params = {}) {
             http
                 .get(this.url, {
-                    params: {
-                        ...params
-                    },
                     requestId: this.id,
+                    params: {
+                        ...params,
+                    },
                 })
                 .then(function(response){
                     this.resourceTableStore.setData(this.id, response.data.data)
