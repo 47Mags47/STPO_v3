@@ -74,12 +74,21 @@ abstract class BaseModel extends Model
             if (!class_exists($resourceClass))
                 throw new \RuntimeException("Класс ресурса $resourceClass не найден");
 
-            return $resourceClass::collection($queryResult);
+            $collection = $resourceClass::collection($queryResult);
+        } else {
+            $collection = self::getGuessNames('resource')
+                ? self::getGuessNames('resource')::collection($queryResult)
+                : $queryResult->toResourceCollection();
         }
 
-        return self::getGuessNames('resource')
-            ? self::getGuessNames('resource')::collection($queryResult)
-            : $queryResult->toResourceCollection();
+        // Добавляю meta
+        return $collection->additional([
+            'meta' => [
+                'sort'    => $sort,
+                'filters' => $filters,
+                'search'  => $search,
+            ],
+        ]);
     }
 
     public static function scopeSearch(Builder $builder, string $search): Builder
