@@ -1,6 +1,6 @@
 <script>
 import BaseTable from '../../BaseTable.vue';
-import ResourceTableHead from '../ResourceTable/components/ResourceTableHead.vue';
+import ResourceTableHead from './components/ResourceTableHead.vue';
 
 export default {
     components: {
@@ -10,6 +10,11 @@ export default {
     },
 
     props: {
+        // DEFAULT
+        id: {
+            type: String,
+            default: () => `resource-table:${window.location.href}`
+        },
         data: {
             type: Array,
             default: () => ([])
@@ -42,7 +47,6 @@ export default {
                 handler: () => { }
             })
         },
-
         showButton: {
             type: Object,
             default: () => ({
@@ -51,7 +55,6 @@ export default {
                 handler: () => { }
             })
         },
-
         editButton: {
             type: Object,
             default: () => ({
@@ -60,7 +63,6 @@ export default {
                 handler: () => { }
             })
         },
-
         deleteButton: {
             type: Object,
             default: () => ({
@@ -77,6 +79,7 @@ export default {
     <BaseTable v-bind="$attrs" class="resource-table">
         <template v-if="data.length > 0" #thead>
             <ResourceTableHead
+                :id
                 :columns
                 :rowLinks
                 :showButton

@@ -1,1 +1,2 @@
-export { useResourceTableStore } from './resourceTable'
+export { useResourceTableStore }    from './resourceTable'
+export { useNewResourceTableStore } from './newResourceTable'
