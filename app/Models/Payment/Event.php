@@ -38,8 +38,18 @@ class Event extends BaseModel
         return $this->belongsTo(Payment::class, 'payment_id');
     }
 
+    public function paymentFiles(): HasMany
+    {
+        return $this->hasMany(PaymentFile::class, 'event_id');
+    }
+
     public function bankReports(): HasMany
     {
         return $this->hasMany(BankReport::class, 'event_id');
+    }
+
+    public function bankReportArchives(): HasMany
+    {
+        return $this->hasMany(BankReportArchive::class, 'event_id');
     }
 }

@@ -77,7 +77,7 @@ class BankReportWriter extends FileWriter
             ? $this->recipientChunks->chunk($this->delimiter)
             : collect([$this->recipientChunks]);
 
-        $this->data = [
+        $this->data = array_merge($this->data, [
             'bank'          => $this->bank,
             'contract'      => $this->contract,
             'event'         => $this->event,
@@ -85,7 +85,7 @@ class BankReportWriter extends FileWriter
             'payment'       => $this->payment,
             'law'           => $this->law,
             'config'        => $this->config,
-        ];
+        ]);
     }
 
     public function getFileNPP(): int
@@ -120,8 +120,8 @@ class BankReportWriter extends FileWriter
             $this->writeFileContent($file, $data);
         }
 
-        // // HACK прописать в job генерацию файла. по завершению пихать в архив
-        // // HACK добавить удаление временных файлов после операции
+        // HACK прописать в job генерацию файла. по завершению пихать в архив
+        // HACK добавить удаление временных файлов после операции
 
         foreach ($this->files as $file) {
             $zip->addFile($file->fullPath, $file->origin_name);

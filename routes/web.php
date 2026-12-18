@@ -133,7 +133,7 @@ Route::middleware(['auth'])->group(function () {
             Route::resource('/payment-files',                               App\Http\Controllers\Payment\PaymentFileController::class)->only(['index', 'create', 'store', 'destroy']);
             Route::resource('/payment-files/{paymentFile}/recipients',      App\Http\Controllers\Payment\RecipientController::class)->only(['index']);
             Route::resource('/events/{event}/bank-reports',                 App\Http\Controllers\Payment\BankReportController::class)->only(['index', 'create', 'store', 'destroy']);
-            Route::post('/bank-reports/{bankReport}/reform',                [App\Http\Controllers\Payment\BankReportController::class, 'reform'])->name('bank-reports.reform');
+            Route::resource('/events/{event}/bank-report-archives',         App\Http\Controllers\Payment\BankReportArchiveController::class)->only(['store']);
         });
 
         // VETERAN

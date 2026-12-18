@@ -3,12 +3,13 @@
 namespace App\Jobs\Payment;
 
 use App\Models\Payment\BankReport;
+use Illuminate\Bus\Batchable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 
 class WriteBankReportJob implements ShouldQueue
 {
-    use Queueable;
+    use Queueable, Batchable;
 
     public function __construct(public BankReport $bankReport) {
         $this->onQueue('Payment');

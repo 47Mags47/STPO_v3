@@ -1,6 +1,7 @@
 <script>
 import { FileResourceTable } from "@components";
 import { router, usePage } from "@inertiajs/vue3";
+import { route } from "ziggy-js";
 
 export default {
     components: {
@@ -14,20 +15,16 @@ export default {
         downloadButtonClickHandler(bankRaport) {
             window.location.href = route('files.download', { 'file': bankRaport.file.id})
         },
-        reformButtonClickHandler(bankReport) {
-            const confirmed = window.confirm(
-                'Переформировать отчёт? Текущий отчёт будет удалён, после чего будет сформирован новый.'
-            )
+        goToArchives(){
+            // router.visit(route('payment.bank-report-archives.index', {
+            //     event: this.event.id,
+            // }))
 
-            if (!confirmed)
+
+            if (!window.confirm('Вы действительно хотите переформировать все отчёты и сформировать архив? Текущие отчёты будут удалены.'))
                 return
 
-            router.post(route('payment.bank-reports.reform', {
-                bankReport: bankReport.id,
-            }))
-        },
-        downloadAchive(){
-
+            router.post(route('payment.bank-report-archives.store', { event: this.event.id }))
         }
     }
 }
@@ -56,16 +53,11 @@ export default {
                 ico: 'download',
                 onClick: downloadButtonClickHandler
             },
-            {
-                ico: 'arrow-rotate-left',
-                onClick: reformButtonClickHandler,
-                isVisible: (bankReport) => bankReport.file.status.code !== 'creating'
-            }
         ]"
         :actions="[
             {
-                ico: 'file-arhive',
-                onClick: downloadAchive
+                ico: 'file-zipper',
+                onClick: goToArchives
             }
         ]"
     />
