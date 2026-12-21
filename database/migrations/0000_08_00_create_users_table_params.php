@@ -22,6 +22,7 @@ return new class extends Migration
                 ->cascadeOnDelete()
                 ->cascadeOnUpdate();
 
+            $table->boolean('is_http');
             $table->json('filters')->nullable();
             $table->json('sort')->nullable();
 

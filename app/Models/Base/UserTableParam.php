@@ -15,6 +15,7 @@ class UserTableParam extends BaseModel
     protected $fillable = [
         'model',
         'user_id',
+        'is_http',
         'filters',
         'sort',
         'page'
@@ -32,6 +33,7 @@ class UserTableParam extends BaseModel
         return self::firstOrCreate([
             'user_id' => user()->id,
             'model' => $modelClass,
+            'is_http' => request()->ajax() and !request()->inertia()
         ], [
             'sort' => null,
             'filters' => null,
@@ -48,6 +50,7 @@ class UserTableParam extends BaseModel
         self::query()
             ->where('user_id', user()->id)
             ->where('model', $modelClass)
+            ->where('is_http', request()->ajax() and !request()->inertia())
             ->update([
                 'sort' => $sort,
                 'filters' => $filters,
