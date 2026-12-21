@@ -1,5 +1,5 @@
 <script>
-import ResourceTable from '../../../components/table/types/new_ResourceTable/ResourceTable.vue';
+import { Table } from '@components';
 import { usePage } from '@inertiajs/vue3';
 
 export default {
@@ -13,7 +13,8 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
+    <Table
+        type="main"
         header="Банки"
         :createButton="{ visible: true }"
         :deleteButton="{ visible: true }"
