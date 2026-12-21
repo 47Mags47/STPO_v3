@@ -207,5 +207,14 @@ class ModulSeeder extends Seeder
             'group_id'      => ModulGroup::byCode('veteran')->id,
         ]);
         $modul->permissions()->attach(Permission::byCode('veteran_worker'));
+
+        ### DECEAUSED
+        ##################################################
+        $modul = Modul::firstOrCreate([
+            'in_production' => true,
+            'name'          => 'Распоряжения',
+            'route_name'    => 'buh.deceased.reports.index',
+            'group_id'      => ModulGroup::byCode('deceased')->id,
+        ]);
     }
 }

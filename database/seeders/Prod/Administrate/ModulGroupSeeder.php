@@ -17,5 +17,6 @@ class ModulGroupSeeder extends Seeder
         ModulGroup::firstOrCreate(['code' => 'payments',       'name' => 'Выплаты']);
         ModulGroup::firstOrCreate(['code' => 'appeals',        'name' => 'Обращения']);
         ModulGroup::firstOrCreate(['code' => 'veteran',        'name' => 'Ветеран труда']);
+        ModulGroup::firstOrCreate(['code' => 'deceased',       'name' => 'Выплаты раненым']);
     }
 }
