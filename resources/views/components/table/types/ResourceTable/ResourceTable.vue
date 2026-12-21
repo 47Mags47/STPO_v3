@@ -202,6 +202,10 @@ export default {
                         params,
                     })
                     .then(function(response){
+                        this.localTable.data = [...response.data.data]
+                        this.localTable.meta = {...response.data.meta}
+                        this.localTable.links = {...response.data.links}
+
                         onResponse(response)
                     }.bind(this))
                 :   router.reload({
@@ -280,14 +284,14 @@ export default {
             http
                 .get(this.url)
                 .then(function(response){
-                    this.localTable.data = [...response.data.data]
-                    this.localTable.meta = {...response.data.meta}
+                    this.localTable.data  = [...response.data.data]
+                    this.localTable.meta  = {...response.data.meta}
                     this.localTable.links = {...response.data.links}
                 }.bind(this))
         }
         else {
-            this.localTable.data = [...this.data]
-            this.localTable.meta = {...this.meta}
+            this.localTable.data  = [...this.data]
+            this.localTable.meta  = {...this.meta}
             this.localTable.links = {...this.links}
         }
     },

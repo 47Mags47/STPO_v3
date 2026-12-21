@@ -120,9 +120,7 @@ export default {
                 : this.localFiltersValues
 
             this.query({
-                filters: {
-                    ...filters
-                },
+                filters,
                 page: 1,
             })
         },
@@ -136,13 +134,19 @@ export default {
         },
 
         clearHandler(event, filter) {
-            this.localFiltersValues[filter.name] = null
+            delete this.localFiltersValues[filter.name]
         },
     },
 
-    created() {
-        this.localFiltersValues = structuredClone(toRaw(this.filtersValues))
-    }
+    watch: {
+        filtersValues: {
+            deep: true,
+            immediate: true,
+            handler(val) {
+                this.localFiltersValues = structuredClone(toRaw(this.filtersValues))
+            }
+        }
+    },
 };
 </script>
 

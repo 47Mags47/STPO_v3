@@ -78,9 +78,7 @@ export default {
         header="Обращения"
         :hasCreateButton="true"
         :hasSearchInput="true"
-        :data="appealList"
-        :meta="appeals.meta"
-        :links="appeals.links"
+        :url="route('appeal.appeals.index')"
         :filters="[
             {
                 type: 'dateFilter',

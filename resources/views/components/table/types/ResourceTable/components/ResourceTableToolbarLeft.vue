@@ -1,5 +1,4 @@
 <script>
-import { router }   from '@inertiajs/vue3';
 import Input        from '../../../../input/Input.vue';
 
 export default {
