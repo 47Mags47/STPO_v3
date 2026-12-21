@@ -210,12 +210,9 @@ export default {
             let value = null
 
             if (this.isRange) {
-                value = this.selectedDateFrom !== null ? {
-                    from: this.getFormatted(this.selectedDateFrom),
-                    to: this.getFormatted(this.selectedDateTo)
-                } : {
-                    from: this.getFormatted(this.value?.from),
-                    to: this.getFormatted(this.value?.to)
+                value = {
+                    from:   this.getFormatted(this.selectedDateFrom),
+                    to:     this.getFormatted(this.selectedDateTo)
                 }
             }
 

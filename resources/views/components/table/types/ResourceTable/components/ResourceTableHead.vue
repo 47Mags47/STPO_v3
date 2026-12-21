@@ -1,5 +1,5 @@
 <script>
-import { useResourceTableStore }    from '@storage';
+import { router }                   from '@inertiajs/vue3';
 import TableRow                     from '../../components/TableRow.vue';
 import TableTh                      from '../../components/TableTh.vue';
 import Ico                          from '../../../../other/Ico.vue';
@@ -14,47 +14,66 @@ export default {
     props: {
         id: {
             type: String,
-            default: `resource-table:${window.location.pathname}`
+            default: () => window.location.pathname
         },
         tableHeadValues: {
             type: Array,
             default: () => []
-        }
+        },
+        sort: {
+            type: Object,
+            default: () => ({})
+        },
+        url: {
+            type: String,
+            default: () => window.location.pathname
+        },
     },
 
     data() {
         return {
-            currentSort: {},
-            resourceTableStore: useResourceTableStore(),
+            localSort: {}
         }
     },
 
     methods: {
         sortClickHandler(name) {
             if (!name)
-                return;
+                return
 
-            const direction = this.currentSort[name] === 'asc'
+            const direction = this.localSort[name] === 'asc'
                 ? 'desc'
                 : 'asc'
 
-            this.currentSort[name] = direction
+            this.localSort[name] = direction
 
-            http.get(window.location.pathname, {
-                    params: {
-                        sort: {
-                            [name]: direction
+            this.isHttp
+                ?   http.get(this.url, {
+                        requestId: this.id,
+                        params: {
+                            sort: {
+                                ...this.localSort
+                            },
                         },
-                    },
-                    requestId: this.id
-                })
-                .then(function(response){
-                    this.resourceTableStore.setData(this.id, response.data.data)
-                    this.resourceTableStore.setMeta(this.id, response.data.meta)
-                    this.resourceTableStore.setLinks(this.id, response.data.links)
-                }.bind(this))
+                    }.bind(this))
+                :   router.reload({
+                        data: {
+                            sort: {
+                                ...this.localSort
+                            }
+                        }
+                    })
         },
     },
+
+    watch: {
+        sort: {
+            deep: true,
+            handler(val) {
+                this.localSort = {...val}
+            }
+        }
+    }
 }
 </script>
 
@@ -86,7 +105,7 @@ export default {
                         v-if="thValue.hasSort"
                         type="triangle"
                         fill
-                        :class="this.currentSort[thValue.sortName] === 'asc' ? '' : 'rotate-180'"
+                        :class="this.localSort[thValue.sortName] === 'asc' ? '' : 'rotate-180'"
                     />
                 </div>
             </div>

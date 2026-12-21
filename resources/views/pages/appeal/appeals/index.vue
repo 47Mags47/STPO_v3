@@ -75,12 +75,12 @@ export default {
 <template>
     <Table
         type="main"
-        id="appeals-table-1"
         header="Обращения"
         :hasCreateButton="true"
         :hasSearchInput="true"
         :data="appealList"
         :meta="appeals.meta"
+        :links="appeals.links"
         :filters="[
             {
                 type: 'dateFilter',
@@ -96,7 +96,7 @@ export default {
                 header: 'Отправители',
                 placeholder: 'Отправитель: выбрано -',
                 url: route('appeal.senders.index'),
-                hasSearchInput: false,
+                hasSearchInput: true,
                 columns: [
                     {
                         title: 'Фамилия',
@@ -109,8 +109,8 @@ export default {
                     {
                         title: 'Отчество',
                         dataIndex: 'middle_name',
-                    }
-                ]
+                    },
+                ],
             },
             {
                 type: 'multiSelectFilter',

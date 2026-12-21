@@ -22,7 +22,7 @@ class Template extends FileModel
     public static string|null $storage_file_disk = 'templates';
     public static string|null $storage_file_path = 'payment';
 
-    public array $searchColumns = [
+    public static array $searcheableColumns = [
         'description',
         'writer'
     ];

@@ -1,7 +1,6 @@
 <script>
 import { defineAsyncComponent }     from 'vue';
 import { router }                   from '@inertiajs/vue3';
-import { useResourceTableStore }    from '@storage';
 import BaseTable                    from '../../BaseTable.vue';
 import ResourceTableToolbarLeft     from './components/ResourceTableToolbarLeft.vue';
 import ResourceTableToolbarRight    from './components/ResourceTableToolbarRight.vue';
@@ -12,6 +11,11 @@ import LoadingOverlay               from '../../../other/LoadingOverlay.vue';
 
 export default {
     inheritAttrs: false,
+    provide() {
+        return {
+            query:      this.query,
+        }
+    },
     components: {
         BaseTable,
         ResourceTableToolbarLeft,
@@ -28,7 +32,7 @@ export default {
         // DEFAULT
         id: {
             type: String,
-            default: () => `resource-table:${window.location.href}`
+            default: () => window.location.href
         },
         url: {
             type: String,
@@ -158,7 +162,11 @@ export default {
 
     data() {
         return {
-            resourceTableStore: useResourceTableStore(),
+            localTable: {
+                data: [],
+                meta: {},
+                links: {}
+            }
         }
     },
 
@@ -186,6 +194,26 @@ export default {
                 Echo.leave(channel.name);
             });
         },
+
+        query(params = {}, onResponse = () => {}) {
+            this.isHttp
+                ?   http.get(this.url, {
+                        requestId: this.id,
+                        params,
+                    })
+                    .then(function(response){
+                        this.localTable.data = [...response.data.data]
+                        this.localTable.meta = {...response.data.meta}
+                        this.localTable.links = {...response.data.links}
+
+                        onResponse(response)
+                    }.bind(this))
+                :   router.reload({
+                        data: {
+                            ...params
+                        }
+                    })
+        }
     },
 
     computed: {
@@ -200,11 +228,9 @@ export default {
         tableHeadValues() {
             let headValues = []
 
-            const filters = this.resourceTableStore.getFilters(this.id)
-
             this.visibleColumns.forEach(col => {
                 headValues.push({
-                    hasFilter:  col.filterName && filters[col.filterName] ? true : false,
+                    hasFilter:  col.filterName && this.localTable.meta.filters?.[col.filterName],
                     hasSort:    col.hasSort ? true : false,
                     sortName:   col.hasSort ? col.sortName ?? col.dataIndex : null,
                     title:      col.title ?? '',
@@ -225,68 +251,48 @@ export default {
             return headValues
         },
 
-        table() {
-            return  {
-                data:  this.resourceTableStore.getData(this.id),
-                meta:  this.resourceTableStore.getMeta(this.id),
-                links: this.resourceTableStore.getLinks(this.id),
-            }
+        isHttp() {
+            return this.data === null
         }
     },
 
     watch: {
-        // Если data !== null, используем этот watch (следим за пропсом data компонента)
         data: {
+            deep: true,
             handler(val) {
-                if (val === null)
-                    return
-
-                this.resourceTableStore.setData(this.id,  val)
-                this.resourceTableStore.setMeta(this.id,  this.meta)
-                this.resourceTableStore.setLinks(this.id, this.links)
+                this.localTable.data = [...val]
             },
-            deep: true
         },
-
-        // Если data === null, используем этот watch (следим за пропсами inertia)
-        '$page.props': {
-            async handler() {
-                if (this.data !== null)
-                    return
-
-                const response = await http.get(this.url);
-
-                this.resourceTableStore.setData(this.id, response.data.data);
-                this.resourceTableStore.setMeta(this.id, response.data.meta);
-                this.resourceTableStore.setLinks(this.id, response.data.links);
+        meta: {
+            deep: true,
+            handler(val) {
+                this.localTable.meta = {...val}
+            },
+        },
+        links: {
+            deep: true,
+            handler(val) {
+                this.localTable.links = {...val}
             },
         },
     },
 
     created() {
-        this.resourceTableStore.create(this.id)
-
-        const hasFiltersInStorage = Object.keys(this.resourceTableStore.getFilters(this.id)).length > 0
-
-        if (hasFiltersInStorage)
-            return
-
-        // Если фильтров в хранилище нет,
         // Берём данные из запроса при props.data === null
         // Иначе берём из пропсов
-        if (this.data === null) {
+        if (this.isHttp) {
             http
                 .get(this.url)
                 .then(function(response){
-                    this.resourceTableStore.setData(this.id, response.data.data)
-                    this.resourceTableStore.setMeta(this.id, response.data.meta)
-                    this.resourceTableStore.setLinks(this.id, response.data.links)
+                    this.localTable.data  = [...response.data.data]
+                    this.localTable.meta  = {...response.data.meta}
+                    this.localTable.links = {...response.data.links}
                 }.bind(this))
         }
         else {
-            this.resourceTableStore.setData(this.id,  this.data)
-            this.resourceTableStore.setMeta(this.id,  this.meta)
-            this.resourceTableStore.setLinks(this.id, this.links)
+            this.localTable.data  = [...this.data]
+            this.localTable.meta  = {...this.meta}
+            this.localTable.links = {...this.links}
         }
     },
 
@@ -312,8 +318,8 @@ export default {
             />
         </template>
 
-        <template v-if="table.meta.last_page > 1" #paginator-top>
-            <TablePaginator v-bind="table.meta" />
+        <template v-if="localTable.meta.last_page > 1" #paginator-top>
+            <TablePaginator v-bind="localTable.meta" :id />
         </template>
 
         <template #toolbar-right>
@@ -329,6 +335,7 @@ export default {
             <ResourceTableFilters
                 :id
                 :filters
+                :filters-values="localTable.meta.filters"
                 :url
             />
         </template>
@@ -337,26 +344,30 @@ export default {
         <template #colgroup>
             <col v-for="column in visibleColumns"  :width="column.width ?? 'auto'"/>
 
-            <col v-if="hasDeleteButton  && table.data.length > 0" width="60px" />
-            <col v-if="hasShowButton    && table.data.length > 0" width="60px" />
-            <col v-if="hasEditButton    && table.data.length > 0" width="60px" />
+            <col v-if="hasDeleteButton  && localTable.data.length > 0" width="60px" />
+            <col v-if="hasShowButton    && localTable.data.length > 0" width="60px" />
+            <col v-if="hasEditButton    && localTable.data.length > 0" width="60px" />
 
             <col v-for="link in visibleRowLinks"   :width="link.width ?? '60px'"/>
         </template>
 
-        <template v-if="table.data.length > 0" #thead>
+        <template v-if="localTable.data.length > 0" #thead>
             <ResourceTableHead
                 :id
                 :table-head-values
+                :sort="localTable.meta.sort"
+                :url
             />
         </template>
 
         <template #tbody>
-            <LoadingOverlay :request-id="id"/>
+            <LoadingOverlay :is-full-size="false" :position="{
+                top: '5rem'
+            }" :request-id="id"/>
             <ResourceTableBody
                 :id
                 :url
-                :data="table.data"
+                :data="localTable.data"
                 :columns="visibleColumns"
                 :row-links="visibleRowLinks"
                 :row-classes
@@ -375,8 +386,8 @@ export default {
         </template>
 
         <!-- FOOTER -->
-        <template v-if="table.meta.last_page > 1" #paginator-bottom>
-            <TablePaginator v-bind="table.meta" />
+        <template v-if="localTable.meta.last_page > 1" #paginator-bottom>
+            <TablePaginator v-bind="localTable.meta" :id />
         </template>
     </BaseTable>
 </template>

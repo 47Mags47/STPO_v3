@@ -1,13 +1,17 @@
 <script>
-import { Link, router } from '@inertiajs/vue3';
-import Ico              from '../../../../other/Ico.vue';
-import Button           from '../../../../button/Button.vue';
+import { Link, router }             from '@inertiajs/vue3';
+import Ico                          from '../../../../other/Ico.vue';
+import Button                       from '../../../../button/Button.vue';
 
 export default {
     inject: {
         onPaginate: {
-            type: Function,
+            type:    Function,
             default: null
+        },
+        query: {
+            type:    Function,
+            default: () => {}
         }
     },
 
@@ -18,6 +22,10 @@ export default {
     },
 
     props: {
+        id: {
+            type: String,
+            default: () => window.location.href
+        },
         url: {
             type: String,
             default: () => typeof location !== 'undefined' ? location.href : ''
@@ -38,8 +46,11 @@ export default {
 
     methods: {
         linkClickHandler(){
-            if (this.onPaginate === null)
-                router.get(this.url, {}, { preserveState: true, replace: true })
+            if (this.onPaginate === null) {
+                this.query({
+                    page: this.page,
+                })
+            }
             else
                 this.onPaginate(this.page)
         }

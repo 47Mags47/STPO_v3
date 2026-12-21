@@ -3,6 +3,7 @@
 namespace App\Classes;
 
 use App\Classes\Filter;
+use App\Models\Base\UserTableParam;
 use App\Traits\ModelMethods;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -14,15 +15,18 @@ abstract class BaseModel extends Model
 {
     use ModelMethods;
 
-    public array $searchColumns = [
+    public static array $searcheableColumns = [
         'code',
         'name',
         'number'
     ];
 
-    public array $filterableColumns = [];
-    public array $filterOperators = [];
-    public array $sortableColumns = ['id', 'created_at', 'updated_at'];
+    public static array $filters = [];
+    public static array $filterableColumns = [];
+    public static array $filterOperators = [];
+
+    public static array $sort = ['id' => 'desc'];
+    public static array $sortableColumns = ['id', 'created_at', 'updated_at'];
 
     ### SCOPES
     ##################################################
@@ -41,32 +45,47 @@ abstract class BaseModel extends Model
         Builder $query,
         null|string|array $sort = ['id' => 'desc'],
         ?string $search = null,
-        ?array $filters = null,
+        ?array $filters = [],
+        ?bool $useStash = true,
         ?bool $withTrashed = false,
+        ?int $page = 1,
         ?int $paginate = 25,
         ?string $resourceClass = null
     ): ResourceCollection {
         if ($withTrashed)
             $query = $query->withTrashed();
 
+        $stash = UserTableParam::getParams(static::class);
+
         // search
-        $search = request()->input('search') ?? $search;
+        $search = request()->input('search', $search);
+
         if ($search !== null)
-            $query = $query->search(request()->input('search'));
+            $query = $query->search($search);
 
         // filter
-        $filters = request()->input('filters') ?? $filters;
+        $filters = request()->input('filters', $useStash ? $stash->filters : $filters);
+
+        if($filters === null)
+            $filters = self::$filters;
+
         if ($filters !== null)
-            $query = $query->filter(request()->input('filters'));
+            $query = $query->filter($filters);
 
         // sort
-        $sort = request()->input('sort') ?? $sort;
+        $sort = request()->input('sort', $useStash ? $stash->sort : $sort);
+
+        if($sort === null)
+            $sort = self::$sort;
+
         if ($sort !== null)
             $query = $query->sort($sort);
 
-        // paginate
+        // paginate or get
+        $page = request()->input('page', $useStash ? $stash->page : $page);
+
         $queryResult = $paginate !== null
-            ? $query->paginate($paginate)
+            ? $query->paginate($paginate, page: $page)
             : $query->get();
 
         // resource
@@ -74,12 +93,26 @@ abstract class BaseModel extends Model
             if (!class_exists($resourceClass))
                 throw new \RuntimeException("Класс ресурса $resourceClass не найден");
 
-            return $resourceClass::collection($queryResult);
+            $resourcecollection = $resourceClass::collection($queryResult);
+        } else {
+            $resourcecollection = self::getGuessNames('resource')
+                ? self::getGuessNames('resource')::collection($queryResult)
+                : $queryResult->toResourceCollection();
         }
 
-        return self::getGuessNames('resource')
-            ? self::getGuessNames('resource')::collection($queryResult)
-            : $queryResult->toResourceCollection();
+        // сохраняю параметры в БД
+        UserTableParam::setParams(static::class, $sort, $filters, $page);
+
+        // Добавляю meta
+        $resourcecollection->additional([
+            'meta' => [
+                'sort'    => $sort,
+                'filters' => $filters,
+            ],
+        ]);
+
+        // Возвращаю ресурс
+        return $resourcecollection;
     }
 
     public static function scopeSearch(Builder $builder, string $search): Builder

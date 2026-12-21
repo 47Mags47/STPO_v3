@@ -1,11 +1,14 @@
 <script>
-import { useResourceTableStore }    from '@storage';
 import { DateTime }                 from 'luxon';
+import { toRaw }                    from 'vue';
 import Input                        from '../../../../input/Input.vue';
 import Ico                          from '../../../../other/Ico.vue';
 import Button                       from '../../../../button/Button.vue';
 
 export default {
+    // Объявлены в ResourceTable
+    inject: ['query'],
+
     components: {
         Button,
         Input,
@@ -15,43 +18,46 @@ export default {
         // DEFAULT
         id: {
             type: String,
-            default: `resource-table:${window.location.pathname}`
+            default: () => window.location.pathname
         },
         filters: {
             type: Array,
             default: () => []
         },
+        filtersValues: {
+            type: Object,
+            default: () => ({})
+        },
         url: {
             type: String,
-            default: window.location.pathname
+            default: () => window.location.pathname
         },
     },
 
     data() {
         return {
-            resourceTableStore: useResourceTableStore(),
-            localFilters: {}
+            localFiltersValues: {},
+            isOpen: false
         }
     },
 
     methods: {
         preparePropsFromFilter(filter) {
             const { type, label, ...rest } = filter
-            const storeFilterValue = this.resourceTableStore.getFilters(this.id)[filter.name] ?? null
-            const localFilterValue = this.localFilters[filter.name] ?? null
+            const filterValue = this.filtersValues[filter.name] ?? null
 
-            rest.value = storeFilterValue ?? localFilterValue ?? rest.value ?? null
+            rest.value = filterValue ?? rest.value ?? null
 
             return rest;
         },
 
         // HANDLERS
         openFiltersHandler() {
-            this.resourceTableStore.toggleFiltersVisible(this.id)
+            this.isOpen = !this.isOpen
         },
 
         changeHandler(filter, value) {
-            const filters = {...this.localFilters};
+            const filters = {...this.localFiltersValues};
 
             switch (filter.type) {
                 case 'multiSelectFilter':
@@ -91,48 +97,56 @@ export default {
                     filters[filter.name] = value;
             }
 
-            this.localFilters = {...filters}
+            this.localFiltersValues = {...filters}
         },
 
         applyFiltersHandler() {
-            this.resourceTableStore.setFilters(this.id, {...this.localFilters})
-            this.httpQuery({
-                filters: {
-                    ...this.localFilters
+            const isEmpty = value => {
+                if (value == null || value === '') return true;
+
+                if (Array.isArray(value)) {
+                    return value.length === 0 || value.every(isEmpty);
                 }
+
+                if (typeof value === 'object') {
+                    return Object.values(value).every(isEmpty);
+                }
+
+                return false;
+            };
+
+            const filters = Object.values(this.localFiltersValues).every(isEmpty)
+                ? null
+                : this.localFiltersValues
+
+            this.query({
+                filters,
+                page: 1,
             })
         },
 
         resetFiltersHandler() {
-            this.localFilters = {}
-            this.resourceTableStore.setFilters(this.id, {})
-            this.httpQuery()
+            this.localFiltersValues = {}
+            this.query({
+                filters: null,
+                page: 1,
+            })
         },
 
         clearHandler(event, filter) {
-            delete this.localFilters[filter.name]
+            delete this.localFiltersValues[filter.name]
         },
-
-        // MATH
-        httpQuery(params = {}) {
-            http
-                .get(this.url, {
-                    params: {
-                        ...params
-                    },
-                    requestId: this.id,
-                })
-                .then(function(response){
-                    this.resourceTableStore.setData(this.id, response.data.data)
-                    this.resourceTableStore.setMeta(this.id, response.data.meta)
-                    this.resourceTableStore.setLinks(this.id, response.data.links)
-                }.bind(this))
-        }
     },
 
-    created() {
-        this.localFilters = {...this.resourceTableStore.getFilters(this.id)}
-    }
+    watch: {
+        filtersValues: {
+            deep: true,
+            immediate: true,
+            handler(val) {
+                this.localFiltersValues = structuredClone(toRaw(this.filtersValues))
+            }
+        }
+    },
 };
 </script>
 
@@ -140,9 +154,9 @@ export default {
     <div class="table-filters-wrapper">
         <div
             class="table-filters-collapse"
-            :class="{ 'opened': resourceTableStore.isFiltersOpen(id) }"
+            :class="{ 'opened': isOpen }"
         >
-            <div class="table-filters" :class="{ 'opened': resourceTableStore.isFiltersOpen(id) }">
+            <div class="table-filters" :class="{ 'opened': isOpen }">
                 <div class="min-w-[calc(100%/5-12px)] max-w-[calc(100%/5-12px)] flex-1" v-for="filter in filters">
                     <Input
                         :type="filter.type"
@@ -155,14 +169,14 @@ export default {
             </div>
         </div>
         <div class="filter-btns">
-            <Button type="main" @click="resetFiltersHandler" class="filter-btn"  :class="{ filterShow: resourceTableStore.isFiltersOpen(id) }">
+            <Button type="main" @click="resetFiltersHandler" class="filter-btn"  :class="{ filterShow: isOpen }">
                 Сбросить
             </Button>
-            <Button type="main" class="filter-btn" ref="filtersBtnApply" @click="applyFiltersHandler" :class="{ filterShow: resourceTableStore.isFiltersOpen(id) }">
+            <Button type="main" class="filter-btn" ref="filtersBtnApply" @click="applyFiltersHandler" :class="{ filterShow: isOpen }">
                 Применить
             </Button>
             <Button type="main" class="filter-showbtn"
-            :class="{ active: resourceTableStore.isFiltersOpen(id) }"
+            :class="{ active: isOpen }"
             @click="openFiltersHandler">
                 <span> фильтры </span>
                 <div class="filter-btn-item-icon">

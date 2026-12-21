@@ -29,7 +29,7 @@ class PaymentFile extends FileModel
         'amount' => 'float',
     ];
 
-    public array $filterableColumns = [
+    public static array $filterableColumns = [
         'event_id'
     ];
 

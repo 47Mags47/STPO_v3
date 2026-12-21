@@ -25,7 +25,7 @@ class Date extends BaseModel
         'is_active' => 'boolean',
     ];
 
-    public array $sortableColumns = ['in_date'];
+    public static array $sortableColumns = ['in_date'];
 
     ### Методы
     ##################################################

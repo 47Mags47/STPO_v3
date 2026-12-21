@@ -1,8 +1,9 @@
 <script>
-import { router }   from '@inertiajs/vue3';
 import Input        from '../../../../input/Input.vue';
 
 export default {
+    inject: ['query'],
+
     components: {
         Input
     },
@@ -39,18 +40,15 @@ export default {
 
             this.searchInputTimer = setTimeout(
                 this.onSearchInput !== null
-                    ? () => this.onSearchInput(e)
+                    ? () => {
+                        this.onSearchInput(e)
+                    }
                     : () => {
-                        router.get(this.url,
-                        {
-                            search: e.target.value
-                        },
-                        {
-                            preserveState: true,
-                            replace: true
-                        }
-                    )}, 1000
-                )
+                        this.query({
+                            search: e.target.value,
+                            page: 1,
+                        })
+                    }, 1000)
         },
     },
 

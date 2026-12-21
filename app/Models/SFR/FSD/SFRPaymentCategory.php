@@ -20,7 +20,7 @@ class SFRPaymentCategory extends BaseModel
         'name',
     ];
 
-    public array $sortableColumns = ['id', 'name'];
+    public static array $sortableColumns = ['id', 'name'];
 
     ### Связи
     ##################################################
