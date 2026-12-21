@@ -25,7 +25,7 @@ class Division extends BaseModel
         'name',
     ];
 
-    public static array $sortableColumns = ['name', 'city.name'];
+    public static array $sortableColumns = ['id', 'name', 'city.name'];
 
     ### Связи
     ##################################################

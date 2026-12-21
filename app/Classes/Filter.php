@@ -132,7 +132,7 @@ class Filter
             foreach ($filters as $column => $value) {
                 // Проверяем, что по этой колонке можно фильтровать
                 if (!in_array($column, $this->model::$filterableColumns))
-                    throw new \RuntimeException("Поле $column не указано в доступных для фильтрации");
+                    throw new \RuntimeException("Поле $column не указано в доступных для фильтрации в " . $this->builder->getModel()::class);
 
                 // Если существует кастомный метод, используем его
                 $methodName = Str::camel('filter_' . str_replace('.', '_', $column));
@@ -201,7 +201,7 @@ class Filter
 
             // Проверяем, что по этой колонке можно фильтровать
             if (!in_array($column, $this->model::$sortableColumns) and !method_exists($this, $methodName))
-                throw new \RuntimeException("Поле $column не указано в доступных для сортировки");
+                throw new \RuntimeException("Поле $column не указано в доступных для сортировки в " . $this->builder->getModel()::class);
 
             // Если существует кастомный метод, используем его
             if (method_exists($this, $methodName)) {
