@@ -11,22 +11,32 @@ use Illuminate\Database\Seeder;
 
 class PaymentFileSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        Event::get('id')->pluck('id')->each(function ($eventId) {
-            Bank::get('id')->pluck('id')->random(5)->each(function ($bankId) use ($eventId) {
-                Division::get('id')->pluck('id')->random(5)->each(function ($divisionId) use ($eventId, $bankId) {
-                    PaymentFile::factory()->create([
-                        'event_id' => $eventId,
-                        'bank_id' => $bankId,
-                        'division_id' => $divisionId,
-                        'file_id' => UploadFile::emptyFile()->file_id
-                    ]);
-                });
-            });
-        });
+        $event_ids      = Event::pluck('id')->random(5);
+        $bank_ids       = Bank::pluck('id');
+        $division_ids   = Division::pluck('id')->random(5);
+        $fileId         = UploadFile::emptyFile()->file_id;
+        $now            = now();
+
+        $chunk = [];
+
+        foreach ($event_ids as $event_id) {
+            foreach ($bank_ids as $bank_id) {
+                foreach ($division_ids as $division_id) {
+                    $chunk[] = array_merge(
+                        PaymentFile::factory()->make([
+                            'event_id'    => $event_id,
+                            'bank_id'     => $bank_id,
+                            'division_id' => $division_id,
+                            'file_id'     => $fileId,
+                        ])->attributesToArray(),
+                        ['created_at' => $now, 'updated_at' => $now]
+                    );
+                }
+            }
+        }
+
+        PaymentFile::insertOrIgnore($chunk);
     }
 }

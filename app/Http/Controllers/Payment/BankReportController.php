@@ -6,13 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Payment\BankReportStoreRequest;
 use App\Jobs\Payment\WriteBankReportJob;
 use App\Models\Administrate\Bank;
-use App\Models\Base\File;
+use App\Models\Base\Notification;
 use App\Models\Payment\BankReport;
 use App\Models\Payment\Event;
 use Inertia\Inertia;
 
 class BankReportController extends Controller
 {
+    // HACK Добавить авторизацию
+
     public function index(Event $event)
     {
         return Inertia::render('payment/bank-reports/index', [
@@ -32,13 +34,21 @@ class BankReportController extends Controller
     {
         $bank = Bank::findOrFail($request->validated('bank_id'));
 
-        $bankReport = File::createAndLinkToChild(BankReport::class, [
-            'bank_id' => $bank->id,
-            'event_id' => $event->id,
-            'origin_name' => $bank->name . '.zip',
-        ]);
+        $report = BankReport::create(
+            [
+                'bank_id'     => $bank->id,
+                'event_id'    => $event->id,
+                'origin_name' => $bank->name . '.zip',
+            ]
+        );
 
-        WriteBankReportJob::dispatch($bankReport);
+        $user = user();
+
+        WriteBankReportJob::withChain([
+            function () use ($report, $user) {
+                Notification::createFileDownload($report, $user);
+            }
+        ])->dispatch($report);
 
         return redirect()->route('payment.bank-reports.index', ['event' => $event->id])->with('success', 'Запущено формирование файла');
     }
@@ -48,5 +58,20 @@ class BankReportController extends Controller
         $bankReport->delete();
 
         return redirect()->route('payment.bank-reports.index', ['event' => $event])->with('success', 'Запись удалена');
+    }
+
+    public function reform(BankReport $bankReport)
+    {
+        $bank  = $bankReport->bank;
+        $event = $bankReport->event;
+
+        // Удаляем старый отчёт вместе с файлом
+        $bankReport->delete();
+
+        // Формируем новый отчёт для того же банка и события
+        $this->generateBankReport($event, $bank);
+
+        return redirect()->route('payment.bank-reports.index', ['event' => $event->id])
+            ->with('success', 'Запущено переформирование отчёта');
     }
 }

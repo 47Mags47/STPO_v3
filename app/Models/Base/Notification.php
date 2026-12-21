@@ -3,6 +3,7 @@
 namespace App\Models\Base;
 
 use App\Classes\BaseModel;
+use App\Classes\FileModel;
 use App\Events\Base\SendNotificationEvent;
 use App\Models\Base\NotificationType;
 use App\Models\Base\User;
@@ -46,7 +47,19 @@ class Notification extends BaseModel
 
     ### Методы
     ##################################################
-    //
+    public static function createFileDownload(FileModel $fileModel, ?User $recipient = null): self
+    {
+        return self::factory()->create([
+            'recipient_id' => $recipient ?? user()->id,
+            'type_id'      => NotificationType::byCode('file')->id,
+            'message'      => '',
+            'is_readed'    => false,
+            'context'      => [
+                'file_id'   => $fileModel->file->id,
+                'file_name' => $fileModel->file->origin_name,
+            ],
+        ]);
+    }
 
     ### Связи
     ##################################################

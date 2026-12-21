@@ -14,7 +14,12 @@ export default {
         downloadButtonClickHandler(bankRaport) {
             window.location.href = route('files.download', { 'file': bankRaport.file.id})
         },
+        goToArchives(){
+            if (!window.confirm('Вы действительно хотите переформировать все отчёты и сформировать архив? Текущие отчёты будут удалены.'))
+                return
 
+            router.post(route('payment.bank-report-archives.store', { event: this.event.id }))
+        }
     }
 }
 </script>
@@ -42,12 +47,12 @@ export default {
             {
                 ico: 'download',
                 onClick: downloadButtonClickHandler
-            }
+            },
         ]"
         :actions="[
             {
-                ico: 'landmark',
-                onClick: goToBankReports
+                ico: 'file-zipper',
+                onClick: goToArchives
             }
         ]"
     />

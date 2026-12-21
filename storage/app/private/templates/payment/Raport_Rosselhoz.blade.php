@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="windows-1251" ?>
+{!! $xml_prologue !!}
 <СчетаПК
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="Wages.xsd"

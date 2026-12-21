@@ -41,10 +41,18 @@ return new class extends Migration
         Schema::create('payment__payment_files', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('bank_id')->constrained(Bank::getTableName());
-            $table->foreignId('event_id')->constrained(Event::getTableName());
-            $table->foreignId('division_id')->constrained(Division::getTableName());
-            $table->foreignId('file_id')->constrained(File::getTableName())
+            $table->foreignId('bank_id')
+                ->constrained(Bank::getTableName());
+
+            $table->foreignId('event_id')
+                ->constrained(Event::getTableName())
+                ->cascadeOnDelete();
+
+            $table->foreignId('division_id')
+                ->constrained(Division::getTableName());
+
+            $table->foreignId('file_id')
+                ->constrained(File::getTableName())
                 ->cascadeOnDelete();
 
             $table->timestamps();
@@ -74,9 +82,15 @@ return new class extends Migration
         Schema::create('payment__bank_reports', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('bank_id')->constrained(Bank::getTableName());
-            $table->foreignId('event_id')->constrained(Event::getTableName());
-            $table->foreignId('file_id')->constrained(File::getTableName())
+            $table->foreignId('bank_id')
+                ->constrained(Bank::getTableName());
+
+            $table->foreignId('event_id')
+                ->constrained(Event::getTableName())
+                ->cascadeOnDelete();
+
+            $table->foreignId('file_id')
+                ->constrained(File::getTableName())
                 ->cascadeOnDelete();
 
             $table->timestamps();
@@ -96,10 +110,27 @@ return new class extends Migration
 
             $table->timestamps();
         });
+
+        Schema::create('payment__bank_report_archives', function (Blueprint $table) {
+            $table->id();
+
+            $table->foreignId('event_id')
+                ->constrained(Event::getTableName())
+                ->cascadeOnDelete();
+
+            // $table->foreignId('user_id')->constrained(User::getTableName());
+
+            $table->foreignId('file_id')
+                ->constrained(File::getTableName())
+                ->cascadeOnDelete();
+
+            $table->timestamps();
+        });
     }
 
     public function down(): void
     {
+        Schema::dropIfExists('payment__bank_report_archives');
         Schema::dropIfExists('payment__bank_report_files');
         Schema::dropIfExists('payment__bank_reports');
         Schema::dropIfExists('payment__recipients');
