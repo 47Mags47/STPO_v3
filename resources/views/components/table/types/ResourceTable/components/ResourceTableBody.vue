@@ -20,7 +20,7 @@ export default {
         // DEFAULT
         id: {
             type: String,
-            default: `resource-table:${window.location.pathname}`
+            default: () => window.location.pathname
         },
         data: {
             type: Array,

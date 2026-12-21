@@ -20,7 +20,7 @@ export default {
     props: {
         id: {
             type: String,
-            default: () => `resource-table:${window.location.href}`
+            default: () => window.location.href
         },
         url: {
             type: String,

@@ -80,6 +80,7 @@ export default {
         :hasSearchInput="true"
         :data="appealList"
         :meta="appeals.meta"
+        :links="appeals.links"
         :filters="[
             {
                 type: 'dateFilter',

@@ -2,7 +2,6 @@
 import { createApp, h } from "vue";
 
 // LIBS
-import { createPinia } from 'pinia'
 import { ZiggyVue } from "ziggy-js";
 import { createInertiaApp } from "@inertiajs/vue3";
 
@@ -17,7 +16,6 @@ import { MainLayout } from '@layouts';
 import LoadingOverlay from '../views/components/other/LoadingOverlay.vue';
 
 const pagesWithoutLayout = ['httpError/', 'NoEmail'];
-const pinia = createPinia()
 
 createInertiaApp({
     // Резолвинг страниц генерируется плагином @inertiajs/vite
@@ -54,7 +52,6 @@ createInertiaApp({
 
         app.use(plugin);
         app.use(ZiggyVue);
-        app.use(pinia);
         app.directive("outsideClick", derectives.outsideClick);
         app.directive("tooltip",      derectives.tooltip);
         app.mount(el);

@@ -1,14 +1,17 @@
 <script>
-import { useResourceTableStore }    from '@storage';
-import { Link }                     from '@inertiajs/vue3';
+import { Link, router }             from '@inertiajs/vue3';
 import Ico                          from '../../../../other/Ico.vue';
 import Button                       from '../../../../button/Button.vue';
 
 export default {
     inject: {
         onPaginate: {
-            type: Function,
+            type:    Function,
             default: null
+        },
+        query: {
+            type:    Function,
+            default: () => {}
         }
     },
 
@@ -21,7 +24,7 @@ export default {
     props: {
         id: {
             type: String,
-            default: () => `resource-table:${window.location.href}`
+            default: () => window.location.href
         },
         url: {
             type: String,
@@ -41,33 +44,15 @@ export default {
         },
     },
 
-    data() {
-        return {
-            resourceTableStore: useResourceTableStore(),
-        }
-    },
-
     methods: {
         linkClickHandler(){
             if (this.onPaginate === null) {
-                http.get(this.url, {
-                    requestId: this.id,
-                    params: {
-                        page: this.page,
-                        filters: {
-                            ...this.resourceTableStore.getFilters(this.id)
-                        }
-                    }
-                }).then(function(response){
-                    this.resourceTableStore.setData(this.id, response.data.data)
-                    this.resourceTableStore.setMeta(this.id, response.data.meta)
-                    this.resourceTableStore.setLinks(this.id, response.data.links)
-                }.bind(this))
+                this.query({
+                    page: this.page,
+                })
             }
             else
                 this.onPaginate(this.page)
-
-            // this.resourceTableStore.setPage(this.id, this.page)
         }
     }
 }

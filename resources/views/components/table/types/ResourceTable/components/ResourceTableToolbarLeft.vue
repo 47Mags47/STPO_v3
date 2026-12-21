@@ -1,8 +1,10 @@
 <script>
-import { useResourceTableStore }    from '@storage';
+import { router }   from '@inertiajs/vue3';
 import Input        from '../../../../input/Input.vue';
 
 export default {
+    inject: ['query'],
+
     components: {
         Input
     },
@@ -30,7 +32,6 @@ export default {
     data() {
         return {
             searchInputTimer: null,
-            resourceTableStore: useResourceTableStore(),
         }
     },
 
@@ -44,23 +45,11 @@ export default {
                         this.onSearchInput(e)
                     }
                     : () => {
-                        http.get(this.url,
-                        {
-                            requestId: this.id,
-                            params: {
-                                search: e.target.value,
-                                filters: {
-                                    ...this.resourceTableStore.getFilters(this.id)
-                                    // HACK sort
-                                }
-                            }
-                        }).then(function(response){
-                            this.resourceTableStore.setData(this.id, response.data.data)
-                            this.resourceTableStore.setMeta(this.id, response.data.meta)
-                            this.resourceTableStore.setLinks(this.id, response.data.links)
-                        }.bind(this))
-                    }, 1000
-                )
+                        this.query({
+                            search: e.target.value,
+                            page: 1,
+                        })
+                    }, 1000)
         },
     },
 
