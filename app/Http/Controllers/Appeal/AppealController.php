@@ -55,7 +55,7 @@ class AppealController extends Controller
     public function show(Appeal $appeal)
     {
         return Inertia::render('appeal/messages/index', [
-            'appeal' => $appeal->toResource(),
+            'appeal' => fn() => $appeal->toResource(),
             'messages' => Inertia::scroll(fn() => $appeal->chat->messages()->orderBy('created_at', 'desc')->paginate(15)->toResourceCollection())
         ]);
     }

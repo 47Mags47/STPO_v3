@@ -7,7 +7,6 @@ use App\Http\Requests\Payment\EventStoreRequest;
 use App\Models\Administrate\Payment;
 use App\Models\Payment\Event;
 use Carbon\CarbonImmutable;
-use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Inertia\Inertia;
 
@@ -20,11 +19,11 @@ class EventController extends Controller
         $this->authorizeResource(Event::class);
     }
 
-    public function index(Request $request)
+    public function index()
     {
         $date_start = CarbonImmutable::create(
-            $request->year ?? now()->format('Y'),
-            $request->month ?? now()->format('m'),
+            request()->year ?? now()->format('Y'),
+            request()->month ?? now()->format('m'),
         );
 
         $date_end = $date_start->endOfMonth();
@@ -37,7 +36,7 @@ class EventController extends Controller
 
         return Inertia::render('payment/events/index', [
             'events' => fn() => $events,
-            'current_date' => $date_start
+            'current_date' => fn() => $date_start
         ]);
     }
 

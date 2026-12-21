@@ -26,7 +26,7 @@ class PaymentController extends Controller
     public function create()
     {
         return Inertia::render('administrate/payments/create', [
-            'laws' => Law::getResource(),
+            'laws' => fn() => Law::getResource(),
         ]);
     }
 
@@ -41,7 +41,7 @@ class PaymentController extends Controller
     {
         return Inertia::render('administrate/payments/edit', [
             'payment' => fn() => $payment->toResource(),
-            'laws' => Law::getResource(),
+            'laws' => fn() => Law::getResource(),
         ]);
     }
 
