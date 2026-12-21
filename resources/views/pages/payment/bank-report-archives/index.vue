@@ -1,11 +1,11 @@
 <script>
-import { FileResourceTable } from "@components";
+import { Table } from "@components";
 import { router, usePage } from "@inertiajs/vue3";
 import { route } from "ziggy-js";
 
 export default {
     components: {
-        FileResourceTable,
+        Table,
     },
     computed: {
         event: () => usePage().props.event.data,
@@ -28,7 +28,8 @@ export default {
 }
 </script>
 <template>
-    <FileResourceTable
+    <Table
+        type="file"
         header="Выплаты (Архивы отчётов в банки)"
         fileChannel="payment.bank-report-archives"
         :hasErrorCollumn="false"
