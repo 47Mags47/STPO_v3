@@ -55,7 +55,7 @@ abstract class BaseModel extends Model
         if ($withTrashed)
             $query = $query->withTrashed();
 
-        $stash = UserTableParam::getParams(self::class);
+        $stash = UserTableParam::getParams(static::class);
 
         // search
         $search = request()->input('search', $search);
@@ -101,7 +101,7 @@ abstract class BaseModel extends Model
         }
 
         // сохраняю параметры в БД
-        UserTableParam::setParams(self::class, $sort, $filters, $page);
+        UserTableParam::setParams(static::class, $sort, $filters, $page);
 
         // Добавляю meta
         $resourcecollection->additional([

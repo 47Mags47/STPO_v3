@@ -75,7 +75,6 @@ export default {
 <template>
     <Table
         type="main"
-        id="appeals-table-1"
         header="Обращения"
         :hasCreateButton="true"
         :hasSearchInput="true"
@@ -95,14 +94,9 @@ export default {
                 labelKey: 'full_name',
                 header: 'Отправители',
                 placeholder: 'Отправитель: выбрано -',
-                // url: route('appeal.senders.index'),
-                url: route('appeal.appeals.index'),
+                url: route('appeal.senders.index'),
                 hasSearchInput: true,
                 columns: [
-                    {
-                        id: 'id',
-                        dataIndex: 'id'
-                    },
                     {
                         title: 'Фамилия',
                         dataIndex: 'last_name',
