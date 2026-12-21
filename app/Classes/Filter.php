@@ -22,7 +22,7 @@ class Filter
     public function search(string $search)
     {
         $this->builder->where(function ($query) use ($search) {
-            foreach ($this->model->searchColumns as $column) {
+            foreach ($this->model::$searcheableColumns as $column) {
                 // Если существует кастомный метод, используем его
                 $methodName = Str::camel('search_' . str_replace('.', '_', $column));
 

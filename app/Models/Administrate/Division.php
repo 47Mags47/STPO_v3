@@ -21,7 +21,7 @@ class Division extends BaseModel
         'city_id',
     ];
 
-    public static array $searchColumns = [
+    public static array $searcheableColumns = [
         'name',
     ];
 

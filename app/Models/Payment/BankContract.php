@@ -27,7 +27,7 @@ class BankContract extends BaseModel
         'signed_at' => 'date',
     ];
 
-    public static array $searchColumns = [
+    public static array $searcheableColumns = [
         'number',
         'bank.name',
         'template.description',

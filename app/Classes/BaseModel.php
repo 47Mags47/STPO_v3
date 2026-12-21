@@ -15,7 +15,7 @@ abstract class BaseModel extends Model
 {
     use ModelMethods;
 
-    public static array $searchColumns = [
+    public static array $searcheableColumns = [
         'code',
         'name',
         'number'

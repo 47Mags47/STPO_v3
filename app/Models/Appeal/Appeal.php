@@ -28,7 +28,7 @@ class Appeal extends BaseModel
         'theme_id',
     ];
 
-    public static array $searchColumns = [
+    public static array $searcheableColumns = [
         'id',
         'comment',
     ];
