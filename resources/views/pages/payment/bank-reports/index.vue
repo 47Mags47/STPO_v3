@@ -1,5 +1,5 @@
 <script>
-import { usePage }  from "@inertiajs/vue3";
+import { router, usePage }  from "@inertiajs/vue3";
 import { Table }    from "@components";
 
 export default {
