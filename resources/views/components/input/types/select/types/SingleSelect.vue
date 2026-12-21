@@ -58,7 +58,7 @@ export default {
     watch: {
         value: {
             handler(val) {
-                this.localValue = val
+                this.localValue = Number(val)
             },
             immediate: true
         },
