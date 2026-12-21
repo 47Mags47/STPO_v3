@@ -82,6 +82,8 @@ export default {
             height: 25px
             cursor: pointer
         .menu-list-container
+            @include hidden-scroll()
+
             position: absolute
             top: 100%
             right: 0
@@ -91,7 +93,7 @@ export default {
 
             background: var(--menu-background-color)
 
-            overflow: hidden
+            overflow-y: auto
             z-index: 1000
             transition: .5s
             &.open

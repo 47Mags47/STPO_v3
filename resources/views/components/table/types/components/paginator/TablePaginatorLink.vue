@@ -1,7 +1,7 @@
 <script>
 import { Link, router } from '@inertiajs/vue3';
-import Ico from '../../../other/Ico.vue';
-import Button from '../../../button/Button.vue';
+import Ico              from '../../../../other/Ico.vue';
+import Button           from '../../../../button/Button.vue';
 
 export default {
     inject: {

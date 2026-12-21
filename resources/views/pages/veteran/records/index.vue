@@ -1,10 +1,10 @@
 <script>
-import { ResourceTable } from '@components'
-import { router, usePage } from '@inertiajs/vue3';
+import { router, usePage }  from '@inertiajs/vue3';
+import { Table }            from '@components';
 
 export default {
     components: {
-        ResourceTable
+        Table
     },
 
     methods: {
@@ -21,7 +21,8 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
+    <Table
+        type="main"
         header="Записи отчёта"
         :hasCreateButton="true"
         :hasDeleteButton="true"

@@ -1,11 +1,11 @@
 <script>
-import { usePage } from "@inertiajs/vue3";
-import { ResourceForm, ResourceTable, Ico } from '@components';
+import { usePage }                  from "@inertiajs/vue3";
+import { ResourceForm, Table, Ico } from '@components';
 
 export default {
     components: {
         ResourceForm,
-        ResourceTable,
+        Table,
         Ico
     },
 
@@ -83,7 +83,8 @@ export default {
         </template>
 
         <template #footer>
-            <ResourceTable
+            <Table
+                type="main"
                 header="Подразделения"
                 :data="user.divisions"
                 :has-search-input="false"

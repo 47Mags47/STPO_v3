@@ -1,14 +1,14 @@
 <script>
-import { DateTime } from "luxon";
-import { router, usePage } from "@inertiajs/vue3";
-import { route } from "ziggy-js"
-import { Button, Ico, ResourceTable } from "@components"
+import { DateTime }             from 'luxon';
+import { router, usePage }      from '@inertiajs/vue3';
+import { route }                from 'ziggy-js'
+import { Button, Ico, Table }   from '@components'
 
 export default {
     components: {
         Ico,
         Button,
-        ResourceTable,
+        Table,
     },
 
     computed: {
@@ -40,7 +40,8 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
+    <Table
+        type="main"
         header="Календарь выплат"
         id="payment-event-resource-table"
         :hasSearchInput="false"
@@ -102,7 +103,7 @@ export default {
             <col width="100px">
             <col width="auto">
         </template>
-    </ResourceTable>
+    </Table>
 </template>
 
 <style lang="sass" scoped>

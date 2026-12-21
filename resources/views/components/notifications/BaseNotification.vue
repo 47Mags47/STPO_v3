@@ -116,6 +116,9 @@ export default {
 
     border-bottom: 1px solid white
 
+    :deep(button)
+        width: 100%
+
     &.message
         background-color: color-mix(in srgb, var(--notification-message-background) 90%, transparent)
         backdrop-filter: blur(4px)

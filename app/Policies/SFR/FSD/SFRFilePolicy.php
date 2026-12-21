@@ -3,7 +3,6 @@
 namespace App\Policies\SFR\FSD;
 
 use App\Models\Base\User;
-use App\Models\SFR\FSD\ASPPaymentCategory;
 
 class SFRFilePolicy
 {
@@ -20,6 +19,15 @@ class SFRFilePolicy
      */
     public function create(User $user): bool
     {
+        return $user->hasPermission('FSD_administrator');
+    }
+
+    /**
+     * Determine whether the user can delete the model.
+     */
+    public function delete(User $user): bool
+    {
+        dd(1);
         return $user->hasPermission('FSD_administrator');
     }
 }

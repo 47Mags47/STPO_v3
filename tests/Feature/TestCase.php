@@ -198,7 +198,7 @@ abstract class TestCase extends BaseTestCase
     {
         return $this->modifyShowRouteParams($this->modifyRouteParams(
             [
-                $this->getRouteParameterName() => $record->id ?? $this->createTestRecord()->id,
+                $this->getRouteParameterName() => $record ?? $this->createTestRecord(),
             ],
             $record
         ));
@@ -208,7 +208,7 @@ abstract class TestCase extends BaseTestCase
     {
         return $this->modifyEditRouteParams($this->modifyRouteParams(
             [
-                $this->getRouteParameterName() => $record->id ?? $this->createTestRecord()->id,
+                $this->getRouteParameterName() => $record ?? $this->createTestRecord(),
             ],
             $record
         ));
@@ -218,7 +218,7 @@ abstract class TestCase extends BaseTestCase
     {
         return $this->modifyUpdateRouteParams($this->modifyRouteParams(
             [
-                $this->getRouteParameterName() => $record->id ?? $this->createTestRecord()->id,
+                $this->getRouteParameterName() => $record ?? $this->createTestRecord(),
             ],
             $record
         ));
@@ -228,7 +228,7 @@ abstract class TestCase extends BaseTestCase
     {
         return $this->modifyDestroyRouteParams($this->modifyRouteParams(
             [
-                $this->getRouteParameterName() => $record->id ?? $this->createTestRecord()->id,
+                $this->getRouteParameterName() => $record ?? $this->createTestRecord(),
             ],
             $record
         ));
@@ -242,7 +242,7 @@ abstract class TestCase extends BaseTestCase
 
         return $this->modifyDestroyRouteParams($this->modifyRouteParams(
             [
-                $this->getRouteParameterName() => $record->id,
+                $this->getRouteParameterName() => $record,
             ],
             $record
         ));
@@ -252,7 +252,7 @@ abstract class TestCase extends BaseTestCase
     {
         return $this->modifyForceDeleteRouteParams($this->modifyRouteParams(
             [
-                $this->getRouteParameterName() => $record->id ?? $this->createTestRecord()->id,
+                $this->getRouteParameterName() => $record ?? $this->createTestRecord(),
             ],
             $record
         ));

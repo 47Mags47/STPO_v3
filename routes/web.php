@@ -54,6 +54,7 @@ Route::middleware(['auth'])->group(function () {
         // SYSTEM
         Route::post('/notifications-readed',                             [App\Http\Controllers\Base\NotificationController::class, 'readAll'])->name('notifications-readAll');
         Route::post('/notification-readed',                              [App\Http\Controllers\Base\NotificationController::class, 'read'])->name('notification-read');
+        Route::post('/notifications-destroy',                            [App\Http\Controllers\Base\NotificationController::class, 'destroyAll'])->name('notifications.destroy');
         Route::post('/game',                                             [App\Http\Controllers\Base\GameController::class, 'updateScore'])->name('update-score');
 
         // DASHBOARD
@@ -115,7 +116,7 @@ Route::middleware(['auth'])->group(function () {
         // FSD
         Route::name('sfr.')->prefix('/sfr')->group(function () {
             Route::name('fsd.')->prefix('/fsd')->group(function () {
-                Route::resource('/sfr-files',                               App\Http\Controllers\SFR\FSD\SFRFileController::class)->only(['index', 'create', 'store', 'show']);
+                Route::resource('/sfr-files',                               App\Http\Controllers\SFR\FSD\SFRFileController::class)->only(['index', 'create', 'store', 'destroy']);
                 Route::resource('/sfr-files/{SFRFile}/result-files',        App\Http\Controllers\SFR\FSD\ResultFileController::class)->only(['index', 'store', 'show']);
                 Route::resource('/payment-files',                           App\Http\Controllers\SFR\FSD\PaymentFileController::class)->only(['index', 'create', 'store', 'destroy']);
                 Route::resource('/sfr-payment-categories',                  App\Http\Controllers\SFR\FSD\SFRPaymentCategoryController::class)->except(['show']);

@@ -1,7 +1,7 @@
 <script>
-import { router, usePage } from '@inertiajs/vue3';
-import ResourceTable from '../ResourceTable/ResourceTable.vue';
-import Ico from '../../other/Ico.vue';
+import { router, usePage }  from '@inertiajs/vue3';
+import ResourceTable        from '../ResourceTable/ResourceTable.vue';
+import Ico                  from '../../../other/Ico.vue';
 
 export default {
     components: {

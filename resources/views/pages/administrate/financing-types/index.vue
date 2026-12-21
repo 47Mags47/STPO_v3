@@ -1,10 +1,10 @@
 <script>
-import { ResourceTable } from '@components'
-import { usePage } from '@inertiajs/vue3';
+import { Table }    from '@components'
+import { usePage }  from '@inertiajs/vue3';
 
 export default {
     components: {
-        ResourceTable
+        Table
     },
     computed: {
         types: () => usePage().props.types,
@@ -13,7 +13,8 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
+    <Table
+        type="main"
         header="Источники финансирования"
         :hasCreateButton="true"
         :hasEditButton="true"

@@ -1,11 +1,10 @@
 <script>
-import { FileResourceTable } from "@components";
-import { router, usePage } from "@inertiajs/vue3";
-import { route } from "ziggy-js";
+import { usePage }  from "@inertiajs/vue3";
+import { Table }    from "@components";
 
 export default {
     components: {
-        FileResourceTable,
+        Table,
     },
     computed: {
         files: () => usePage().props.files,
@@ -16,11 +15,6 @@ export default {
             window.location.href = route('files.download', { 'file': bankRaport.file.id})
         },
         goToArchives(){
-            // router.visit(route('payment.bank-report-archives.index', {
-            //     event: this.event.id,
-            // }))
-
-
             if (!window.confirm('Вы действительно хотите переформировать все отчёты и сформировать архив? Текущие отчёты будут удалены.'))
                 return
 
@@ -30,7 +24,8 @@ export default {
 }
 </script>
 <template>
-    <FileResourceTable
+    <Table
+        type="file"
         caption="Выплаты (Файлы в банк)"
         fileChannel="payment.bank-reports"
         :hasErrorCollumn="false"
