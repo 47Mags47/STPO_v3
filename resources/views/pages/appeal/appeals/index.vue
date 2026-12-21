@@ -78,7 +78,9 @@ export default {
         header="Обращения"
         :hasCreateButton="true"
         :hasSearchInput="true"
-        :url="route('appeal.appeals.index')"
+        :data="appealList"
+        :meta="appeals.meta"
+        :links="appeals.links"
         :filters="[
             {
                 type: 'dateFilter',
@@ -107,7 +109,7 @@ export default {
                     {
                         title: 'Отчество',
                         dataIndex: 'middle_name',
-                    }
+                    },
                 ],
             },
             {
