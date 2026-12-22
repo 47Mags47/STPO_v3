@@ -25,23 +25,27 @@ class WriteListJob implements ShouldQueue
     /**
      * Create a new job instance.
      */
-    public function __construct(public Report $report, public User $sender)
-    {
+    public function __construct(
+        public Report $report,
+        public User $sender,
+        public ?bool $notify = true
+    ) {
         $this->onQueue('Deceased');
     }
 
     /**
      * Execute the job.
      */
-    public function handle(): void
+    public function handle(): ?File
     {
         $template = Template::query()
             ->where('description', 'Список на перечисление АСП за умершего')
             ->first();
 
         if ($template === null) {
-            Notification::createInfo('Ошибка при формировании списка: не найден файл шаблона', $this->sender);
-            return;
+            if ($this->notify)
+                Notification::createInfo('Ошибка при формировании списка: не найден файл шаблона', $this->sender);
+            return null;
         }
 
         // Заполняем переменные
@@ -50,10 +54,10 @@ class WriteListJob implements ShouldQueue
         $totalSumm  = (float) $recipients->sum('summ');
 
         $resultFile = File::factory()->create([
-                'disk' => 'temp',
-                'path' => '',
-                'origin_name' => 'Список на перечисление в ПАО Сбербанк.xlsx',
-            ]);
+            'disk' => 'temp',
+            'path' => '',
+            'origin_name' => 'Список на перечисление в ПАО Сбербанк.xlsx',
+        ]);
 
         try {
             $spreadsheet = IOFactory::load($template->fullPath);
@@ -102,13 +106,16 @@ class WriteListJob implements ShouldQueue
             $writer->save($resultFile->fullPath);
 
             $resultFile->setStatus('ok');
-
         } catch (\Throwable $th) {
-            Notification::createInfo('Ошибка при формировании списка: ошибка формирования');
-            return;
+            if ($this->notify)
+                Notification::createInfo('Ошибка при формировании списка: ошибка формирования', $this->sender);
+            return null;
         }
 
         // Отправляем оповещение пользователю
-        Notification::createFileDownload($resultFile, $this->sender);
+        if ($this->notify)
+            Notification::createFileDownload($resultFile, $this->sender);
+
+        return $resultFile;
     }
 }

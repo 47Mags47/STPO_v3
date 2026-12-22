@@ -24,23 +24,27 @@ class WriteRasporJob implements ShouldQueue
     /**
      * Create a new job instance.
      */
-    public function __construct(public Report $report, public User $sender)
-    {
+    public function __construct(
+        public Report $report,
+        public User $sender,
+        public ?bool $notify = true
+    ) {
         $this->onQueue('Deceased');
     }
 
     /**
      * Execute the job.
      */
-    public function handle(): void
+    public function handle(): ?File
     {
         $template = Template::query()
             ->where('description', 'Распоряжение о назначении выплаты за умершего')
             ->first();
 
-        if ($template === null){
-            Notification::createInfo('Ошибка при формировании распоряжения: не найден файл шаблона', $this->sender);
-            return;
+        if ($template === null) {
+            if ($this->notify)
+                Notification::createInfo('Ошибка при формировании распоряжения: не найден файл шаблона', $this->sender);
+            return null;
         }
 
         // Заполняем переменные
@@ -104,10 +108,15 @@ class WriteRasporJob implements ShouldQueue
             $processor->saveAs($resultFile->fullPath);
             $resultFile->setStatus('ok');
         } catch (\Throwable $th) {
-            Notification::createInfo('Ошибка при формировании распоряжения: ошибка формирования');
+            if ($this->notify)
+                Notification::createInfo('Ошибка при формировании распоряжения: ошибка формирования');
+            return null;
         }
 
         // Отправляем оповещение пользователю
-        Notification::createFileDownload($resultFile, $this->sender);
+        if ($this->notify)
+            Notification::createFileDownload($resultFile, $this->sender);
+
+        return $resultFile;
     }
 }
