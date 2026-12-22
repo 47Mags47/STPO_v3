@@ -3,6 +3,7 @@ import VerticalForm from "./VerticalForm.vue";
 import Button from "../button/Button.vue";
 import Input from "../input/Input.vue";
 import { defineAsyncComponent } from "vue";
+import FormItem from "../other/FormItem.vue";
 
 export default {
     slots: ["default"],
@@ -12,7 +13,7 @@ export default {
         Button,
         Input,
 
-        FormItem:               defineAsyncComponent(() => import('../other/FormItem.vue')),
+        FormItem
     },
 
     props: {
