@@ -40,15 +40,14 @@ export default {
                 ? 'desc'
                 : 'asc'
 
-            this.sort[name] = direction
-
             this.query({
                 sort: {
-                    [name]: this.sort[name]
+                    [name]: direction
                 },
             })
         },
     },
+
 }
 </script>
 
@@ -66,7 +65,7 @@ export default {
                 :class="{ 'cursor-pointer': thValue.hasSort }"
                 @click="sortClickHandler(thValue.sortName)"
             >
-                <span>
+                <span :class="{'col-sorted': thValue.hasSort && sort.hasOwnProperty(thValue.sortName)}">
                     {{ thValue.title }}
                 </span>
 
@@ -89,6 +88,8 @@ export default {
 </template>
 
 <style lang="sass" scoped>
+.col-sorted
+    color: var(--text-color-2)
 .column-indicators
     display: flex
     gap: 5px
