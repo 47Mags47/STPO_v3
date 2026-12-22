@@ -64,7 +64,7 @@ export default {
 </script>
 
 <template>
-    <label class="relative inline-flex items-center gap-2 cursor-pointer w-fit">
+    <label class="switcher-wrapper relative inline-flex items-center gap-2 cursor-pointer w-fit">
         <BaseInput
             type="checkbox"
             hidden
@@ -73,7 +73,7 @@ export default {
             :on-change="editClickHandler"
         />
 
-        <span v-if="label && placement === 'left'" class="font-normal">
+        <span v-if="label && placement === 'left'">
             {{ label }}
         </span>
 
@@ -89,11 +89,15 @@ export default {
             ></div>
         </div>
 
-        <span v-if="label && placement === 'right'" class="font-normal">
+        <span v-if="label && placement === 'right'">
             {{ label }}
         </span>
     </label>
 </template>
 
 <style lang="sass">
+.switcher-wrapper
+    span
+        font-size: 1rem
+        font-weight: normal
 </style>

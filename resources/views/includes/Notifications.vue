@@ -110,7 +110,7 @@ export default {
             </div>
 
             <div class="notification-footer">
-                <Button type="red" text="очистить" @click="deleteNotificationsClickHandler"/>
+                <Button v-if="notifications.length > 0" type="red" text="очистить" @click="deleteNotificationsClickHandler"/>
             </div>
         </div>
     </div>
@@ -162,6 +162,8 @@ export default {
 
         border-radius: 0 0 0 16px
 
+        background: var(--menu-background-color)
+
         &.open
             height: 400px
             width: 350px
@@ -190,7 +192,6 @@ export default {
             justify-content: center
             align-items: center
 
-            background: var(--menu-background-color)
             .ico-container
                 width: 125px
                 height: 125px
@@ -206,7 +207,6 @@ export default {
             display: flex
             align-items: center
             justify-content: center
-            background: var(--menu-background-color)
             border-top: var(--table-border)
             padding: 0.6rem
 

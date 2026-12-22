@@ -9,6 +9,10 @@ export default {
         onPaginate: {
             type: Function,
             default: null
+        },
+        query: {
+            type:    Function,
+            default: () => {}
         }
     },
 
@@ -95,11 +99,8 @@ export default {
                         this.inputText = 1
                     }
 
-                    http.get(this.url, {
-                        requestId: this.id,
-                        params: {
-                            page: pageNumber
-                        }
+                    this.query({
+                        page: pageNumber
                     })
                 }, 1000
             );
