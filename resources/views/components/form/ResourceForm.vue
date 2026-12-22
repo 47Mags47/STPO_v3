@@ -74,9 +74,9 @@ export default {
             >
                 <Input                :type="input.type"        v-bind="prepareProps(input)" />
                 <div                   v-if="input.type === 'divider'" class="divider-wrapper">
-                    <div class="divider"></div>
+                    <div class="divider bg-gradient-to-r from-transparent via-(--divider) to-(--divider)"></div>
                     <span>{{ input.label }}</span>
-                    <div class="divider"></div>
+                    <div class="divider bg-gradient-to-r from-(--divider) via-(--divider) to-transparent"></div>
                 </div>
             </FormItem>
             <Button type="main" v-if="hasSubmit" class="submit-button" :disabled="sbmDisabled" isSubmit>{{ sbm }}</Button>
@@ -96,8 +96,7 @@ export default {
     gap: 1rem
     > .divider
         flex: 1
-        height: 1px
-        background-color: var(--divider)
+        height: 2px
 
     > span
         color: var(--divider-text)

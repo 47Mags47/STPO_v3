@@ -79,7 +79,7 @@ export default {
     padding-bottom: 25px
 
     form
-        box-shadow: var(--shadow)
+        box-shadow: var(--shadow-color)
         .slot-form-header-container
             padding-bottom: 20px
             text-align: center

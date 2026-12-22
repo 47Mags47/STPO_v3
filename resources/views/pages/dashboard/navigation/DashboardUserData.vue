@@ -83,6 +83,10 @@ export default {
                     }
                 },
                 {
+                    type: 'divider',
+                    label: 'test test test'
+                },
+                {
                     type: 'string',
                     name: 'last_name',
                     label: 'Фамилия',
