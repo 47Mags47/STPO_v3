@@ -30,7 +30,7 @@ class RecipientController extends Controller
     {
         $data = $request->validated();
 
-        if (request()->input('is_recipient')) {
+        if (!request()->input('is_recipient')) {
             $data['recipient_last_name'] = $request->input('famaly_member_last_name');
             $data['recipient_first_name'] = $request->input('famaly_member_first_name');
             $data['recipient_middle_name'] = $request->input('famaly_member_middle_name');
@@ -56,7 +56,7 @@ class RecipientController extends Controller
     {
         $data = $request->validated();
 
-        if (request()->input('is_recipient')) {
+        if (!request()->input('is_recipient')) {
             $data['recipient_last_name'] = $request->input('famaly_member_last_name');
             $data['recipient_first_name'] = $request->input('famaly_member_first_name');
             $data['recipient_middle_name'] = $request->input('famaly_member_middle_name');

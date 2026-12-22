@@ -18,7 +18,7 @@ export default {
         {
             type: 'string',
             label: 'Наименование файла',
-            name: 'number'
+            name: 'name'
         },
     ]"
 />

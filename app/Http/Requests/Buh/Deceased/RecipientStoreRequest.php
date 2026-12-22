@@ -22,9 +22,9 @@ class RecipientStoreRequest extends FormRequest
             'famaly_member_first_name'  => ['required', 'string', 'min:1', 'max:255'],
             'famaly_member_middle_name' => ['required', 'string', 'min:1', 'max:255'],
 
-            'recipient_last_name'       => ['nullable', 'required_if:is_recipient,false', 'string', 'min:1', 'max:255'],
-            'recipient_first_name'      => ['nullable', 'required_if:is_recipient,false', 'string', 'min:1', 'max:255'],
-            'recipient_middle_name'     => ['nullable', 'required_if:is_recipient,false', 'string', 'min:1', 'max:255'],
+            'recipient_last_name'       => ['nullable', 'required_if:is_recipient,true', 'string', 'min:1', 'max:255'],
+            'recipient_first_name'      => ['nullable', 'required_if:is_recipient,true', 'string', 'min:1', 'max:255'],
+            'recipient_middle_name'     => ['nullable', 'required_if:is_recipient,true', 'string', 'min:1', 'max:255'],
 
             'account'                   => ['required', 'string', 'digits:20'],
             'summ'                      => ['required', 'numeric', 'min:0.01', 'max:1000000'],
