@@ -76,9 +76,9 @@ class WriteListJob implements ShouldQueue
                 $r = 3 + $i;
 
                 $sheet->getCell("A{$r}")->setValue($i + 1);
-                $sheet->getCell("B{$r}")->setValueExplicit((string) $recipient->famaly_member_last_name, DataType::TYPE_STRING);
-                $sheet->getCell("C{$r}")->setValueExplicit((string) $recipient->famaly_member_first_name, DataType::TYPE_STRING);
-                $sheet->getCell("D{$r}")->setValueExplicit((string) $recipient->famaly_member_middle_name, DataType::TYPE_STRING);
+                $sheet->getCell("B{$r}")->setValueExplicit((string) $recipient->recipient_last_name, DataType::TYPE_STRING);
+                $sheet->getCell("C{$r}")->setValueExplicit((string) $recipient->recipient_first_name, DataType::TYPE_STRING);
+                $sheet->getCell("D{$r}")->setValueExplicit((string) $recipient->recipient_middle_name, DataType::TYPE_STRING);
                 $sheet->getCell("E{$r}")->setValueExplicit((string) $recipient->account, DataType::TYPE_STRING);
                 $sheet->getCell("F{$r}")->setValue((float) $recipient->summ);
             }
