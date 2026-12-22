@@ -149,7 +149,7 @@ Route::middleware(['auth'])->group(function () {
         // DECEAUSED
         Route::name('buh.')->prefix('/buh')->group(function () {
             Route::name('deceased.')->prefix('/deceased')->group(function () {
-                Route::resource('/reports',                     App\Http\Controllers\Buh\Deceased\ReportController::class)->only(['index', 'create', 'store', 'destroy']);
+                Route::resource('/reports',                     App\Http\Controllers\Buh\Deceased\ReportController::class)->only(['index', 'create', 'store', 'show', 'destroy']);
                 Route::resource('/reports/{report}/recipients', App\Http\Controllers\Buh\Deceased\RecipientController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
             });
         });

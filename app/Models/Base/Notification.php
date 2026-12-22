@@ -47,7 +47,7 @@ class Notification extends BaseModel
 
     ### Методы
     ##################################################
-    public static function createFileDownload(FileModel $fileModel, ?User $recipient = null): self
+    public static function createFileDownload(File|FileModel $fileModel, ?User $recipient = null): self
     {
         return self::factory()->create([
             'recipient_id' => $recipient ?? user()->id,
@@ -55,9 +55,19 @@ class Notification extends BaseModel
             'message'      => '',
             'is_readed'    => false,
             'context'      => [
-                'file_id'   => $fileModel->file->id,
-                'file_name' => $fileModel->file->origin_name,
+                'file_id'   => $fileModel instanceof File ? $fileModel->id : $fileModel->file->id,
+                'file_name' => $fileModel instanceof File ? $fileModel->origin_name : $fileModel->file->origin_name,
             ],
+        ]);
+    }
+
+    public static function createInfo(string $message, ?User $recipient = null): self
+    {
+        return self::factory()->create([
+            'recipient_id' => $recipient ?? user()->id,
+            'type_id'      => NotificationType::byCode('info')->id,
+            'message'      => $message,
+            'is_readed'    => false,
         ]);
     }
 

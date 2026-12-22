@@ -53,6 +53,7 @@ class TemplateSeeder extends Seeder
      */
     public function run(): void
     {
+        // Payment
         foreach ($this->templates as $writer => $template) {
             if (Template::where('writer', $writer)->exists())
                 continue;
@@ -71,5 +72,26 @@ class TemplateSeeder extends Seeder
                 'file_id' => $file->id,
             ]);
         }
+
+        // Deceased
+        File::createAndLinkToChild(Template::class, [
+            'disk' => 'templates',
+            'path' => 'buh/deceased',
+            'name' => 'raspor.docx',
+            'origin_name' => 'raspor.docx',
+
+            'description' => 'Распоряжение о назначении выплаты за умершего',
+            'writer' => null,
+        ]);
+
+        File::createAndLinkToChild(Template::class, [
+            'disk' => 'templates',
+            'path' => 'buh/deceased',
+            'name' => 'list.xlsx',
+            'origin_name' => 'list.xlsx',
+
+            'description' => 'Список на перечисление АСП за умершего',
+            'writer' => null,
+        ]);
     }
 }

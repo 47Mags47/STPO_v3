@@ -12,6 +12,10 @@ export default {
     methods: {
         goToRecipients(report) {
             router.get(route('buh.deceased.recipients.index', { report: report.id }))
+        },
+
+        startFileGenerate(report) {
+            router.get(route('buh.deceased.reports.show', { report: report.id }))
         }
     }
 }
@@ -41,6 +45,10 @@ export default {
             {
                 ico: 'user',
                 onClick: goToRecipients
+            },
+            {
+                ico: 'file-zipper',
+                onClick: startFileGenerate
             }
         ]"
     />
