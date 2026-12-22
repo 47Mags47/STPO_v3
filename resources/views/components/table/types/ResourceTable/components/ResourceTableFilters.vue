@@ -44,9 +44,10 @@ export default {
     methods: {
         preparePropsFromFilter(filter) {
             const { type, label, ...rest } = filter
-            const filterValue = this.filtersValues[filter.name] ?? null
+            const filterValue = this.localFiltersValues[filter.name] ?? null
 
             rest.value = filterValue ?? rest.value ?? null
+
 
             return rest;
         },
@@ -130,7 +131,8 @@ export default {
             this.query({
                 filters: null,
                 page: 1,
-            })
+                search: ''
+            }, false)
         },
 
         clearHandler(event, filter) {
@@ -143,7 +145,7 @@ export default {
             deep: true,
             immediate: true,
             handler(val) {
-                this.localFiltersValues = structuredClone(toRaw(this.filtersValues))
+                this.localFiltersValues = structuredClone(toRaw(val))
             }
         }
     },
