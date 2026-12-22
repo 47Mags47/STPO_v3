@@ -19,6 +19,10 @@ class Report extends BaseModel
         'in_date'
     ];
 
+    protected $casts = [
+        'in_date' => 'date'
+    ];
+
     public array $searchCollumns = [];
 
     ### Методы
