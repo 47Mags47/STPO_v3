@@ -13,6 +13,7 @@ class DivisionSeeder extends Seeder
      */
     public function run(): void
     {
-        Division::create(['name' => 'ЦСВИ', 'city_id' => City::where('name', 'Кемерово')->value('id')]);
+        Division::create(['name' => 'Минестерство труда и социальной защиты',   'city_id' => City::where('name', 'Кемерово')->value('id')]);
+        Division::create(['name' => 'ГКУ ЦСВИ',                                 'city_id' => City::where('name', 'Кемерово')->value('id')]);
     }
 }

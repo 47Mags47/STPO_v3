@@ -13,9 +13,9 @@ class PaymentFileSeeder extends Seeder
 {
     public function run(): void
     {
-        $event_ids      = Event::pluck('id')->random(5);
-        $bank_ids       = Bank::pluck('id');
-        $division_ids   = Division::pluck('id')->random(5);
+        $event_ids      = Event::pluck('id')->random(3);
+        $bank_ids       = Bank::pluck('id')->random(3);
+        $division_ids   = Division::pluck('id')->random(3);
         $fileId         = UploadFile::emptyFile()->file_id;
         $now            = now();
 

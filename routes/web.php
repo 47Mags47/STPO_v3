@@ -145,13 +145,13 @@ Route::middleware(['auth'])->group(function () {
             Route::resource('dates/{date}/reports',                         App\Http\Controllers\Veteran\ReportController::class)->only(['index', 'create', 'store', 'show', 'destroy']);
             Route::get('/report',                                           [App\Http\Controllers\Veteran\ReportController::class, 'report'])->name('report');
         });
-    });
-});
 
-// DECEAUSED
-Route::name('buh.')->prefix('/buh')->group(function () {
-    Route::name('deceased.')->prefix('/deceased')->group(function () {
-        Route::resource('/reports',                     App\Http\Controllers\Buh\Deceased\ReportController::class)->only(['index', 'create', 'store', 'destroy']);
-        Route::resource('/reports/{report}/recipients', App\Http\Controllers\Buh\Deceased\RecipientController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+        // DECEAUSED
+        Route::name('buh.')->prefix('/buh')->group(function () {
+            Route::name('deceased.')->prefix('/deceased')->group(function () {
+                Route::resource('/reports',                     App\Http\Controllers\Buh\Deceased\ReportController::class)->only(['index', 'create', 'store', 'destroy']);
+                Route::resource('/reports/{report}/recipients', App\Http\Controllers\Buh\Deceased\RecipientController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+            });
+        });
     });
 });

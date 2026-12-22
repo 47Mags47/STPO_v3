@@ -45,6 +45,10 @@ class PermissionsSeeder extends Seeder
         Permission::create(['code' => 'veteran_admin',                  'name' => 'Администратор формы "Ветеран труда"',            'group_id' => PermissionGroup::byCode('veteran')->id]);
         Permission::create(['code' => 'veteran_worker',                 'name' => 'Заполняющий формы "Ветеран труда"',              'group_id' => PermissionGroup::byCode('veteran')->id]);
 
+        ### Deceased
+        ##################################################
+        Permission::create(['code' => 'deceased_worker',                'name' => 'Работа с выплатами раненым и погибшим',          'group_id' => PermissionGroup::byCode('deceased')->id]);
+
         ### Monitoring
         ##################################################
         Permission::create(['code' => 'monitoring',                     'name' => 'Доступ к мониторингу сайта']);
