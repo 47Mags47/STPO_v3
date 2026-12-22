@@ -110,7 +110,7 @@ export default {
             </div>
 
             <div class="notification-footer">
-                <Button type="red" text="очистить" @click="deleteNotificationsClickHandler"/>
+                <Button v-if="notifications.length > 0" type="red" text="очистить" @click="deleteNotificationsClickHandler"/>
             </div>
         </div>
     </div>
