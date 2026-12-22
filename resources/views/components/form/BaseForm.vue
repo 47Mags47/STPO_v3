@@ -71,10 +71,15 @@ export default {
 <style lang="sass" scoped>
 .form-container
     width: 100%
-    height: 100%
+    min-height: 100%
+
+    padding-top: 25px
+    padding-left: calc( (100% - 550px - 50px) / 2 )
+    padding-right: calc( (100% - 550px - 50px) / 2 )
+    padding-bottom: 25px
 
     form
-        box-shadow: var(--shadow-color)
+        box-shadow: var(--shadow)
         .slot-form-header-container
             padding-bottom: 20px
             text-align: center

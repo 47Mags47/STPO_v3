@@ -20,11 +20,6 @@ export default {
 
 <style lang="sass" scoped>
 .form-container
-    padding-top: 25px
-    padding-left: calc( (100% - 550px - 50px) / 2 )
-    padding-right: calc( (100% - 550px - 50px) / 2 )
-    padding-bottom: 25px
-
     display:  grid
     :deep()
         form
