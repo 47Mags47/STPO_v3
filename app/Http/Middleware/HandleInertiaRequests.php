@@ -70,7 +70,8 @@ class HandleInertiaRequests extends Middleware
                 'modules'   =>  Modul::where('in_production', true)
                     ->get()
                     ->filter(fn(Modul $modul) => $modul->hasAccess())
-                    ->map(fn(Modul $modul) => MenuItemResource::make($modul)->toArray(request())),
+                    ->map(fn(Modul $modul) => MenuItemResource::make($modul)->toArray(request()))
+                    ->values(),
                 'module_groups' => ModulGroup::all()->map(fn(ModulGroup $group) => MenuGroupResource::make($group)->toArray(request()))
             ];
 
