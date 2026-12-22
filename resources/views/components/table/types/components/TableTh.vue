@@ -38,7 +38,14 @@ export default {
 table
     thead tr
         &:first-child th
-            border-top: none
+            position: sticky
+            top: 0
+            z-index: 10
+
+            &:first-child
+                border-top-left-radius: $border-radius
+            &:last-child
+                border-top-right-radius: $border-radius
         th
             position: relative
             background: var(--table-header-background-color)

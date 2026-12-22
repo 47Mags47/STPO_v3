@@ -100,7 +100,7 @@ export default {
             gap: 1rem
 
     .table-content
-        overflow: hidden
+        overflow: visible
 
         table
             width: 100%
