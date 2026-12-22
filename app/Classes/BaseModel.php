@@ -64,28 +64,52 @@ abstract class BaseModel extends Model
             $query = $query->search($search);
 
         // filter
-        $filters = request()->input('filters', $useStash ? $stash->filters : $filters);
+        $filterParam = null;
 
-        if($filters === null)
-            $filters = self::$filters;
+        if(request()->has('filters'))
+            $filterParam = request()->input('filters') ?? [];
 
-        if ($filters !== null)
-            $query = $query->filter($filters);
+        if($filterParam === null and $useStash)
+            $filterParam = $stash->filters;
+
+        if ($filterParam === null)
+            $filterParam = $filters;
+
+        if ($filterParam === null)
+            $filterParam = self::$filters;
+
+        if ($filterParam !== null)
+            $query = $query->filter($filterParam);
 
         // sort
-        $sort = request()->input('sort', $useStash ? $stash->sort : $sort);
+        $sortParam = request()->input('sort');
 
-        if($sort === null)
-            $sort = self::$sort;
+        if($sortParam === null and $useStash and !request()->has('sort'))
+            $sortParam = $stash->sort;
 
-        if ($sort !== null)
-            $query = $query->sort($sort);
+        if ($sortParam === null)
+            $sortParam = $sort;
+
+        if ($sortParam === null)
+            $sortParam = self::$sort;
+
+        if ($sortParam !== null)
+            $query = $query->sort($sortParam);
 
         // paginate or get
-        $page = request()->input('page', $useStash ? $stash->page : $page);
+        $pageParam = request()->input('page');
+
+        if($pageParam === null and (request()->has('sort') or request()->has('filters') or request()->has('search')))
+            $pageParam = 1;
+
+        if($pageParam === null and $useStash)
+            $pageParam = $stash->page;
+
+        if($pageParam === null)
+            $pageParam = $page;
 
         $queryResult = $paginate !== null
-            ? $query->paginate($paginate, page: $page)
+            ? $query->paginate($paginate, page: (int) $pageParam)
             : $query->get();
 
         // resource
@@ -101,13 +125,13 @@ abstract class BaseModel extends Model
         }
 
         // сохраняю параметры в БД
-        UserTableParam::setParams(static::class, $sort, $filters, $page);
+        UserTableParam::setParams(static::class, $sortParam, $filterParam, $page);
 
         // Добавляю meta
         $resourcecollection->additional([
             'meta' => [
-                'sort'    => $sort,
-                'filters' => $filters,
+                'sort'    => $sortParam,
+                'filters' => $filterParam,
             ],
         ]);
 

@@ -131,7 +131,8 @@ export default {
             this.query({
                 filters: null,
                 page: 1,
-                search: ''
+                search: '',
+                sort: null
             }, false)
         },
 
