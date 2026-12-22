@@ -1,10 +1,11 @@
 <script>
-import { router }                   from '@inertiajs/vue3';
 import TableRow                     from '../../components/TableRow.vue';
 import TableTh                      from '../../components/TableTh.vue';
 import Ico                          from '../../../../other/Ico.vue';
 
 export default {
+    inject: ['query'],
+
     components: {
         TableRow,
         TableTh,
@@ -30,50 +31,23 @@ export default {
         },
     },
 
-    data() {
-        return {
-            localSort: {}
-        }
-    },
-
     methods: {
         sortClickHandler(name) {
             if (!name)
                 return
 
-            const direction = this.localSort[name] === 'asc'
+            const direction = this.sort[name] === 'asc'
                 ? 'desc'
                 : 'asc'
 
-            this.localSort[name] = direction
-
-            this.isHttp
-                ?   http.get(this.url, {
-                        requestId: this.id,
-                        params: {
-                            sort: {
-                                ...this.localSort
-                            },
-                        },
-                    }.bind(this))
-                :   router.reload({
-                        data: {
-                            sort: {
-                                ...this.localSort
-                            }
-                        }
-                    })
+            this.query({
+                sort: {
+                    [name]: direction
+                },
+            })
         },
     },
 
-    watch: {
-        sort: {
-            deep: true,
-            handler(val) {
-                this.localSort = {...val}
-            }
-        }
-    }
 }
 </script>
 
@@ -91,7 +65,7 @@ export default {
                 :class="{ 'cursor-pointer': thValue.hasSort }"
                 @click="sortClickHandler(thValue.sortName)"
             >
-                <span>
+                <span :class="{'col-sorted': thValue.hasSort && sort.hasOwnProperty(thValue.sortName)}">
                     {{ thValue.title }}
                 </span>
 
@@ -105,7 +79,7 @@ export default {
                         v-if="thValue.hasSort"
                         type="triangle"
                         fill
-                        :class="this.localSort[thValue.sortName] === 'asc' ? '' : 'rotate-180'"
+                        :class="this.sort[thValue.sortName] === 'asc' ? '' : 'rotate-180'"
                     />
                 </div>
             </div>
@@ -114,6 +88,8 @@ export default {
 </template>
 
 <style lang="sass" scoped>
+.col-sorted
+    color: var(--text-color-2)
 .column-indicators
     display: flex
     gap: 5px

@@ -1,5 +1,5 @@
 <script>
-import { defineAsyncComponent }     from 'vue';
+import { defineAsyncComponent, toRaw }     from 'vue';
 import { router }                   from '@inertiajs/vue3';
 import BaseTable                    from '../../BaseTable.vue';
 import ResourceTableToolbarLeft     from './components/ResourceTableToolbarLeft.vue';
@@ -165,7 +165,9 @@ export default {
             localTable: {
                 data: [],
                 meta: {},
-                links: {}
+                links: {},
+                filters: {},
+                search: '',
             }
         }
     },
@@ -195,11 +197,20 @@ export default {
             });
         },
 
-        query(params = {}, onResponse = () => {}) {
+        query(params = {}, preserveState=true, onResponse = () => {}) {
+            if (Object.hasOwn(params, 'filters'))
+                this.localTable.filters = params.filters ? {...params.filters} : null
+            if (Object.hasOwn(params, 'search'))
+                this.localTable.search = params.search
+
             this.isHttp
                 ?   http.get(this.url, {
                         requestId: this.id,
-                        params,
+                        params: {
+                            ...params,
+                            filters: this.localTable.filters ? {...this.localTable.filters} : null,
+                            search: this.localTable.search,
+                        },
                     })
                     .then(function(response){
                         this.localTable.data = [...response.data.data]
@@ -208,22 +219,25 @@ export default {
 
                         onResponse(response)
                     }.bind(this))
-                :   router.reload({
-                        data: {
-                            ...params
-                        }
+                :   router.get(this.url, {
+                        ...params,
+                        filters: this.localTable.filters ? {...this.localTable.filters} : null,
+                        search: this.localTable.search,
+                    },
+                    {
+                        preserveState: preserveState
                     })
         }
     },
 
     computed: {
         visibleColumns() {
-            return this.columns.filter(column => column.isVisible !== false);
+            return this.columns.filter(column => column.isVisible !== false)
         },
         // Исключаем колонки в которые rowLinks isVisible = false
         // Если функция, вычисляем её в RowLink.vue
         visibleRowLinks() {
-            return this.rowLinks.filter(link => link.isVisible !== false);
+            return this.rowLinks.filter(link => link.isVisible !== false)
         },
         tableHeadValues() {
             let headValues = []
