@@ -83,5 +83,15 @@ class TemplateSeeder extends Seeder
             'description' => 'Распоряжение о назначении выплаты за умершего',
             'writer' => null,
         ]);
+
+        File::createAndLinkToChild(Template::class, [
+            'disk' => 'templates',
+            'path' => 'buh/deceased',
+            'name' => 'list.xlsx',
+            'origin_name' => 'list.xlsx',
+
+            'description' => 'Список на перечисление АСП за умершего',
+            'writer' => null,
+        ]);
     }
 }

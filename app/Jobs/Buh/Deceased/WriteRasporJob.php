@@ -35,11 +35,13 @@ class WriteRasporJob implements ShouldQueue
     public function handle(): void
     {
         $template = Template::query()
-            ->where('description', 'Распоряжение о назначении выплаты за умершего', 'Распоряжение о назначении выплаты за умершего')
+            ->where('description', 'Распоряжение о назначении выплаты за умершего')
             ->first();
 
-        if ($template === null)
+        if ($template === null){
             Notification::createInfo('Ошибка при формировании распоряжения: не найден файл шаблона', $this->sender);
+            return;
+        }
 
         // Заполняем переменные
         $in_date            = $this->report->in_date->format('d.m.Y');
