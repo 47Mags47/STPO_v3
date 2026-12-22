@@ -48,9 +48,6 @@ class WriteRasporJob implements ShouldQueue
         }
 
         // Заполняем переменные
-        $in_date            = $this->report->in_date->format('d.m.Y');
-        $number             = $this->report->number;
-        $director           = 'Петров П.П.';
         $recipients         = $this->report->recipients->map(fn($recipient, $index) => [
             'row_number'                => $index + 1,
 
@@ -58,12 +55,26 @@ class WriteRasporJob implements ShouldQueue
             'famaly_member_last_name'   => $recipient->famaly_member_last_name,
             'famaly_member_middle_name' => $recipient->famaly_member_middle_name,
 
+            'recipient_last_name'       => $recipient->recipient_last_name,
+            'recipient_first_name'      => $recipient->recipient_first_name,
+            'recipient_middle_name'     => $recipient->recipient_middle_name,
+
             'deceased_first_name'       => $recipient->deceased_first_name,
             'deceased_last_name'        => $recipient->deceased_last_name,
             'deceased_middle_name'      => $recipient->deceased_middle_name,
 
-            'account'                   => $recipient->account,
             'summ'                      => $recipient->summ,
+            'account' => $recipient->is_recipient
+                ? 'Номинальный счет '
+                    . $recipient->account
+                    . ' '
+                    . 'Владелец: '
+                    . $recipient->recipient_last_name
+                    . ' '
+                    . $recipient->recipient_first_name
+                    . ' '
+                    . $recipient->recipient_middle_name
+                : $recipient->account,
         ]);
 
         $total_summ         = (float) $recipients->sum('summ');
@@ -71,7 +82,6 @@ class WriteRasporJob implements ShouldQueue
         $kopecks            = (int) round(($total_summ - floor($total_summ)) * 100);
 
         $total_summ_words   = numberToStr($total_rub);
-        $kopecks_words      = numberToStr($kopecks, 'woman');
 
         $rubles_word        = morphStr($total_rub, 'рубль', 'рубля', 'рублей');
         $kopecks_word       = morphStr($kopecks, 'копейка', 'копейки', 'копеек');
@@ -80,26 +90,18 @@ class WriteRasporJob implements ShouldQueue
         $resultFile         = File::factory()->create([
             'disk' => 'temp',
             'path' => '',
-            'origin_name' => 'Распоряжение о назначении выплаты №'
-                . $this->report->number
-                . ' от '
-                . $this->report->in_date->format('d.m.Y')
-                . '.docx'
+            'origin_name' => 'Распоряжение.docx'
         ]);
 
         try {
             // Формирует документ
             $processor = new TemplateProcessor($template->fullPath);
 
-            $processor->setValue('in_date', $in_date);
-            $processor->setValue('number', $number);
             $processor->setValue('total_summ', $total_rub);
             $processor->setValue('total_summ_words', $total_summ_words);
-            $processor->setValue('kopecks', $kopecks);
-            $processor->setValue('kopecks_words', $kopecks_words);
+            $processor->setValue('kopecks', str_pad($kopecks, 2, '0'));
             $processor->setValue('rubles_word', $rubles_word);
             $processor->setValue('kopecks_word', $kopecks_word);
-            $processor->setValue('director', $director);
 
             if ($recipients->isNotEmpty()) {
                 $processor->cloneRowAndSetValues('row_number', $recipients->values()->all());

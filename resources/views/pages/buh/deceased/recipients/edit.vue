@@ -86,21 +86,21 @@ export default {
             label: 'Фамилия получателя',
             name: 'recipient_last_name',
             value: recipient.recipient_last_name,
-            disabled: isRecipient
+            disabled: !isRecipient
         },
         {
             type: 'string',
             label: 'Имя получателя',
             name: 'recipient_first_name',
             value: recipient.recipient_first_name,
-            disabled: isRecipient
+            disabled: !isRecipient
         },
         {
             type: 'string',
             label: 'Отчество получателя',
             name: 'recipient_middle_name',
             value: recipient.recipient_middle_name,
-            disabled: isRecipient
+            disabled: !isRecipient
         },
         {
             type: 'string',

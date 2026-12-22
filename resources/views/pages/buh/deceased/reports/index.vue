@@ -31,14 +31,8 @@ export default {
         :meta="reports.meta"
         :columns="[
             {
-                title: 'Номер',
-                dataIndex: 'number',
-            },
-            {
-                type: 'date',
-                title: 'От',
-                dataIndex: 'in_date',
-                width: '150px'
+                title: 'Наименование файла',
+                dataIndex: 'name',
             },
         ]"
         :rowLinks="[

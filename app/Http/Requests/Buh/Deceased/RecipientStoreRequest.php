@@ -31,4 +31,11 @@ class RecipientStoreRequest extends FormRequest
             'is_recipient'              => ['nullable', 'boolean'],
         ];
     }
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'is_recipient' => $this->boolean('is_recipient'),
+        ]);
+    }
 }

@@ -15,8 +15,7 @@ return new class extends Migration
         Schema::create('buh__deceased__reports', function (Blueprint $table) {
             $table->id();
 
-            $table->string('number');
-            $table->date('in_date');
+            $table->string('name');
 
             $table->timestamps();
         });
@@ -36,7 +35,7 @@ return new class extends Migration
             $table->string('recipient_first_name');
             $table->string('recipient_middle_name');
 
-            $table->boolean('is_recipient');
+            $table->boolean('is_recipient')->default(false);
 
             $table->string('account');
             $table->float('summ', 2);

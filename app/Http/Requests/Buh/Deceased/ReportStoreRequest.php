@@ -14,8 +14,7 @@ class ReportStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'number' => ['required', 'string', 'min:1', 'max:255'],
-            'in_date' => ['required', 'date'],
+            'name' => ['required', 'string', 'min:1', 'max:255'],
         ];
     }
 }

@@ -16,8 +16,7 @@ class ReportResource extends JsonResource
     {
         return [
             'id'        => $this->id,
-            'number'    => $this->number,
-            'in_date'   => $this->in_date,
+            'name'    => $this->name,
         ];
     }
 }

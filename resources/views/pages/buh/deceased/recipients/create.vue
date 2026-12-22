@@ -34,7 +34,7 @@ export default {
     :inputs="[
         {
             type: 'checkbox',
-            label: 'Детские',
+            label: 'Член семьи не получатель',
             name: 'is_recipient',
             onChange: isRecipientCheckboxChangeHandler
         },
@@ -72,19 +72,19 @@ export default {
             type: 'string',
             label: 'Фамилия получателя',
             name: 'recipient_last_name',
-            disabled: isRecipient
+            disabled: !isRecipient
         },
         {
             type: 'string',
             label: 'Имя получателя',
             name: 'recipient_first_name',
-            disabled: isRecipient
+            disabled: !isRecipient
         },
         {
             type: 'string',
             label: 'Отчество получателя',
             name: 'recipient_middle_name',
-            disabled: isRecipient
+            disabled: !isRecipient
         },
         {
             type: 'string',

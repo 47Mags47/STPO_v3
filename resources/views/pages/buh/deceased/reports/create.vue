@@ -17,13 +17,8 @@ export default {
     :inputs="[
         {
             type: 'string',
-            label: 'Номер',
+            label: 'Наименование файла',
             name: 'number'
-        },
-        {
-            type: 'date',
-            label: 'От',
-            name: 'in_date',
         },
     ]"
 />

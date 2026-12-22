@@ -15,8 +15,7 @@ class Report extends BaseModel
     protected $table = 'buh__deceased__reports';
 
     protected $fillable = [
-        'number',
-        'in_date'
+        'name',
     ];
 
     protected $casts = [

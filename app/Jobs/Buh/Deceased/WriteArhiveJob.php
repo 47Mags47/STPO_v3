@@ -49,7 +49,7 @@ class WriteArhiveJob implements ShouldQueue
         $resultFile = File::factory()->create([
             'disk' => 'temp',
             'path' => '',
-            'origin_name' => 'выплата на ' . $this->report->in_date->format('d.m.Y') . '.zip',
+            'origin_name' => $this->report->name . ' (' . $this->report->created_at->format('d.m.Y H:i') . ').zip',
         ]);
 
         try {

@@ -48,7 +48,7 @@ class WriteBankFileJob implements ShouldQueue
         $resultFile = File::factory()->create([
             'disk' => 'temp',
             'path' => '',
-            'origin_name' => 'bank.csv',
+            'origin_name' => 'Реестр.csv',
         ]);
 
         try {

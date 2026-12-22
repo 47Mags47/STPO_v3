@@ -56,7 +56,7 @@ class WriteListJob implements ShouldQueue
         $resultFile = File::factory()->create([
             'disk' => 'temp',
             'path' => '',
-            'origin_name' => 'Список на перечисление в ПАО Сбербанк.xlsx',
+            'origin_name' => 'Список.xlsx',
         ]);
 
         try {
@@ -85,6 +85,8 @@ class WriteListJob implements ShouldQueue
                 $sheet->getCell("D{$r}")->setValueExplicit((string) $recipient->recipient_middle_name, DataType::TYPE_STRING);
                 $sheet->getCell("E{$r}")->setValueExplicit((string) $recipient->account, DataType::TYPE_STRING);
                 $sheet->getCell("F{$r}")->setValue((float) $recipient->summ);
+
+                $sheet->getStyle("F{$r}")->getNumberFormat()->setFormatCode('#,##0.00');
             }
 
             $lastDataRow = 2 + $count;
@@ -92,6 +94,7 @@ class WriteListJob implements ShouldQueue
             // Итого (в таблице)
             $totalRow = $lastDataRow + 1;
             $sheet->getCell("F{$totalRow}")->setValue($totalSumm);
+            $sheet->getStyle("F{$totalRow}")->getNumberFormat()->setFormatCode('#,##0.00');
 
             // Итого (отдельные)
 
@@ -100,6 +103,8 @@ class WriteListJob implements ShouldQueue
 
             $sheet->getCell("D{$totalCountRow}")->setValue($count);
             $sheet->getCell("D{$totalSummRow}")->setValue($totalSumm);
+
+            $sheet->getStyle("D{$totalSummRow}")->getNumberFormat()->setFormatCode('#,##0.00');
 
             // Сохраняем
             $writer = IOFactory::createWriter($spreadsheet, 'Xlsx');
