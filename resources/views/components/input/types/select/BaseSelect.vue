@@ -227,7 +227,10 @@ export default {
                     (option) => this.getOptionValue(option) === this.value,
                 )
 
-                return `${this.placeholder} ${this.getOptionLabel(option) ?? ""}`;
+                if (this.getOptionLabel(option))
+                    return this.getOptionLabel(option)
+                else
+                    return this.placeholder
             }
 
             return
