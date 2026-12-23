@@ -77,6 +77,7 @@ export default {
         flex-direction: column
         gap: 10px
         padding: 0 10px
+        z-index: 11
         .header
             font-weight: 600
             line-height: 1.3
