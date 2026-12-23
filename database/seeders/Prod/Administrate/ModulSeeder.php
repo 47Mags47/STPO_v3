@@ -216,5 +216,6 @@ class ModulSeeder extends Seeder
             'route_name'    => 'buh.deceased.reports.index',
             'group_id'      => ModulGroup::byCode('deceased')->id,
         ]);
+        $modul->permissions()->attach(Permission::byCode('deceased_worker'));
     }
 }
