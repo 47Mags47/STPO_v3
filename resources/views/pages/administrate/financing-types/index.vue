@@ -25,15 +25,18 @@ export default {
             {
                 title: 'Наименование',
                 dataIndex: 'name',
+                hasSort: true,
             },
             {
                 title: 'Наименование в ASP',
                 dataIndex: 'asp_name',
+                hasSort: true,
             },
             {
-                title: 'Код FSD',
+                title: 'Код СФР',
                 dataIndex: 'sfr_fsd_code',
-                width: '100px',
+                width: '120px',
+                hasSort: true,
             },
         ]"
     />

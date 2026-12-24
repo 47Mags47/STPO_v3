@@ -27,7 +27,6 @@ export default {
 
     mounted() {
         this.isRecipient = this.recipient.is_recipient
-        console.log(this.recipient.is_recipient)
     }
 }
 </script>

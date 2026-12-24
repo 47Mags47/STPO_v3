@@ -244,7 +244,7 @@ export default {
 
             this.visibleColumns.forEach(col => {
                 headValues.push({
-                    hasFilter:  col.filterName && this.localTable.meta.filters?.[col.filterName],
+                    hasFilter:  (col.filterName || col.dataIndex) && this.localTable.meta.filters?.[(col.filterName ?? col.dataIndex)],
                     hasSort:    col.hasSort ? true : false,
                     sortName:   col.hasSort ? col.sortName ?? col.dataIndex : null,
                     title:      col.title ?? '',

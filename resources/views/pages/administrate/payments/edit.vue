@@ -38,11 +38,22 @@ export default {
             value: payment.name,
         },
         {
-            type: 'singleSelect',
+            type: 'singleSelectPopup',
             name: 'law_id',
             label: 'Закон',
-            options: laws,
-            value: payment.law
+            url: route('administrate.laws.index'),
+            value: payment.law,
+            columns: [
+                {
+                    title: 'Номер',
+                    dataIndex: 'number',
+                    width: '125px'
+                },
+                {
+                    title: 'Наименование',
+                    dataIndex: 'name',
+                },
+            ]
         }
     ]"
 />

@@ -15,10 +15,26 @@ class FinancingType extends BaseModel
 
     public $timestamps = false;
 
-    protected $fillable = [
-        'name',
-        'sfr_fsd_code',
-        'asp_name',
+    public static array $columns = [
+        'name' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'sfr_fsd_code' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'asp_name' => [
+            'fillable' => true,
+            'sortable'   => true,
+            'searchable' => true,
+        ],
+    ];
+
+    public static array $sort = [
+        'name' => 'asc'
     ];
 
     ### Методы

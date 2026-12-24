@@ -34,6 +34,7 @@ export default {
             {
                 title: 'Наименование',
                 dataIndex: 'name',
+                hasSort: true
             }
         ]"
     />

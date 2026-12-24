@@ -18,6 +18,9 @@ class PaymentController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return Payment::getResource();
+
         return Inertia::render('administrate/payments/index', [
             'payments' => fn() => Payment::getResource(),
         ]);

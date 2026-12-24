@@ -16,7 +16,7 @@ class TemplateUpdateRequest extends FormRequest
     {
         return [
             'description'   => ['required', 'string', 'min:1'],
-            'writer'        => ['nullable', 'string', 'max:255'],
+            'writer'        => ['nullable', 'string', 'min:1', 'max:255'],
             'file_id'       => ['nullable', 'exists:' . UploadFile::class . ',id'],
         ];
     }

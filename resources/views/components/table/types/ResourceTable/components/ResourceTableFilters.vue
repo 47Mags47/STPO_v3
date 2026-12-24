@@ -94,6 +94,25 @@ export default {
                     break;
                 }
 
+                case 'monthFilter':
+                    if (!value)
+                        break
+
+                    const year  = value.getFullYear()
+                    const month = ('0' + (value.getMonth() + 1)).slice(-2)
+
+                    filters[filter.name] = `${year}-${month}`
+                    break
+
+                case 'numberBetweenFilter':
+                    if (!value.from)
+                        delete value.from
+                    if (!value.to)
+                        delete value.to
+
+                    filters[filter.name] = {...value}
+                    break
+
                 default:
                     filters[filter.name] = value;
             }

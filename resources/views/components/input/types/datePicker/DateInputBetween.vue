@@ -57,10 +57,6 @@ export default {
         },
 
         // OTHER
-        isRange: {
-            type: Boolean,
-            default: false,
-        },
         isFilter: {
             type: Boolean,
             default: false,

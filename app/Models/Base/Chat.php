@@ -34,11 +34,15 @@ class Chat extends BaseModel
                 'message'      => $message,
 
                 'type_id'      => NotificationType::byCode('message'),
-                'context'      => ['chat_id' => $this->id],
+                'context'      => [
+                    'chat_id' => $this->id,
+                    'target_url' => route('appeal.appeals.show', ['appeal' => $this->appeal->id]) // HACK Поменять на поиск типа чата
+                ],
             ]));
     }
 
-    public function postSystemMessage(string $message){
+    public function postSystemMessage(string $message)
+    {
         ChatMessage::factory()->create([
             'message' => $message,
             'sender_id' => null,

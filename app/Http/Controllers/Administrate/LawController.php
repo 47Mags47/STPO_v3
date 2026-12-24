@@ -17,6 +17,9 @@ class LawController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return Law::getResource();
+
         return Inertia::render('administrate/laws/index', [
             'laws' => fn() => Law::getResource(),
         ]);

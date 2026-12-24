@@ -16,7 +16,7 @@ class CityUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'  => ['required', 'string', 'max:255', 'unique:' . City::class . ',name,'. $this->route('city')->id],
+            'name'  => ['required', 'string', 'min:1', 'max:255', 'unique:' . City::class . ',name,'. $this->route('city')->id],
         ];
     }
 }

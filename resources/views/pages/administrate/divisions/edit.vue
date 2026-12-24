@@ -30,12 +30,18 @@ export default {
                 placeholder: division.name,
             },
             {
-                type: 'singleSelect',
+                type: 'singleSelectPopup',
                 name: 'city_id',
                 label: 'Город',
-                options: cities,
+                url: route('administrate.cities.index'),
                 value: division.city,
-                placeholder: 'Выберите город',
+                columns: [
+                    {
+                        title: 'Наименование',
+                        dataIndex: 'name',
+                        hasSort: true
+                    }
+                ]
             },
         ]"
     >

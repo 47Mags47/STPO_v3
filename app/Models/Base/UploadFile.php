@@ -16,9 +16,13 @@ class UploadFile extends FileModel
     ##################################################
     protected $table = 'base__file_uploads';
 
-    protected $fillable = [
-        'file_id',
-        'totalChunks',
+    public static array $columns = [
+        'file_id' => [
+            'fillable' => true
+        ],
+        'totalChunks' => [
+            'fillable' => true
+        ],
     ];
 
     public static string|null $storage_file_disk = 'uploads';

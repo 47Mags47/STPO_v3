@@ -12,6 +12,7 @@ export default {
         PasswordInput:              defineAsyncComponent(() => import('./types/PasswordInput.vue')),
         LoginInput:                 defineAsyncComponent(() => import('./types/LoginInput.vue')),
         NumberInput:                defineAsyncComponent(() => import('./types/NumberInput.vue')),
+        NumberBetweenInput:         defineAsyncComponent(() => import('./types/NumberBetween.vue')),
         SearchInput:                defineAsyncComponent(() => import('./types/SearchInput.vue')),
 
         SwitcherInput:              defineAsyncComponent(() => import('./types/SwitcherInput.vue')),
@@ -35,6 +36,7 @@ export default {
         DateFilter:                 defineAsyncComponent(() => import('./types/filter/types/DateFilter.vue')),
         MultiSelectFilter:          defineAsyncComponent(() => import('./types/filter/types/MultiSelectFilter.vue')),
         MultiSelectPopupFilter:     defineAsyncComponent(() => import('./types/filter/types/MultiSelectPopupFilter.vue')),
+        NumberBetweenFilter:        defineAsyncComponent(() => import('./types/filter/types/NumberBetweenFilter.vue')),
 
         // OTHER
         DatePicker:                 defineAsyncComponent(() => import('./types/datePicker/DatePicker.vue')),
@@ -46,14 +48,15 @@ export default {
             default: 'string',
             validator(value) {
                 const validTypes = [
-                    'string', 'text', 'number', 'phone', 'email', 'search', 'password', 'login',
+                    'string', 'text', 'number', 'numberBetween', 'phone', 'email', 'search', 'password', 'login',
                     'checkbox', 'radio', 'switcher',
                     'bigFile', 'bigFiles',
                     'date', 'month',
                     'monthSelect', 'yearSelect', 'singleSelect', 'multiSelect',
                     'singleSelectPopup', 'multiSelectPopup',
+                    'numberBetweenFilter',
                     'checkboxFilter',
-                    'dateFilter',
+                    'dateFilter', 'monthFilter',
                     'multiSelectFilter', 'multiSelectPopupFilter',
                 ];
 
@@ -79,6 +82,7 @@ export default {
     <StringInput                v-if="type === 'string'                 && !hidden"                             v-bind="$attrs" />
     <TextInput                  v-if="type === 'text'                   && !hidden"                             v-bind="$attrs" />
     <NumberInput                v-if="type === 'number'                 && !hidden"                             v-bind="$attrs" />
+    <NumberBetweenInput         v-if="type === 'numberBetween'          && !hidden"                             v-bind="$attrs" />
     <PhoneInput                 v-if="type === 'phone'                  && !hidden"                             v-bind="$attrs" />
     <EmailInput                 v-if="type === 'email'                  && !hidden"                             v-bind="$attrs" />
     <PasswordInput              v-if="type === 'password'               && !hidden"                             v-bind="$attrs" />
@@ -104,8 +108,10 @@ export default {
     <!-- FILTERS -->
     <CheckboxFilter             v-if="type === 'checkboxFilter'         && !hidden"                hasClear     v-bind="$attrs" />
     <DateFilter                 v-if="type === 'dateFilter'             && !hidden"                hasClear     v-bind="$attrs" />
+    <DateFilter                 v-if="type === 'monthFilter'            && !hidden"  mode="month"  hasClear     v-bind="$attrs" />
     <MultiSelectFilter          v-if="type === 'multiSelectFilter'      && !hidden"                hasClear     v-bind="$attrs" />
     <MultiSelectPopupFilter     v-if="type === 'multiSelectPopupFilter' && !hidden"                hasClear     v-bind="$attrs" />
+    <NumberBetweenFilter        v-if="type === 'numberBetweenFilter'    && !hidden"                hasClear     v-bind="$attrs" />
 
     <!-- OTHER -->
     <DatePicker                 v-if="type === 'date'                   && !hidden"                             v-bind="$attrs" />

@@ -7,9 +7,9 @@ use App\Models\Base\User;
 
 class ThemePolicy
 {
-    public function viewAny(User $user): bool
+    public function viewAny(): bool
     {
-        return $user->hasPermission('appeal_work');
+        return true;
     }
 
     public function create(User $user): bool

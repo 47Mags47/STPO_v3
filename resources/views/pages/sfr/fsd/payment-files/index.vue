@@ -20,23 +20,38 @@ export default {
                 title: 'Месяц',
                 dataIndex: 'in_date',
                 width: '125px',
+                hasSort: true,
             },
             {
                 title: 'Наименование',
                 dataIndex: 'file.name',
+                hasSort: true,
             },
             {
                 title: 'Загружено',
                 dataIndex: 'payments.count',
-                width: '100px',
+                width: '125px',
                 position: 'center-left'
             },
             {
                 title: 'Ошибок',
                 dataIndex: 'file.errors',
-                width: '100px',
-                position: 'center-left'
+                width: '125px',
+                position: 'center-left',
+                hasSort: true,
             },
+        ]"
+        :filters="[
+            {
+                type: 'monthFilter',
+                label: 'Месяц',
+                name: 'in_date'
+            },
+            {
+                type: 'numberBetweenFilter',
+                label: 'Ошибки',
+                name: 'errors'
+            }
         ]"
     />
 </template>

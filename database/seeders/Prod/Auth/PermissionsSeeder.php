@@ -13,8 +13,6 @@ class PermissionsSeeder extends Seeder
      */
     public function run(): void
     {
-        Permission::create(['code' => 'permission_assigning',           'name' => 'Назначение разрешений']);
-
         ### Administrate
         ##################################################
         Permission::create(['code' => 'city_administrate',              'name' => 'Работа со справочником городов',                 'group_id' => PermissionGroup::byCode('glossary_writer')->id]);

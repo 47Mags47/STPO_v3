@@ -12,7 +12,7 @@ class LawPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->hasPermission('laws_administrate');
+        return true;
     }
 
     /**

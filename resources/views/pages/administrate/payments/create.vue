@@ -1,6 +1,7 @@
 <script>
 import { usePage } from '@inertiajs/vue3';
 import { ResourceForm } from '@components';
+import { route } from 'ziggy-js';
 
 export default {
     components:{
@@ -34,10 +35,21 @@ export default {
             label: 'Наименование',
         },
         {
-            type: 'singleSelect',
+            type: 'singleSelectPopup',
             name: 'law_id',
             label: 'Закон',
-            options: laws,
+            url: route('administrate.laws.index'),
+            columns: [
+                {
+                    title: 'Номер',
+                    dataIndex: 'number',
+                    width: '125px'
+                },
+                {
+                    title: 'Наименование',
+                    dataIndex: 'name',
+                },
+            ]
         }
     ]"
 />

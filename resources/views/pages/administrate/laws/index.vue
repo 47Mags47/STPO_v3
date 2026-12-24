@@ -25,11 +25,13 @@ export default {
             {
                 title: 'Номер',
                 dataIndex: 'number',
-                width: '125px'
+                hasSort: true,
+                width: '125px',
             },
             {
                 title: 'Наименование',
                 dataIndex: 'name',
+                hasSort: true,
             },
         ]"
     />

@@ -25,11 +25,17 @@ export default {
                 placeholder: 'Введите наименование',
             },
             {
-                type: 'singleSelect',
+                type: 'singleSelectPopup',
                 name: 'city_id',
                 label: 'Город',
-                options: cities,
-                placeholder: 'Выберите город',
+                url: route('administrate.cities.index'),
+                columns: [
+                    {
+                        title: 'Наименование',
+                        dataIndex: 'name',
+                        hasSort: true
+                    }
+                ]
             },
         ]"
     >

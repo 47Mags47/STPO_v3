@@ -17,10 +17,22 @@ class Theme extends BaseModel
     ##################################################
     protected $table = 'appeal__themes';
 
-    protected $fillable = [
-        'name',
-        'group_id',
-        'is_default'
+    public static array $columns = [
+        'name' => [
+            'fillable' => true,
+            'sortable' => true,
+        ],
+        'group_id' => [
+            'fillable' => true,
+        ],
+        'is_default' => [
+            'fillable' => true,
+        ],
+
+        'group.name'=> [
+            'sortable' => true,
+            'filterable' => false,
+        ]
     ];
 
     public static function booted()

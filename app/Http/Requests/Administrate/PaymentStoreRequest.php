@@ -11,8 +11,8 @@ class PaymentStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'code'      => ['required', 'string', 'max:255', 'unique:'. Payment::class .',code'],
-            'name'      => ['required', 'string', 'max:255', 'unique:'. Payment::class .',name'],
+            'code'      => ['required', 'string', 'min:1', 'max:255', 'unique:'. Payment::class .',code'],
+            'name'      => ['required', 'string', 'min:1', 'max:255', 'unique:'. Payment::class .',name'],
             'kbk'       => ['required', 'string', 'regex:/[0-9]{20}/'],
             'law_id'    => ['required', 'exists:' . Law::class .',id']
         ];

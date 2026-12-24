@@ -13,12 +13,10 @@ class {{ class }} extends BaseModel
     ##################################################
     protected $table = '';
 
-    protected $fillable = [];
-
-    public array $searchCollumns = [
-        'code',
-        'name',
-        'number'
+    public static array $columns = [
+        'id' => [
+            'sortable' => true,
+        ],
     ];
 
     ### Методы

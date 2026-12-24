@@ -14,9 +14,21 @@ class Law extends BaseModel
     ##################################################
     protected $table = 'administrate__laws';
 
-    protected $fillable = [
-        'number',
-        'name'
+    public static array $columns = [
+        'number' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'name' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+    ];
+
+    public static array $sort = [
+        'name' => 'asc'
     ];
 
     ### Методы

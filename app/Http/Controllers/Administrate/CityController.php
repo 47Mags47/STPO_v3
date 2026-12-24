@@ -19,6 +19,9 @@ class CityController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return City::getResource();
+
         return Inertia::render('administrate/cities/index', [
             'cities' => fn() => City::getResource(),
         ]);

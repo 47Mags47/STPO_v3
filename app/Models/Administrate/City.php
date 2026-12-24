@@ -16,9 +16,16 @@ class City extends BaseModel
     ##################################################
     protected $table = 'administrate__cities';
 
-    protected $fillable = [
-        'id',
-        'name'
+    public static array $columns = [
+        'name' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+    ];
+
+    public static array $sort = [
+        'name' => 'asc'
     ];
 
     ### Методы
@@ -27,7 +34,8 @@ class City extends BaseModel
 
     ### Связи
     ##################################################
-    public function divisions(): HasMany {
+    public function divisions(): HasMany
+    {
         return $this->hasMany(Division::class);
     }
 }

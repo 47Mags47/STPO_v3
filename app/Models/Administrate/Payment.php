@@ -14,11 +14,32 @@ class Payment extends BaseModel
     ##################################################
     protected $table = 'administrate__payments';
 
-    protected $fillable = [
-        'code',
-        'name',
-        'kbk',
-        'law_id'
+    public static array $columns = [
+        'code' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'name' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'kbk' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'law_id' => [
+            'fillable' => true,
+        ],
+        'law.name' => [
+            'filterable' => true
+        ]
+    ];
+
+    public static array $sort = [
+        'code' => 'asc'
     ];
 
     ### Методы
