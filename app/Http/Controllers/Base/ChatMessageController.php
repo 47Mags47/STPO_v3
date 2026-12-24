@@ -25,7 +25,7 @@ class ChatMessageController extends Controller
             return abort(403);
 
         $message = ChatMessage::factory()->create([
-            'message'   => $request->has('files') ? 'Файл(ы)' : $request->input('message'),
+            'message'   => $request->input('message'),
             'sender_id' => user()->id,
             'chat_id'   => $chat->id,
         ]);
