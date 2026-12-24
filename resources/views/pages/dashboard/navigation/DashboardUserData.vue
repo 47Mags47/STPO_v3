@@ -1,14 +1,15 @@
 <script>
-import { usePage } from "@inertiajs/vue3";
-import { DashboardLayout } from "@layouts";
-import { ResourceForm, Ico, Input } from '@components';
+import { usePage, router }                  from "@inertiajs/vue3";
+import { DashboardLayout }                  from "@layouts";
+import { ResourceForm, Ico, Input, Button } from '@components';
 
 export default {
     components: {
         DashboardLayout,
         ResourceForm,
         Input,
-        Ico
+        Ico,
+        Button
     },
     data() {
         return {
@@ -43,6 +44,10 @@ export default {
 
             this.avatarPreview = URL.createObjectURL(file);
         },
+
+        emailClickHandler(e) {
+            router.post(route('verification.send'))
+        }
     },
     computed: {
         current_user: () => usePage().props.current_user.data,
@@ -53,7 +58,7 @@ export default {
             const warnings = []
 
             if (!this.isEmailVerified)
-                warnings.push('Почта не подтверждена!')
+                warnings.push({ type: 'email', text: 'Почта не подтверждена!' })
 
             return warnings
         },
@@ -192,12 +197,25 @@ export default {
                     />
                 </div>
 
-                <div
-                    v-if="warnings.length !== 0"
+                <ul
+                    v-if="warnings.length"
                     class="warnings-form"
                 >
-                    <span v-for="warning in warnings"> {{ warning }} </span>
-                </div>
+                    <template
+                        v-for="(warning, index) in warnings"
+                        :key="index"
+                    >
+                        <li v-if="warning.type === 'email'">
+                            <span class="warning-text-wrapper"> {{ warning.text }} </span>
+                            <Button type="main" @click="emailClickHandler" v-tooltip="'Отправить запрос повторно'">
+                                <Ico type="arrow-rotate-left" />
+                            </Button>
+                        </li>
+                        <li v-else>
+                            <span class="warning-text-wrapper"> {{ warning.text }} </span>
+                        </li>
+                    </template>
+                </ul>
 
             </template>
         </ResourceForm>
@@ -213,6 +231,32 @@ export default {
     padding: 7px
     border-left: 6px solid var(--warning-border-color)
     margin-top: 14px
+    font-size: 14px
+
+    > li
+        position: relative
+        width: 100%
+        font-size: 1rem
+        display: flex
+        align-items: center
+        justify-content: space-between
+
+        .warning-text-wrapper
+            display: flex
+            align-items: center
+            gap: .6rem
+
+            &::before
+                content: ''
+                flex: 0 0 5px
+                width: 5px
+                height: 5px
+                border-radius: 50%
+                background: currentColor
+
+        :deep(button)
+            height: 30px
+
 .avatar-wrapper
     position: relative
     overflow: hidden
