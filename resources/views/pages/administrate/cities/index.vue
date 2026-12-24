@@ -6,17 +6,9 @@ export default {
     components: {
         Table,
     },
+
     computed: {
         cities: () => usePage().props.cities,
-    },
-    setup() {
-        const columns = [
-            {
-                title: "Наименование",
-                dataIndex: "name",
-            },
-        ];
-        return { columns };
     },
 };
 </script>

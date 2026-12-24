@@ -10,8 +10,10 @@ export default {
     },
 
     props: {
-        type:    String,
-        default: 'main'
+        type: {
+            type:    String,
+            default: 'main'
+        }
     }
 }
 </script>

@@ -92,7 +92,6 @@ export default {
         openClickHandler(e) {
             this.localIsOpen = !this.localIsOpen
 
-            console.log(e)
             this.onClick(e)
         },
 

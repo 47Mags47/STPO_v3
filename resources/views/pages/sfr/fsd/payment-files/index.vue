@@ -50,7 +50,7 @@ export default {
             {
                 type: 'numberBetweenFilter',
                 label: 'Ошибки',
-                name: 'errors'
+                name: 'file.errors',
             }
         ]"
     />
