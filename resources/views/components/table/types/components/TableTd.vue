@@ -171,8 +171,8 @@ td
     display: flex
 
     :deep(button)
+        min-width: 35px
         width: fit-content
-        padding: 8px
 
     &.top-left
         justify-content: flex-start

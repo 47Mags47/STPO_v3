@@ -72,6 +72,10 @@ export default {
                 this.status = data.status
             });
     },
+
+    beforeUnmount() {
+        Echo.leave('statuses');
+    }
 }
 </script>
 

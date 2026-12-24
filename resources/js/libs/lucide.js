@@ -93,5 +93,7 @@ export {
 
     Lock                        as lock,
 
+    MailCheck                   as 'mail-check',
+
     CircleQuestionMark,
 } from '@lucide/vue';

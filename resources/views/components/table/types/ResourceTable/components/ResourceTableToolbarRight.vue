@@ -14,7 +14,7 @@ export default {
     props: {
         actions: {
             type: Array,
-            default: () => [],
+            default: () => ([]),
         },
         hasCreateButton: {
             type: Boolean,
@@ -66,8 +66,4 @@ export default {
     .resource-table-actions-container
         display: flex
         gap: 10px
-        .button
-            padding: 9px
-            width: 35px
-            height: 35px
 </style>

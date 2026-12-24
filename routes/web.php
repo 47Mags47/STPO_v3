@@ -65,7 +65,7 @@ Route::middleware(['auth'])->group(function () {
             // HACK создать страницу "вам необходимо подтвердить Email" маршрут ниже
             Route::get('/verify',                                       [App\Http\Controllers\Auth\EmailController::class, 'notice'])->name('notice');
             Route::get('/verify/{id}/{hash}',                           [App\Http\Controllers\Auth\EmailController::class, 'verify'])->name('verify')->middleware(['signed']);
-            Route::get('/verification-notification',                    [App\Http\Controllers\Auth\EmailController::class, 'send'])->name('send')->middleware(['throttle:6,1']);
+            Route::post('/verification-notification',                   [App\Http\Controllers\Auth\EmailController::class, 'send'])->name('send')->middleware(['throttle:6,1']);
         });
 
         Route::prefix('email')->controller(App\Http\Controllers\Auth\EmailController::class)->group(function () {

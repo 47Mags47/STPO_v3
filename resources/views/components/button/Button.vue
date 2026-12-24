@@ -20,5 +20,5 @@ export default {
 
 <template>
     <MainButton v-if="type === 'main'"      v-bind="$attrs"> <slot /> </MainButton>
-    <RedButton  v-if="type === 'red'"       v-bind="$attrs"> <slot /> </RedButton>
+    <RedButton  v-else-if="type === 'red'"  v-bind="$attrs"> <slot /> </RedButton>
 </template>
