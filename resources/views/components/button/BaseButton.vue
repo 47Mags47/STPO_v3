@@ -70,7 +70,7 @@ button
 
     border: none
     color: var(--button-text)
-    padding: 5px
+    padding: 8px
 
     border-radius: $button-border-radius
 
