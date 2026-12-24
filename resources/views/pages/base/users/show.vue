@@ -1,10 +1,10 @@
 <script>
-import { usePage }                  from "@inertiajs/vue3";
-import { ResourceForm, Table, Ico } from '@components';
+import { usePage }          from "@inertiajs/vue3";
+import { Form, Table, Ico } from '@components';
 
 export default {
     components: {
-        ResourceForm,
+        Form,
         Table,
         Ico
     },
@@ -18,7 +18,8 @@ export default {
 </script>
 
 <template>
-    <ResourceForm
+    <Form
+        type="resource"
         :has-submit="false"
         :inputs="[
             {
@@ -96,7 +97,7 @@ export default {
                 ]"
             />
         </template>
-    </ResourceForm>
+    </Form>
 </template>
 
 <style lang="sass" scoped>

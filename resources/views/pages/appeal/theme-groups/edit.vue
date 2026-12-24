@@ -1,10 +1,10 @@
 <script>
-import { usePage }      from '@inertiajs/vue3';
-import { ResourceForm } from '@components';
+import { usePage }  from '@inertiajs/vue3';
+import { Form }     from '@components';
 
 export default {
     components: {
-        ResourceForm,
+        Form,
     },
     data() {
         const theme_group = usePage().props.theme_group.data;
@@ -15,7 +15,8 @@ export default {
 </script>
 
 <template>
-    <ResourceForm
+    <Form
+        type="resource"
         header="Редактировать запись (Группы тем обращений)"
         sbm="Сохранить"
         method="PUT"
@@ -38,6 +39,5 @@ export default {
                 value: theme_group.name,
             },
         ]"
-    >
-    </ResourceForm>
+    />
 </template>

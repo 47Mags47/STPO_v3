@@ -17,6 +17,6 @@ export default {
 </script>
 
 <template>
-    <ResourceTable      v-if="type === 'main'" v-bind="$attrs" />
-    <ResourceFileTable  v-if="type === 'file'" v-bind="$attrs" />
+    <ResourceTable      v-if     ="type === 'main'" v-bind="$attrs" />
+    <ResourceFileTable  v-else-if="type === 'file'" v-bind="$attrs" />
 </template>

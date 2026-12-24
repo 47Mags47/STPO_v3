@@ -1,15 +1,16 @@
 <script>
-import { ResourceForm } from '@components';
+import { Form } from '@components';
 
 export default {
     components: {
-        ResourceForm,
+        Form,
     },
 };
 </script>
 
 <template>
-    <ResourceForm
+    <Form
+        type="resource"
         header="Новая запись (Группа модулей)"
         sbm="Добавить"
         :action="route('administrate.modul-groups.store')"
@@ -27,6 +28,5 @@ export default {
                 placeholder: 'Введите наименование',
             },
         ]"
-    >
-    </ResourceForm>
+    />
 </template>

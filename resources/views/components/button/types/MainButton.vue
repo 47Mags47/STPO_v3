@@ -9,15 +9,15 @@ export default {
 </script>
 
 <template>
-    <BaseButton>
-        <template v-if="'default' in $slots">
-            <slot name="default" />
+    <BaseButton class="main">
+        <template v-for="(_, name) in $slots" #[name]="slotData">
+            <slot :name="name" v-bind="slotData || {}" />
         </template>
     </BaseButton>
 </template>
 
 <style lang="sass" scoped>
-button
+button.main
     background: var(--button-background-color)
     &:hover, &.active
         background: var(--button-background-color-hover)

@@ -1,12 +1,12 @@
 <script>
-import { usePage } from "@inertiajs/vue3";
-import { DashboardLayout } from "@layouts";
-import { ResourceForm } from '@components';
+import { usePage }          from "@inertiajs/vue3";
+import { DashboardLayout }  from "@layouts";
+import { Form }             from '@components';
 
 export default {
     components: {
         DashboardLayout,
-        ResourceForm
+        Form
     },
 
     computed: {
@@ -36,12 +36,11 @@ export default {
 
 <template>
     <DashboardLayout>
-        <ResourceForm
+        <Form
             header="Смена пароля"
             :inputs="inputsForm"
             :action="route('password.update', { user: current_user.id })"
             method="put"
-        >
-        </ResourceForm>
+        />
     </DashboardLayout>
 </template>

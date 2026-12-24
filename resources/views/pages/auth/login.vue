@@ -1,17 +1,18 @@
 <script>
-import { Link }         from "@inertiajs/vue3";
-import { ResourceForm } from '@components';
+import { Link } from "@inertiajs/vue3";
+import { Form } from '@components';
 
 export default {
     components: {
-        ResourceForm,
+        Form,
         Link,
     },
 };
 </script>
 
 <template>
-    <ResourceForm
+    <Form
+        type="resource"
         header="Вход"
         sbm="Войти"
         :action="route('auth.users.login')"
@@ -38,5 +39,5 @@ export default {
         <template #footer>
             <Link :href="route('auth.users.create')"> Зарегистрироваться </Link>
         </template>
-    </ResourceForm>
+    </Form>
 </template>

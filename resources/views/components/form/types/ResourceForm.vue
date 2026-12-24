@@ -1,9 +1,8 @@
 <script>
-import VerticalForm from "./VerticalForm.vue";
-import Button from "../button/Button.vue";
-import Input from "../input/Input.vue";
-import { defineAsyncComponent } from "vue";
-import FormItem from "../other/FormItem.vue";
+import VerticalForm from "./components/VerticalForm.vue";
+import FormItem     from "./components/FormItem.vue";
+import Button       from "../../button/Button.vue";
+import Input        from "../../input/Input.vue";
 
 export default {
     slots: ["default"],
