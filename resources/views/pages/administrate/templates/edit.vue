@@ -1,10 +1,10 @@
 <script>
-import { usePage } from '@inertiajs/vue3';
-import { ResourceForm } from '@components';
+import { usePage }  from '@inertiajs/vue3';
+import { Form }     from '@components';
 
 export default {
     components: {
-        ResourceForm,
+        Form,
     },
     computed: {
         template: () => usePage().props.template.data,
@@ -13,7 +13,8 @@ export default {
 </script>
 
 <template>
-    <ResourceForm
+    <Form
+        type="resource"
         header="Редактировать запись (Шаблон)"
         method="PUT"
         :action="route('administrate.templates.update', { template: template.id })"
@@ -36,6 +37,5 @@ export default {
                 placeholder: 'test'
             },
         ]"
-    >
-    </ResourceForm>
+    />
 </template>

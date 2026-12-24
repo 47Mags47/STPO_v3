@@ -1,11 +1,10 @@
 <script>
-import { usePage } from '@inertiajs/vue3';
-import { ResourceForm } from '@components';
-import { route } from 'ziggy-js';
+import { usePage }  from '@inertiajs/vue3';
+import { Form }     from '@components';
 
 export default {
     components:{
-        ResourceForm,
+        Form,
     },
     computed: {
         bank_contract: () => usePage().props.bank_contract.data
@@ -14,7 +13,7 @@ export default {
 </script>
 
 <template>
-<ResourceForm
+<Form
     header="Новая запись (Договора с банками)"
     method="PUT"
     :action="route('payment.bank-contracts.update', { bank_contract: bank_contract.id })"

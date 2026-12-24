@@ -1,10 +1,10 @@
 <script>
-import { usePage } from '@inertiajs/vue3';
-import { ResourceForm } from '@components';
+import { usePage }  from '@inertiajs/vue3';
+import { Form }     from '@components';
 
 export default {
     components: {
-        ResourceForm,
+        Form,
     },
     computed: {
         cities: () => usePage().props.cities?.data
@@ -13,7 +13,8 @@ export default {
 </script>
 
 <template>
-    <ResourceForm
+    <Form
+        type="resource"
         header="Новая запись (организация)"
         sbm="Добавить"
         :action="route('administrate.divisions.store')"
@@ -38,6 +39,5 @@ export default {
                 ]
             },
         ]"
-    >
-    </ResourceForm>
+    />
 </template>

@@ -1,11 +1,11 @@
 <script>
-import { ResourceForm } from '@components';
-import { usePage } from '@inertiajs/vue3';
-import { route } from 'ziggy-js';
+import { Form }     from '@components';
+import { usePage }  from '@inertiajs/vue3';
+import { route }    from 'ziggy-js';
 
 export default {
     components:{
-        ResourceForm,
+        Form,
     },
 
     data() {
@@ -27,7 +27,8 @@ export default {
 </script>
 
 <template>
-<ResourceForm
+<Form
+    type="resource"
     header="Новая запись (Получатель)"
     sbm="Добавить"
     :action="route('buh.deceased.recipients.store', { report: report.id })"

@@ -44,7 +44,7 @@ export default {
             </div>
         </div>
 
-        <Button type="main" class="user-info-container" v-if="current_user" @click="toDashboard">
+        <Button class="user-info-container" v-if="current_user" @click="toDashboard">
             <img :src="current_user.avatar"
                 class="rounded-full h-full aspect-square"
             />
@@ -94,6 +94,7 @@ export default {
         align-items: center
         gap: 10px
         width: fit-content
+        height: 100%
         white-space: nowrap
 
         padding: 7px 10px

@@ -1,15 +1,16 @@
 <script>
-import { ResourceForm } from '@components';
+import { Form } from '@components';
 
 export default {
     components:{
-        ResourceForm,
+        Form,
     },
 }
 </script>
 
 <template>
-<ResourceForm
+<Form
+    type="resource"
     header="Новая запись (закон)"
     sbm="Добавить"
     :action="route('administrate.laws.store')"

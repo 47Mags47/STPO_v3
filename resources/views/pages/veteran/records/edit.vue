@@ -1,12 +1,10 @@
 <script>
-import {
-    ResourceForm,
-} from "@components";
 import { usePage } from "@inertiajs/vue3";
+import { Form } from "@components";
 
 export default {
     components: {
-        ResourceForm,
+        Form,
     },
 
     computed: {
@@ -17,7 +15,7 @@ export default {
 </script>
 
 <template>
-    <ResourceForm
+    <Form
         header="Редактирование записи"
         :action="route('veteran-work.records.update', { report: report.id, record: record.id })"
         method="put"

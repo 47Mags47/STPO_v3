@@ -12,13 +12,30 @@ export default {
     props: {
         type: {
             type: String,
-            default: 'blue'
+            default: 'main'
         }
     },
 }
 </script>
 
 <template>
-    <MainButton v-if="type === 'main'"      v-bind="$attrs"> <slot /> </MainButton>
-    <RedButton  v-else-if="type === 'red'"  v-bind="$attrs"> <slot /> </RedButton>
+    <MainButton v-if="type === 'main'" v-bind="$attrs">
+        <template
+            v-for="(_, name) in $slots"
+            :key="name"
+            #[name]="slotData"
+        >
+            <slot :name="name" v-bind="slotData || {}" />
+        </template>
+    </MainButton>
+
+    <RedButton v-else-if="type === 'red'" v-bind="$attrs">
+        <template
+            v-for="(_, name) in $slots"
+            :key="name"
+            #[name]="slotData"
+        >
+            <slot :name="name" v-bind="slotData || {}" />
+        </template>
+    </RedButton>
 </template>

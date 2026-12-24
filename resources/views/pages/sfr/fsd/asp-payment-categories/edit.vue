@@ -1,10 +1,10 @@
 <script>
-import { usePage } from '@inertiajs/vue3';
-import { ResourceForm } from '@components';
+import { usePage }  from '@inertiajs/vue3';
+import { Form }     from '@components';
 
 export default {
     components:{
-        ResourceForm,
+        Form,
     },
     computed: {
         category: () => usePage().props.category.data,
@@ -14,7 +14,7 @@ export default {
 </script>
 
 <template>
-    <ResourceForm
+    <Form
         header="Редактировать запись (Категория АСП)"
         method="PUT"
         :action="route('sfr.fsd.asp-payment-categories.update', { asp_payment_category: category.id })"
@@ -30,7 +30,7 @@ export default {
                 name: 'sfr_payment_category_id',
                 label: 'Категория СФР',
                 options: sfr_categories.data,
-                value: category.sfr_category
+                value: category.sfr_category.id
             },
         ]"
     />

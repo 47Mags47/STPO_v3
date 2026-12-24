@@ -1,10 +1,10 @@
 <script>
-import { ResourceForm } from '@components'
 import { usePage } from '@inertiajs/vue3';
+import { Form } from '@components'
 
 export default {
     components: {
-        ResourceForm
+        Form
     },
     data() {
         return {
@@ -32,7 +32,8 @@ export default {
 </script>
 
 <template>
-    <ResourceForm
+    <Form
+        header="Новая запись (доступ)"
         :action="route('veteran.accesses.store')"
         sbm="Добавить"
         :inputs="[

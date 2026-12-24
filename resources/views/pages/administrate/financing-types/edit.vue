@@ -1,10 +1,10 @@
 <script>
-import { ResourceForm } from '@components'
 import { usePage } from '@inertiajs/vue3';
+import { Form }    from '@components'
 
 export default {
     components: {
-        ResourceForm
+        Form
     },
     computed: {
         type: () => usePage().props.type.data,
@@ -13,7 +13,8 @@ export default {
 </script>
 
 <template>
-    <ResourceForm
+    <Form
+        type="resource"
         header="Новая запись (Источник финансирования)"
         method="PUT"
         :action="route('administrate.financing-types.update', { financing_type: type.id })"

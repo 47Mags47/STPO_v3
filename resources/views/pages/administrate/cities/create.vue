@@ -1,15 +1,15 @@
 <script>
-import { ResourceForm } from '@components';
+import { Form } from '@components';
 
 export default {
     components: {
-        ResourceForm,
+        Form,
     },
 };
 </script>
 
 <template>
-    <ResourceForm
+    <Form
         header="Новая запись (город)"
         sbm="Добавить"
         :action="route('administrate.cities.store')"
@@ -21,6 +21,5 @@ export default {
                 placeholder: 'Введите наименование',
             },
         ]"
-    >
-    </ResourceForm>
+    />
 </template>

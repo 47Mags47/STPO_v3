@@ -1,17 +1,16 @@
 <script>
-import { usePage } from '@inertiajs/vue3';
-import { ResourceForm } from '@components';
+import { Form }  from '@components';
 import { route } from 'ziggy-js';
 
 export default {
     components:{
-        ResourceForm,
+        Form,
     },
 }
 </script>
 
 <template>
-<ResourceForm
+<Form
     header="Новая запись (Договора с банками)"
     sbm="Добавить"
     :action="route('payment.bank-contracts.store')"

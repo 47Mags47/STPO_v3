@@ -1,10 +1,10 @@
 <script>
-import { usePage } from "@inertiajs/vue3";
-import { ResourceForm } from '@components';
+import { usePage }  from "@inertiajs/vue3";
+import { Form }     from '@components';
 
 export default {
     components: {
-        ResourceForm,
+        Form,
     },
     data() {
         const modul = usePage().props.modul.data;
@@ -16,7 +16,8 @@ export default {
 </script>
 
 <template>
-    <ResourceForm
+    <Form
+        type="resource"
         header="Редактировать запись (Модуль)"
         sbm="Сохранить"
         method="PUT"
@@ -44,6 +45,5 @@ export default {
                 value: modul.group_id,
             },
         ]"
-    >
-    </ResourceForm>
+    />
 </template>
