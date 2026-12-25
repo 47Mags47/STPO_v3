@@ -19,9 +19,12 @@ class ResultFileController extends Controller
 
     public function index(SFRFile $SFRFile)
     {
+        if(request()->ajax() and !request()->inertia())
+            return $SFRFile->resultFiles()->getResource();
+
         return Inertia::render('sfr/fsd/result-files/index', [
             'SFRFile' => fn() => $SFRFile->toResource(),
-            'files' => fn() => $SFRFile->resultFiles->toResourceCollection()
+            'files' => fn() => $SFRFile->resultFiles()->getResource()
         ]);
     }
 

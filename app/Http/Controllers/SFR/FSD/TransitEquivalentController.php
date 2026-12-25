@@ -20,6 +20,9 @@ class TransitEquivalentController extends Controller
     // HACK добавить удаление эквивалентов по проезду
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return TransitEquivalent::getResource(sort: ['date_start' => 'desc', 'date_end']);
+
         return Inertia::render('sfr/fsd/transit-equivalents/index', [
             'equivalents' => fn() => TransitEquivalent::getResource(sort: ['date_start' => 'desc', 'date_end']),
         ]);

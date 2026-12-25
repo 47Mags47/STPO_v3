@@ -17,6 +17,9 @@ class BankReportController extends Controller
 
     public function index(Event $event)
     {
+        if(request()->ajax() and !request()->inertia())
+            return $event->bankReports()->getResource();
+
         return Inertia::render('payment/bank-reports/index', [
             'files' => fn() => $event->bankReports()->getResource(),
             'event' => fn() => $event->toResource(),

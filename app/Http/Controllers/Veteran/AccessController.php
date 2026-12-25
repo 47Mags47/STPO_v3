@@ -17,6 +17,9 @@ class AccessController extends Controller
     {
         $this->authorize('manage-veteran-accesses');
 
+        if(request()->ajax() and !request()->inertia())
+            return  User::whereHasPermissionGroup('veteran')->getResource(resourceClass: UserAccessResource::class);
+
         return Inertia::render('veteran/accesses/index', [
             'users' => User::whereHasPermissionGroup('veteran')->getResource(resourceClass: UserAccessResource::class),
         ]);

@@ -12,9 +12,6 @@ class DivisionPolicy
      */
     public function viewAny(User $user): bool
     {
-        if(request()->ajax() and !request()->inertia())
-            return true;
-
         return $user->hasPermission('division_administrate');
     }
 

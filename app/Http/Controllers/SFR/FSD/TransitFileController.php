@@ -18,6 +18,9 @@ class TransitFileController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return TransitFile::getResource(sort: ['created_at' => 'desc']);
+
         return Inertia::render('sfr/fsd/transit-files/index', [
             'files' => fn() => TransitFile::getResource(sort: ['created_at' => 'desc']),
         ]);

@@ -20,6 +20,9 @@ class ThemeGroupController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return ThemeGroup::getResource();
+
         return Inertia::render('appeal/theme-groups/index', [
             'theme_groups' => fn() => ThemeGroup::getResource(),
         ]);

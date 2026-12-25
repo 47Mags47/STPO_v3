@@ -11,6 +11,9 @@ use Inertia\Inertia;
 class ReportController extends Controller
 {
     public function index() {
+        if(request()->ajax() and !request()->inertia())
+            return Report::getResource();
+
         return Inertia::render('buh/deceased/reports/index', [
             'reports' => fn() => Report::getResource(),
         ]);

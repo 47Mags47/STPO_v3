@@ -23,6 +23,9 @@ class PaymentFileController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return PaymentFile::hasAccess()->getResource();
+
         return Inertia::render('payment/payment-files/index', [
             'files' => fn() => PaymentFile::hasAccess()->getResource(),
         ]);
