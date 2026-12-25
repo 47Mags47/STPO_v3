@@ -11,6 +11,11 @@ use Inertia\Inertia;
 
 class RecipientController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Report::class);
+    }
+
     public function index(Report $report)
     {
         if(request()->ajax() and !request()->inertia())
