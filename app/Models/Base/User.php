@@ -112,6 +112,10 @@ class User extends BaseModel implements AuthenticatableContract, AuthorizableCon
             'hidden'     => true,
             'cast'       => 'datetime'
         ],
+
+        'division_id' => [
+            'filterable'    => true,
+        ]
     ];
 
     public function sendEmailVerificationNotification()

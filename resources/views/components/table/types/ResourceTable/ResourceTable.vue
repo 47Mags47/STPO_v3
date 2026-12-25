@@ -234,10 +234,11 @@ export default {
         visibleColumns() {
             return this.columns.filter(column => column.isVisible !== false)
         },
-        // Исключаем колонки в которые rowLinks isVisible = false
-        // Если функция, вычисляем её в RowLink.vue
         visibleRowLinks() {
             return this.rowLinks.filter(link => {
+                if (link.isVisible === undefined)
+                    return true
+
                 if (typeof link.isVisible === 'function')
                     return this.localTable.data.some(row => link.isVisible(row));
 
