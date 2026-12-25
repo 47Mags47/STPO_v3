@@ -9,6 +9,6 @@ class UserFilter extends Filter
 {
     public function filterDivisionId(Builder $query, int $id)
     {
-        $this->builder->whereHas('divisions', fn($query) => $query->whereKey($id));
+        return $query->whereHas('divisions', fn($query) => $query->whereKey($id));
     }
 }

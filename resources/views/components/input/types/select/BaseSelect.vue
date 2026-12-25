@@ -17,7 +17,7 @@ export default {
             default: "",
         },
         value: {
-            type: [Number, Array],
+            type: [String, Number, Array],
             default: () => ([]),
         },
         labelKey: {
@@ -95,8 +95,8 @@ export default {
             const value = this.getOptionValue(option);
 
             return this.type === "multi"
-                ? this.value?.some(item => Number(item) === Number(value))
-                : Number(this.value) === Number(value);
+                ? this.value?.some(item => String(item) === String(value))
+                : String(this.value) === String(value);
         },
         focusActiveOption() {
             this.$nextTick(() => {
@@ -128,7 +128,7 @@ export default {
             return option ? Object.get(option, this.labelKey) : null;
         },
         getOptionValue(option) {
-            return option ? Number(Object.get(option, this.valueKey)) : null;
+            return option ? String(Object.get(option, this.valueKey)) : null;
         },
 
         // HANDLERS
@@ -161,13 +161,13 @@ export default {
         },
         changeHandler(event, option, value) {
             this.activeElementIndex = this.filteredOptions.findIndex(
-                filteredOption => Number(this.getOptionValue(filteredOption)) === Number(value)
+                filteredOption => String(this.getOptionValue(filteredOption)) === String(value)
             )
 
             if (this.type === 'single')
                 this.closeHandler()
 
-            this.onChange(event, option, Number(value))
+            this.onChange(event, option, String(value))
         },
         keyDownHandler(e) {
             const keysAllowed = [
@@ -291,7 +291,7 @@ export default {
                 <div class="select-list">
                     <label
                         v-for="(option, index) in filteredOptions"
-                        :key="getOptionValue(option)"
+                        :key="index"
                         class="select-list-option"
                         :class="{
                             selected: isOptionSelected(option),

@@ -5,10 +5,9 @@ namespace App\Http\Controllers\Veteran;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Veteran\AccessDestroyRequest;
 use App\Http\Requests\Veteran\AccessStoreRequest;
-use App\Http\Resources\Veteran\UserAccessResource;
+use App\Models\Auth\Permission;
 use App\Models\Auth\PermissionGroup;
 use App\Models\Auth\UserPermission;
-use App\Models\Base\User;
 use Inertia\Inertia;
 
 class AccessController extends Controller
@@ -17,11 +16,21 @@ class AccessController extends Controller
     {
         $this->authorize('manage-veteran-accesses');
 
+        $permissions = collect([
+            Permission::byCode('veteran_admin'),
+            Permission::byCode('veteran_worker')
+        ]);
+
+        $user_permissions = UserPermission::query()
+            ->whereIn('permission_id', $permissions->pluck('id'))
+            ->getResource();
+
         if(request()->ajax() and !request()->inertia())
-            return  User::whereHasPermissionGroup('veteran')->getResource(resourceClass: UserAccessResource::class);
+            return  $user_permissions;
 
         return Inertia::render('veteran/accesses/index', [
-            'users' => User::whereHasPermissionGroup('veteran')->getResource(resourceClass: UserAccessResource::class),
+            'user_permissions' => fn() => $user_permissions,
+            'permissions' => fn() => $permissions->toResourceCollection()
         ]);
     }
 

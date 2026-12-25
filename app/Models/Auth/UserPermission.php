@@ -18,9 +18,38 @@ class UserPermission extends BasePivotModel
     public $timestamps = false;
 
     public static array $columns = [
-        'user_id'       => [ 'fillable' => true ],
-        'permission_id' => [ 'fillable' => true ],
-        'division_id'   => [ 'fillable' => true ],
+        'user_id'       => [
+            'fillable' => true
+        ],
+        'permission_id' => [
+            'fillable' => true
+        ],
+        'division_id'   => [
+            'fillable' => true
+        ],
+
+        'division.name' => [
+            'sortable'   => true,
+        ],
+        'user.last_name' => [
+            'sortable'   => true,
+        ],
+        'user.first_name' => [
+            'sortable'   => true,
+        ],
+        'user.middle_name' => [
+            'sortable'   => true,
+        ],
+        'permission.name' => [
+            'sortable'   => true,
+        ],
+        'permission.code' => [
+            'filterable' => true,
+        ],
+    ];
+
+    public static array $sort = [
+        'permission.name' => 'asc'
     ];
 
     /**
@@ -32,7 +61,7 @@ class UserPermission extends BasePivotModel
     {
         self::created(function ($model) {
             $message = 'Вам добавлено право "' . $model->permission->name . '"';
-            if($model->division_id !== null)
+            if ($model->division_id !== null)
                 $message .= ' для организации ' . $model->division->name;
 
             Notification::factory()->create([
@@ -45,7 +74,7 @@ class UserPermission extends BasePivotModel
 
         self::deleted(function ($model) {
             $message = 'Для вас удалено право "' . $model->permission->name . '"';
-            if($model->division_id !== null)
+            if ($model->division_id !== null)
                 $message .= ' для организации ' . $model->division->name;
 
             Notification::factory()->create([

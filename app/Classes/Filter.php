@@ -3,6 +3,7 @@
 namespace App\Classes;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -10,7 +11,7 @@ class Filter
 {
     protected Request $request;
     protected Builder $builder;
-    protected BaseModel $model;
+    protected BaseModel|Pivot $model;
 
     public function __construct(Builder $builder)
     {

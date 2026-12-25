@@ -11,7 +11,7 @@ export default {
     props: {
         // INPUT
         value: {
-            type: Number,
+            type: [String, Number],
             default: null,
         },
         labelKey: {
@@ -58,7 +58,7 @@ export default {
     watch: {
         value: {
             handler(val) {
-                this.localValue = Number(val)
+                this.localValue = String(val)
             },
             immediate: true
         },

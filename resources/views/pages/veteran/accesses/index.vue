@@ -8,27 +8,9 @@ export default {
         Table
     },
 
-    data(){
-        return {
-            router
-        }
-    },
-
     computed: {
-        users: () => usePage().props.users,
-        permissions() {
-            let permissions = []
-            this.users.data.forEach(user => {
-                user.permissions.forEach(permission => {
-                    permissions.push({
-                        user: user,
-                        permission: permission
-                    })
-                });
-            });
-
-            return permissions
-        }
+        user_permissions: () => usePage().props.user_permissions,
+        permissions: () => usePage().props.permissions.data,
     }
 }
 </script>
@@ -38,43 +20,48 @@ export default {
         type="main"
         header='Доступ к модулю "Ветеран труда"'
         :hasCreateButton="true"
-        :data="permissions"
-        :meta="users.meta"
+        :hasDeleteButton="true"
+        :data="user_permissions.data"
+        :meta="user_permissions.meta"
         :columns="[
             {
                 title: 'Имя',
                 dataIndex: 'user.first_name',
-                width: '300px'
+                width: '300px',
+                hasSort: true,
             },
             {
                 title: 'Фамилия',
                 dataIndex: 'user.last_name',
-                width: '300px'
+                width: '300px',
+                hasSort: true,
             },
             {
                 title: 'Отчество',
                 dataIndex: 'user.middle_name',
-                width: '300px'
+                width: '300px',
+                hasSort: true,
             },
             {
                 title: 'Организация',
                 dataIndex: 'permission.division.name',
+                hasSort: true,
+                sortName: 'division.name'
             },
             {
                 title: 'Доступ',
                 dataIndex: 'permission.name',
-                width: '350px'
+                width: '350px',
+                hasSort: true,
             },
         ]"
-        :rowLinks="[
+        :filters="[
             {
-                ico: 'trash',
-                color: 'red',
-                onClick: (row) => router.delete(route('veteran.accesses.destroy'), { data: {
-                    user_id: row.user.id,
-                    division_id: row.permission.division.id,
-                    permission_id: row.permission.id
-                }})
+                type: 'singleSelect',
+                name: 'permission.code',
+                options: permissions,
+                valueKey: 'code',
+                labelKey: 'name'
             }
         ]"
     />
