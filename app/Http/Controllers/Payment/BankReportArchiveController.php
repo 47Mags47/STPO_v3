@@ -11,7 +11,11 @@ use App\Models\Payment\Event;
 
 class BankReportArchiveController extends Controller
 {
-    // HACK Добавить авторизацию
+    public function __construct()
+    {
+        $this->authorizeResource(BankReportArchive::class);
+    }
+
     public function store(Event $event)
     {
         $archive = File::createAndLinkToChild(BankReportArchive::class, [

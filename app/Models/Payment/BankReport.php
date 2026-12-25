@@ -26,13 +26,16 @@ class BankReport extends FileModel
             'fillable' => true
         ],
 
-        'event.in_date' => [
+        'bank.name' => [
+            'sortable' => true
+        ],
+        'created_at' => [
             'sortable' => true
         ]
     ];
 
     public static array $sort = [
-        'event.in_date' => 'desc'
+        'created_at' => 'desc'
     ];
 
     public static string|null $storage_file_disk = 'payments';
