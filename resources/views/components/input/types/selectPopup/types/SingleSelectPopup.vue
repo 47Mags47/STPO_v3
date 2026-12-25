@@ -63,7 +63,7 @@ export default {
                 if (!val)
                     return
 
-                this.localValue = Object.get(val, this.valueKey)
+                this.localValue = String(Object.get(val, this.valueKey))
                 this.localLabel = Object.get(val, this.labelKey) ?? ''
             },
             immediate: true,

@@ -30,15 +30,19 @@ class UserPermission extends BasePivotModel
 
         'division.name' => [
             'sortable'   => true,
+            'searchable' => true,
         ],
         'user.last_name' => [
             'sortable'   => true,
+            'searchable' => true,
         ],
         'user.first_name' => [
             'sortable'   => true,
+            'searchable' => true,
         ],
         'user.middle_name' => [
             'sortable'   => true,
+            'searchable' => true,
         ],
         'permission.name' => [
             'sortable'   => true,

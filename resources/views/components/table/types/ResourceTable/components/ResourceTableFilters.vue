@@ -278,13 +278,12 @@ export default {
 
         :deep(.filter-btn)
             width: 120px
-
             opacity: 0
-            visibility: hidden
+            pointer-events: none
 
             &.filterShow
                 opacity: 1
-                visibility: visible
+                pointer-events: auto
 
         :deep(.filter-showbtn)
             width: 120px

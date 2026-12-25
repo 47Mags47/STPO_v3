@@ -2,6 +2,8 @@
 import Input from '../../../Input.vue';
 
 export default {
+    inheritAttrs: false,
+
     components: {
         Input
     },
@@ -15,7 +17,7 @@ export default {
             type: Boolean,
             default: false
         },
-        placeholder: {
+        label: {
             type: String,
             default: null,
         },
@@ -28,12 +30,12 @@ export default {
     },
     data() {
         return {
-            isChecked: null
+            isChecked: false
         }
     },
     methods: {
         checkboxChangeHandler(e, v) {
-            this.isChecked = !this.isChecked
+            this.isChecked = e.target.checked
 
             this.onChange(e, v)
         }
@@ -54,11 +56,12 @@ export default {
     <label class="checkbox-container" :class="{ 'active': isChecked }">
         <Input
             type="checkbox"
-            hidden v-bind="$attrs"
+            hidden
+            v-bind="$attrs"
             :on-change="checkboxChangeHandler"
             :checked="isChecked"
         />
-        <span> {{ placeholder }} </span>
+        <span> {{ label }} </span>
     </label>
 </template>
 

@@ -57,7 +57,7 @@ export default {
         ]"
         :filters="[
             {
-                type: 'singleSelect',
+                type: 'singleSelectFilter',
                 name: 'permission.code',
                 options: permissions,
                 valueKey: 'code',

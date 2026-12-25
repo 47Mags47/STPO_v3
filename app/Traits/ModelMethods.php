@@ -158,7 +158,7 @@ trait ModelMethods
     ### SORT, FILTER AND SEARCH
     ##################################################
     public static array $filters = [];
-    public static array $filterOperators = [];
+
     public static array $sort = ['id' => 'desc'];
 
     public static function getSortableColumns(): array
@@ -173,7 +173,14 @@ trait ModelMethods
 
     public static function getFilterOperators(): array
     {
-        return static::$filterOperators;
+        $columns = array_filter(static::$columns, fn($column) => array_key_exists('operator', $column));
+        $operators = [];
+
+        foreach ($columns as $key => $value) {
+            $operators[$key] = $value['operator'];
+        }
+
+        return $operators;
     }
 
     public static function getSearchableColumns(): array

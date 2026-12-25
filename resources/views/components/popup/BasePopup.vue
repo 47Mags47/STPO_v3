@@ -377,5 +377,7 @@ export default {
     </Teleport>
 </template>
 
-<stype lang="sass" scoped>
-</stype>
+<style lang="sass" scoped>
+.popup
+    transition: none
+</style>

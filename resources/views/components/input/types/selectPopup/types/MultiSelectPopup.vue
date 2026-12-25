@@ -64,7 +64,7 @@ export default {
         value: {
             handler(val) {
                 if (Array.isArray(val))
-                    this.localValue = structuredClone(toRaw(val ?? [])).map(Number)
+                    this.localValue = structuredClone(toRaw(val ?? [])).map(String)
                 else
                     this.localValue = []
             },

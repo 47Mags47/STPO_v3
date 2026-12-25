@@ -47,6 +47,18 @@ export default {
                 hasSort: true
             }
         ]"
+        :filters="[
+            {
+                type: 'dateFilter',
+                isRange: true,
+                name: 'in_date',
+            },
+            {
+                type: 'checkboxFilter',
+                name: 'is_active',
+                label: 'Активно'
+            },
+        ]"
         :rowLinks="[
             {
                 ico: 'pen',

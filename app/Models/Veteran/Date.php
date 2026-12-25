@@ -20,11 +20,14 @@ class Date extends BaseModel
             'fillable'   => true,
             'sortable'   => true,
             'searchable' => true,
+            'filterable' => true,
+            'operator'   => 'between',
             'cast'       => 'date'
         ],
         'is_active' => [
             'fillable'   => true,
             'sortable'   => true,
+            'filterable' => true,
             'searchable' => false,
             'cast'       => 'boolean'
         ],

@@ -10,6 +10,22 @@ export default {
         checked: {
             type: [Number, String, Boolean],
             default: false
+        },
+
+        value: {
+            type: [Number, String],
+            default: null
+        },
+
+        onChange: {
+            type: Function,
+            default: () => {}
+        }
+    },
+
+    methods: {
+        changeHandler(e, v) {
+            this.onChange(e, e.target.checked ? v : null)
         }
     },
 
@@ -29,7 +45,9 @@ export default {
 <template>
     <BaseInput
         v-bind="$attrs"
+        :on-change="changeHandler"
         :checked="formattedChecked"
+        :value="formattedChecked ? value : null"
         type="checkbox"
     />
 </template>
