@@ -15,9 +15,10 @@ class ThemeGroup extends BaseModel
     ##################################################
     protected $table = 'appeal__theme_groups';
 
-    protected $fillable = [
-        'code',
-        'name',
+    public static array $columns = [
+        'id'   => ['fillable' => true, 'sortable' => true ],
+        'code' => [ 'fillable' => true ],
+        'name' => [ 'fillable' => true ],
     ];
 
     ### Связи

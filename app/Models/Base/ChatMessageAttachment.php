@@ -13,9 +13,9 @@ class ChatMessageAttachment extends FileModel
     ##################################################
     protected $table = 'base__chat_attachments';
 
-    protected $fillable = [
-        'is_image',
-        'message_id',
-        'file_id'
+    public static array $columns = [
+        'is_image'   => ['fillable' => true],
+        'message_id' => ['fillable' => true],
+        'file_id'    => ['fillable' => true],
     ];
 }

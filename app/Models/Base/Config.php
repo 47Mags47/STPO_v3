@@ -11,11 +11,10 @@ class Config extends BaseModel
     ##################################################
     protected $table = 'base__config';
 
-    protected $fillable = [
-        'key',
-        'value'
+    public static array $columns = [
+        'key'   => ['fillable' => true],
+        'value' => ['fillable' => true],
     ];
-
     public $timestamps = false;
 
     ### Методы

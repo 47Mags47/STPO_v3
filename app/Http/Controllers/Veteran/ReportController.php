@@ -29,7 +29,7 @@ class ReportController extends Controller
     {
         return Inertia::render('veteran/reports/index', [
             'date'      => $date->toResource(),
-            'reports'   => $date->reports->toResourceCollection()
+            'reports'   => $date->reports()->getResource(),
         ]);
     }
 

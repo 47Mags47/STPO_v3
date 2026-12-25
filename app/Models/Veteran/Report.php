@@ -16,14 +16,37 @@ class Report extends BaseModel
     ##################################################
     protected $table = 'veteran__reports';
 
-    protected $fillable = [
-        'all',
-        'online',
-        'MFC',
-
-        'user_id',
-        'division_id',
-        'date_id',
+    public static array $columns = [
+        'all' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'online' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'MFC' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'user_id' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'division_id' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'date_id' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
     ];
 
     ### Связи

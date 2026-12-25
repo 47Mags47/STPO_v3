@@ -18,8 +18,6 @@ class Chat extends BaseModel
     ##################################################
     protected $table = 'base__chats';
 
-    protected $fillable = [];
-
     ### Методы
     ##################################################
     public function notifySubscribers(string $message, ?array $excludeUserIds = []): void

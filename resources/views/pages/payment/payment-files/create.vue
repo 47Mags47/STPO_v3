@@ -28,7 +28,6 @@ export default {
                 label: 'Выплата:',
                 caption: 'Выплаты',
                 url: route('payment.events.index'),
-                hasSearchInput: true,
                 labelKey: 'payment.name',
                 columns: [
                     {
@@ -61,7 +60,6 @@ export default {
                 label: 'Банк:',
                 caption: 'Банки',
                 url: route('administrate.banks.index'),
-                hasSearchInput: true,
                 columns: [
                     {
                         title: 'Код',

@@ -56,7 +56,8 @@ export default {
                 label: 'Пользователь',
                 labelKey: 'full_name',
                 url: route('base.users.index'),
-                urlParams: { filters: { division: division?.id }},
+                // HACK отфильтровать юзеров по этому дивизиону
+                urlParams: { filters: { division_id: division?.id }},
                 disabled: division === null,
                 onChange: selectUserHandler,
                 value: user ?? {},

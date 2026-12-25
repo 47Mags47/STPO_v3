@@ -15,9 +15,10 @@ class TransitCategory extends BaseModel
     ##################################################
     protected $table = 'sfr__fsd__transit_categories';
 
-    protected $fillable = [
-        'name',
-        'wp_category_id'
+    public static array $columns = [
+        'id'             => ['fillable' => true, 'sortable' => true ],
+        'name'           => ['fillable' => true],
+        'wp_category_id' => ['fillable' => true],
     ];
 
     ### Методы

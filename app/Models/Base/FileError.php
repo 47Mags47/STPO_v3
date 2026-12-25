@@ -12,14 +12,12 @@ class FileError extends BaseModel
 
     public $timestamps = false;
 
-    protected $fillable = [
-        'file_id',
-        'error'
+    public static array $columns = [
+        'file_id' => [ 'fillable' => true ],
+        'error' => [
+            'fillable'  => true,
+            'searchable' => true,
+            'sortable'  => true,
+        ],
     ];
-
-    public static array $searchCollumns = [
-        'error',
-    ];
-
-    public static array $sortableColumns = ['error'];
 }

@@ -95,7 +95,6 @@ export default {
 
             overflow-y: auto
             z-index: 1000
-            transition: .5s
             &.open
                 width: 350px
 

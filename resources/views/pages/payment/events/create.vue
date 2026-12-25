@@ -28,7 +28,7 @@ export default {
             name: 'payment_id',
             label: 'Выплата',
             header: 'Выплаты',
-            url: route('api.administrate.payments.index'),
+            url: route('administrate.payments.index'),
             hasSearchInput: true,
             columns: [
                 {

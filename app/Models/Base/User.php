@@ -38,6 +38,82 @@ class User extends BaseModel implements AuthenticatableContract, AuthorizableCon
     ##################################################
     protected $table = 'base__users';
 
+    public static array $columns = [
+        'id'      => ['fillable' => true, 'sortable' => true ],
+        'first_name'  => [
+            'fillable'   => true,
+            'sortable'   => true,
+            'searchable' => true,
+        ],
+        'last_name'   => [
+            'fillable'   => true,
+            'sortable'   => true,
+            'searchable' => true,
+        ],
+        'middle_name' => [
+            'fillable'   => true,
+            'sortable'   => true,
+            'searchable' => true,
+        ],
+        'full_name'   => [
+            'fillable'   => true,
+            'sortable'   => true,
+            'searchable' => true,
+        ],
+        'phone'       => [
+            'fillable'   => true,
+            'sortable'   => true,
+            'searchable' => true,
+        ],
+        'phone_dob'   => [
+            'fillable'   => true,
+            'sortable'   => false,
+            'searchable' => false,
+        ],
+        'login'       => [
+            'fillable'   => true,
+            'sortable'   => false,
+            'searchable' => false,
+        ],
+        'email'       => [
+            'fillable'   => true,
+            'sortable'   => true,
+            'searchable' => true,
+        ],
+        'avatar_id'   => [
+            'fillable'   => true,
+            'sortable'   => false,
+            'searchable' => false,
+        ],
+        'password'    => [
+            'fillable'   => true,
+            'sortable'   => false,
+            'searchable' => false,
+            'hidden'     => true,
+            'cast'       => 'hashed'
+        ],
+        'password_expired' => [
+            'fillable'   => false,
+            'sortable'   => false,
+            'searchable' => false,
+            'hidden'     => true,
+            'cast'       => 'boolean'
+        ],
+        'remember_token' => [
+            'fillable'      => false,
+            'sortable'      => false,
+            'searchable'    => false,
+            'hidden'        => true
+        ],
+        'email_verified_at' => [
+            'fillable'   => false,
+            'sortable'   => false,
+            'searchable' => false,
+            'hidden'     => true,
+            'cast'       => 'datetime'
+        ],
+    ];
+
     public function sendEmailVerificationNotification()
     {
         // Генерируем стандартную ссылку верификации
@@ -50,41 +126,6 @@ class User extends BaseModel implements AuthenticatableContract, AuthorizableCon
         // Отправляем кастомное уведомление
         $this->notify(new CustomVerifyEmail($url));
     }
-
-    protected $fillable = [
-        'first_name',
-        'last_name',
-        'middle_name',
-        'full_name',
-        'phone',
-        'phone_dob',
-        'login',
-        'email',
-        'password',
-        'avatar_id',
-    ];
-
-    protected $hidden = [
-        'password',
-        'password_expired',
-        'remember_token',
-        'email_verified_at',
-    ];
-
-    protected $casts = [
-        'password' => 'hashed',
-        'password_expired' => 'boolean',
-        'email_verified_at' => 'datetime',
-    ];
-
-    public array $searchCollumns = [
-        'first_name',
-        'last_name',
-        'middle_name',
-        'full_name',
-        'email',
-        'phone',
-    ];
 
     ### Методы
     ##################################################

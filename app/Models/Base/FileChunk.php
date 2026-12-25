@@ -15,18 +15,12 @@ class FileChunk extends FileModel
     protected $table = 'base__file_upload_chunks';
 
     public static array $columns = [
-        'upload_file_id' => [
-            'fillable' => true,
-        ],
-        'file_id' => [
-            'fillable' => true,
-        ],
+        'upload_file_id' => [ 'fillable' => true ],
+        'file_id'        => [ 'fillable' => true ],
+        'npp'            => [ 'fillable' => true ],
         'uploaded' => [
             'fillable' => true,
-            'cast' => 'bool'
-        ],
-        'npp' => [
-            'fillable' => true,
+            'cast'     => 'bool'
         ],
     ];
 

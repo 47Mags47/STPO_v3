@@ -14,9 +14,9 @@ class PermissionGroup extends BaseModel
     ##################################################
     protected $table = 'auth__permission_groups';
 
-    protected $fillable = [
-        'code',
-        'name',
+    public static array $columns = [
+        'code' => [ 'fillable' => true ],
+        'name' => [ 'fillable' => true ],
     ];
 
     ### Методы

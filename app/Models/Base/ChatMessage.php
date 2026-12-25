@@ -21,21 +21,14 @@ class ChatMessage extends BaseModel
     ##################################################
     protected $table = 'base__chat_messages';
 
-    protected $fillable = [
-        'message',
-
-        'is_readed',
-        'is_system',
-
-        'chat_id',
-        'sender_id',
+    public static array $columns = [
+        'message'   => ['fillable' => true],
+        'is_readed' => ['fillable' => true, 'cast' => 'boolean'],
+        'is_system' => ['fillable' => true],
+        'chat_id'   => ['fillable' => true],
+        'sender_id' => ['fillable' => true],
+        'context'   => ['cast' => 'json'],
     ];
-
-    protected $casts = [
-        'readed' => 'boolean',
-        'context' => 'json'
-    ];
-
 
     public static function booted()
     {

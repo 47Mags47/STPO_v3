@@ -13,9 +13,9 @@ class Permission extends BaseModel
     ##################################################
     protected $table = 'auth__permissions';
 
-    protected $fillable = [
-        'code',
-        'name',
+    public static array $columns = [
+        'code' => [ 'fillable' => true ],
+        'name' => [ 'fillable' => true ],
     ];
 
     ### Методы

@@ -19,22 +19,18 @@ class Payment extends BaseModel
 
     protected $table = 'sfr__fsd__payments';
 
-    protected $fillable = [
-        'first_name',
-        'last_name',
-        'middle_name',
-        'amount',
-        'SNILS',
-        'PKU',
-        'file_in_date',
-        'asp_payment_category_id',
-        'financing_type_id',
-        'file_id',
-        'hash'
-    ];
-
-    protected $casts = [
-        'file_in_date' => 'date',
+    public static array $columns = [
+        'first_name'              => ['fillable' => true],
+        'last_name'               => ['fillable' => true],
+        'middle_name'             => ['fillable' => true],
+        'amount'                  => ['fillable' => true],
+        'SNILS'                   => ['fillable' => true],
+        'PKU'                     => ['fillable' => true],
+        'file_in_date'            => ['fillable' => true, 'cast' => 'date'],
+        'asp_payment_category_id' => ['fillable' => true],
+        'financing_type_id'       => ['fillable' => true],
+        'file_id'                 => ['fillable' => true],
+        'hash'                    => ['fillable' => true],
     ];
 
     protected function fileInDate(): Attribute

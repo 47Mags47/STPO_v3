@@ -17,10 +17,10 @@ class UserPermission extends BasePivotModel
 
     public $timestamps = false;
 
-    protected $fillable = [
-        'user_id',
-        'permission_id',
-        'division_id'
+    public static array $columns = [
+        'user_id'       => [ 'fillable' => true ],
+        'permission_id' => [ 'fillable' => true ],
+        'division_id'   => [ 'fillable' => true ],
     ];
 
     /**

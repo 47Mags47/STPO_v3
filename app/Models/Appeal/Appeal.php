@@ -63,13 +63,6 @@ class Appeal extends BaseModel
         ]
     ];
 
-    // public static array $sortableColumns = [
-    //     'id',
-    //     'created_at',
-    //     'theme.name',
-    //     'status.name',
-    // ];
-
     public static function booted()
     {
         self::created(function (self $appeal) {

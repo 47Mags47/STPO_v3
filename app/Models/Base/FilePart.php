@@ -11,13 +11,11 @@ class FilePart extends FileModel
     ##################################################
     protected $table = 'base__file_parts';
 
-    protected $fillable = [
-        'npp',
-        'file_id',
-        'parent_id'
+    public static array $columns = [
+        'npp'       => ['fillable' => true],
+        'file_id'   => ['fillable' => true],
+        'parent_id' => ['fillable' => true],
     ];
-
-    public array $searchCollumns = [];
 
     public static string|null $storage_file_disk = 'parts';
 

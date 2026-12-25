@@ -13,11 +13,11 @@ class NotificationType extends BaseModel
     ##################################################
     protected $table = 'base__notifications_types';
 
-    protected $fillable = [
-        'code',
-        'name',
-        'status_id',
-        'status'
+    public static array $columns = [
+        'code'      => ['fillable' => true],
+        'name'      => ['fillable' => true],
+        'status_id' => ['fillable' => true],
+        'status'    => ['fillable' => true],
     ];
 
     public $timestamps = false;

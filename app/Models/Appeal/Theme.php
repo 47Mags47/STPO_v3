@@ -18,6 +18,7 @@ class Theme extends BaseModel
     protected $table = 'appeal__themes';
 
     public static array $columns = [
+        'id'      => ['fillable' => true, 'sortable' => true ],
         'name' => [
             'fillable' => true,
             'sortable' => true,

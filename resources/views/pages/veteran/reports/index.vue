@@ -28,19 +28,22 @@ export default {
         :columns="[
             {
                 title: 'Территория',
-                dataIndex: 'division.name'
+                dataIndex: 'division.name',
             },
             {
                 title: 'Всего',
-                dataIndex: 'all'
+                dataIndex: 'all',
+                hasSort: true
             },
             {
                 title: 'В эл. виде',
-                dataIndex: 'online'
+                dataIndex: 'online',
+                hasSort: true
             },
             {
                 title: 'через МФЦ',
-                dataIndex: 'MFC'
+                dataIndex: 'MFC',
+                hasSort: true
             },
         ]"
     />

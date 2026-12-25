@@ -37,12 +37,14 @@ export default {
             {
                 type: 'date',
                 title: 'Дата',
-                dataIndex: 'in_date'
+                dataIndex: 'in_date',
+                hasSort: true
             },
             {
                 type: 'bool',
                 title: 'Активно',
-                dataIndex: 'is_active'
+                dataIndex: 'is_active',
+                hasSort: true
             }
         ]"
         :rowLinks="[

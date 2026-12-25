@@ -5,13 +5,31 @@ export default {
     components: {
         BaseInput,
     },
+
+    props: {
+        checked: {
+            type: [Number, String, Boolean],
+            default: false
+        }
+    },
+
+    computed: {
+        formattedChecked() {
+            if (typeof this.checked === 'boolean')
+                return this.checked
+            if (typeof this.checked === 'number')
+                return Boolean(this.checked)
+            if (typeof this.checked === 'string')
+                return Boolean(Number(this.checked))
+        },
+    },
 };
 </script>
 
 <template>
     <BaseInput
         v-bind="$attrs"
-        :value="$attrs.value ? $attrs.value : 1"
+        :checked="formattedChecked"
         type="checkbox"
     />
 </template>

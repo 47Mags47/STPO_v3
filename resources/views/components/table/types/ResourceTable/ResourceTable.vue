@@ -237,7 +237,13 @@ export default {
         // Исключаем колонки в которые rowLinks isVisible = false
         // Если функция, вычисляем её в RowLink.vue
         visibleRowLinks() {
-            return this.rowLinks.filter(link => link.isVisible !== false)
+            return this.rowLinks.filter(link => {
+                if (typeof link.isVisible === 'function')
+                    return this.localTable.data.some(row => link.isVisible(row));
+
+                if(typeof link.isVisible === 'boolean')
+                    return link.isVisible !== false;
+            });
         },
         tableHeadValues() {
             let headValues = []
