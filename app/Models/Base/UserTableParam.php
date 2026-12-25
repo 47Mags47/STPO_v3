@@ -52,7 +52,7 @@ class UserTableParam extends BaseModel
 
     public static function setParams(
         string $modelClass,
-        array $sort,
+        string|array $sort,
         array $filters,
         int $page
     ) {
@@ -61,7 +61,7 @@ class UserTableParam extends BaseModel
             ->where('model', $modelClass)
             ->where('is_http', request()->ajax() and !request()->inertia())
             ->update([
-                'sort' => $sort,
+                'sort' => is_array($sort) ? $sort : [$sort => 'asc'],
                 'filters' => $filters,
                 'page' => $page,
             ]);

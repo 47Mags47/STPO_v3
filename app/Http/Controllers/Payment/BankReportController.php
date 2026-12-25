@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Payment\BankReportStoreRequest;
 use App\Jobs\Payment\WriteBankReportJob;
 use App\Models\Administrate\Bank;
+use App\Models\Base\File;
 use App\Models\Base\Notification;
 use App\Models\Payment\BankReport;
 use App\Models\Payment\Event;
@@ -17,7 +18,7 @@ class BankReportController extends Controller
 
     public function index(Event $event)
     {
-        if(request()->ajax() and !request()->inertia())
+        if (request()->ajax() and !request()->inertia())
             return $event->bankReports()->getResource();
 
         return Inertia::render('payment/bank-reports/index', [
@@ -37,13 +38,11 @@ class BankReportController extends Controller
     {
         $bank = Bank::findOrFail($request->validated('bank_id'));
 
-        $report = BankReport::create(
-            [
-                'bank_id'     => $bank->id,
-                'event_id'    => $event->id,
-                'origin_name' => $bank->name . '.zip',
-            ]
-        );
+        $report = File::createAndLinkToChild(BankReport::class, [
+            'bank_id'     => $bank->id,
+            'event_id'    => $event->id,
+            'origin_name' => 'Файл в банк: ' . $bank->name . '.zip',
+        ]);
 
         $user = user();
 

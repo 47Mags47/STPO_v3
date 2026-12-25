@@ -35,7 +35,7 @@ class PermissionsSeeder extends Seeder
 
         ### Payments
         ##################################################
-        Permission::create(['code' => 'payment_admin',                  'name' => 'Доступ к календарю выплат',                      'group_id' => PermissionGroup::byCode('payment_work')->id]);
+        Permission::create(['code' => 'payment_admin',                  'name' => 'Администратор выплатной программы',              'group_id' => PermissionGroup::byCode('payment_work')->id]);
         Permission::create(['code' => 'payment_worker',                 'name' => 'Загрузка файлов на выплату',                     'group_id' => PermissionGroup::byCode('payment_work')->id]);
 
         ### Veteran

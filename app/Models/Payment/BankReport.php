@@ -15,10 +15,24 @@ class BankReport extends FileModel
     ##################################################
     protected $table = 'payment__bank_reports';
 
-     public static array $columns = [
-        'bank_id'  => ['fillable' => true],
-        'event_id' => ['fillable' => true],
-        'file_id'  => ['fillable' => true],
+    public static array $columns = [
+        'bank_id'  => [
+            'fillable' => true
+        ],
+        'event_id' => [
+            'fillable' => true
+        ],
+        'file_id'  => [
+            'fillable' => true
+        ],
+
+        'event.in_date' => [
+            'sortable' => true
+        ]
+    ];
+
+    public static array $sort = [
+        'event.in_date' => 'desc'
     ];
 
     public static string|null $storage_file_disk = 'payments';
