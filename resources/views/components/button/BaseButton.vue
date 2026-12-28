@@ -66,7 +66,7 @@ button
     gap: 5px
 
     height: 35px
-    min-width: 35px
+    width: 100%
 
     border: none
     background: none

@@ -45,7 +45,7 @@ export default {
 
     methods: {
         changeOptionHandler(e, option) {
-            const value = Object.get(option, this.valueKey)
+            const value = String(Object.get(option, this.valueKey))
 
             if (this.localValue.includes(value))
                 this.localValue = this.localValue.filter(optionValue => optionValue !== value)

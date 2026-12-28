@@ -103,11 +103,11 @@ export default {
     methods: {
         // CHECKS
         checkCellVisible(row, column) {
-            let visible = column.visible ?? true
+            let isVisible = column.isVisible ?? true
 
-            return typeof visible === 'function'
-                ? visible(row)
-                : visible ?? true
+            return typeof isVisible === 'function'
+                ? isVisible(row)
+                : isVisible ?? true
         },
         checkRowHasShowButton(row) {
             return typeof this.hasShowButton === 'function'

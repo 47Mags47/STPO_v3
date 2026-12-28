@@ -33,9 +33,9 @@ export default {
         :onCreateButtonClick="createButtonClickHandler"
         :rowLinks="[
             {
-                'visible': (row) => row.file.status.code === 'ok',
-                'ico': 'download',
-                'onClick': (file) => downloadButtonClickHandler(file)
+                isVisible: (row) => row.file.status.code === 'ok',
+                ico: 'download',
+                onClick: (file) => downloadButtonClickHandler(file)
             }
         ]"
         :columns="[

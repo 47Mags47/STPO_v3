@@ -215,6 +215,6 @@ export default {
                 background-color: var(--menu-background-color)
                 color: white
 
-    :deep(.blue-button)
+    :deep(button)
         width: 35px
 </style>
