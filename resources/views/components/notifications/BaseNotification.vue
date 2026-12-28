@@ -67,7 +67,7 @@ export default {
 
 <template>
     <div class="notification-container" :class="notificationClass">
-        <div v-if="!is_readed" class="absolute right-0 bottom-0 rounded-tl-lg px-2! bg-(--notification-not-readed-background) text-md">
+        <div v-if="!is_readed" class="absolute z-11 right-0 bottom-0 rounded-tl-lg px-2! bg-(--notification-not-readed-background) text-md">
             новое!
         </div>
         <div class="notification-header">
