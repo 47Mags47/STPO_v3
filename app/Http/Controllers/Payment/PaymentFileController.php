@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Payment;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use App\Http\Requests\Payment\PaymentFileStoreRequest;
 use App\Jobs\Payment\ReadPaymentFileJob;
 use App\Models\Administrate\Bank;
@@ -14,8 +13,6 @@ use Inertia\Inertia;
 
 class PaymentFileController extends Controller
 {
-    use AuthorizesRequests;
-
     public function __construct()
     {
         $this->authorizeResource(PaymentFile::class);
