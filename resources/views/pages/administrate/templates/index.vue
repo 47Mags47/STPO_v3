@@ -20,7 +20,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header="Шаблоны"
         :hasCreateButton="true"
         :hasEditButton="true"

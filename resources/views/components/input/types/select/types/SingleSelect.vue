@@ -43,9 +43,9 @@ export default {
 
     methods: {
         changeHandler(event, option, value) {
-            this.localValue = value
+            this.localValue = String(value)
 
-            this.onChange(event, option, value)
+            this.onChange(event, option, this.localValue)
         },
 
         clearHandler(event) {
@@ -58,6 +58,11 @@ export default {
     watch: {
         value: {
             handler(val) {
+                if (!val) {
+                    this.localValue = null
+                    return
+                }
+
                 this.localValue = String(val)
             },
             immediate: true

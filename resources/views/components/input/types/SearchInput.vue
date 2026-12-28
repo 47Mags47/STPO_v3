@@ -1,9 +1,11 @@
 <script>
 import BaseInput from "../Baseinput.vue";
+import Pashalka from '../../other/pashalki/Pashalka.vue'
 
 export default {
     components: {
         BaseInput,
+        Pashalka
     },
 
     props: {
@@ -24,12 +26,22 @@ export default {
     data() {
         return {
             localValue: null,
+            isMeteorVisible: false,
+            isKittyVisible: false,
+            isInfectionVisible: false,
         };
     },
 
     methods: {
         inputHandler(event) {
             this.localValue = event.target.value;
+
+            if(this.localValue.trim().toLowerCase() === 'метеор')
+                this.isMeteorVisible = true
+            if(this.localValue.trim().toLowerCase() === 'инфекция')
+                this.isInfectionVisible = true
+            if(this.localValue.trim().toLowerCase() === 'мяу')
+                this.isKittyVisible = true
 
             this.onInput(event)
         },
@@ -55,6 +67,10 @@ export default {
             :value="localValue"
             :on-input="inputHandler"
         />
+
+        <Pashalka type="meteor"     v-if="isMeteorVisible"      :onFinish="() => isMeteorVisible    = false"/>
+        <Pashalka type="infection"  v-if="isInfectionVisible"   :onFinish="() => isInfectionVisible = false"/>
+        <Pashalka type="kitty"      v-if="isKittyVisible"       :onFinish="() => isKittyVisible     = false"/>
     </div>
 </template>
 

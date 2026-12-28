@@ -81,7 +81,7 @@ export default {
                 type: 'singleSelectPopup',
                 name: 'division_id',
                 label: 'Организация:',
-                caption: 'Организации',
+                header: 'Организации',
                 url: route('administrate.divisions.index'),
                 hidden: !(hasPermission('payment_admin') && !hasPermission('payment_worker')),
                 columns: [

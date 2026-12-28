@@ -14,7 +14,6 @@ export default {
 
 <template>
     <Table
-        type='main'
         header="Выплаты (реестры выплат)"
         :hasCreateButton="true"
         :hasDeleteButton="true"

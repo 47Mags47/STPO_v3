@@ -14,7 +14,6 @@ export default {
 </script>
 <template>
     <Table
-        type="main"
         header="Выплаты (Договора с банками)"
         :hasCreateButton="true"
         :hasDeleteButton="true"

@@ -43,12 +43,14 @@ export default {
 
     methods: {
         changeHandler(event, option, value) {
-            if (this.localValue?.includes(value))
-                this.localValue = this.localValue?.filter(item => item !== value)
-            else
-                this.localValue?.push(value)
+            let valueFormatted = String(value)
 
-            this.onChange(event, option, value)
+            if (this.localValue?.includes(valueFormatted))
+                this.localValue = this.localValue?.filter(item => item !== valueFormatted)
+            else
+                this.localValue?.push(valueFormatted)
+
+            this.onChange(event, option, valueFormatted)
         },
 
         clearHandler(event) {
@@ -61,7 +63,8 @@ export default {
     watch: {
         value: {
             handler(val) {
-                this.localValue = structuredClone(toRaw(val ?? [])).map(String)
+                this.localValue = structuredClone(toRaw(val ?? []))
+                    .map((v) => (v === null || v === undefined || v === '' ? null : String(v)));
             },
             immediate: true
         },

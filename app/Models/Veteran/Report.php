@@ -17,20 +17,29 @@ class Report extends BaseModel
     protected $table = 'veteran__reports';
 
     public static array $columns = [
+        'id'  => [
+            'sortable' => true,
+        ],
         'all' => [
             'fillable' => true,
             'sortable' => true,
+            'filterable' => true,
             'searchable' => true,
+            'operator' => 'between'
         ],
         'online' => [
             'fillable' => true,
             'sortable' => true,
+            'filterable' => true,
             'searchable' => true,
+            'operator' => 'between'
         ],
         'MFC' => [
             'fillable' => true,
             'sortable' => true,
+            'filterable' => true,
             'searchable' => true,
+            'operator' => 'between'
         ],
         'user_id' => [
             'fillable' => true,
@@ -40,7 +49,9 @@ class Report extends BaseModel
         'division_id' => [
             'fillable' => true,
             'sortable' => true,
+            'filterable' => true,
             'searchable' => true,
+            'operator' => 'in'
         ],
         'date_id' => [
             'fillable' => true,

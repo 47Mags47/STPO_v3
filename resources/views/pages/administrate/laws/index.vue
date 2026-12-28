@@ -14,7 +14,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header="Законы"
         :hasCreateButton="true"
         :hasDeleteButton="true"

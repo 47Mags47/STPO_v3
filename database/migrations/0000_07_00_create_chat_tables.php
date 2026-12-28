@@ -15,6 +15,28 @@ return new class extends Migration
      */
     public function up(): void
     {
+        Schema::create('base__chats', function (Blueprint $table) {
+            $table->id();
+            $table->timestamps();
+        });
+
+        Schema::create('base__chat_chatables', function (Blueprint $table) {
+            $table->id();
+
+            $table->foreignIdFor(Chat::class)->constrained()->cascadeOnDelete();
+            $table->morphs('chatable');
+
+            $table->timestamps();
+
+            $table->unique(['chat_id', 'chatable_type', 'chatable_id']);
+        });
+
+        Schema::create('base__chat_subscribers', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('chat_id')->constrained(Chat::getTableName());
+            $table->foreignId('user_id')->constrained(User::getTableName());
+        });
+
         Schema::create('base__chat_messages', function (Blueprint $table) {
             $table->id();
 
@@ -47,5 +69,7 @@ return new class extends Migration
     {
         Schema::dropIfExists('base__chat_attachments');
         Schema::dropIfExists('base__chat_messages');
+        Schema::dropIfExists('base__chat_subscribers');
+        Schema::dropIfExists('base__chats');
     }
 };

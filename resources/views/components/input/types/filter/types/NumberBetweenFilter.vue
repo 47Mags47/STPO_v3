@@ -1,9 +1,11 @@
 <script>
 import Input from '../../../Input.vue';
+import Ico   from '../../../../other/Ico.vue'
 
 export default {
     components: {
-        Input
+        Input,
+        Ico
     },
 
     props: {
@@ -11,14 +13,24 @@ export default {
             type: String,
             default: null
         },
+        value: {
+            type: Object,
+            default: () => ({from: null, to: null})
+        },
+
+        hasClear: {
+            type: Boolean,
+            default: false
+        },
+
         onChange: {
             type: Function,
             default: () => {}
         },
-        value: {
-            type: Object,
-            default: () => ({from: null, to: null})
-        }
+        onClear: {
+            type: Function,
+            default: () => {}
+        },
     },
 
     data() {
@@ -36,9 +48,19 @@ export default {
             this.isOpen = false
         },
         changeHandler(e, v) {
-            this.localValue = v
+            if (Number(v.from) > Number(v.to)) {
+                this.localValue.from = v.to
+                this.localValue.to = v.from
+            }
+            else
+                this.localValue = {...v}
 
             this.onChange(e, this.localValue)
+        },
+        clearHandler(e) {
+            this.localValue = {}
+
+            this.onClear(e, this.localValue)
         }
     },
 
@@ -59,6 +81,10 @@ export default {
                 label = label + ' до ' + this.localValue.to
 
             return label
+        },
+
+        isClearVisible() {
+            return this.hasClear && (this.localValue.from || this.localValue.to)
         }
     },
 
@@ -77,7 +103,12 @@ export default {
         value: {
             immediate: true,
             handler(val) {
-                this.localValue = {...val}
+                if (val && Number(val.from) > Number(val.to)) {
+                    this.localValue.from = val.to
+                    this.localValue.to = val.from
+                }
+                else
+                    this.localValue = {...val}
             }
         }
     },
@@ -93,6 +124,11 @@ export default {
         <span class="number-between-filter-label">
             {{ labelValue }}
         </span>
+
+        <button v-if="isClearVisible" class="x-button" @click.stop.prevent="clearHandler">
+            <Ico class="x-ico" type="x" />
+        </button>
+
         <Transition name="dropdown">
             <div
                 v-show="isOpen"
@@ -100,7 +136,7 @@ export default {
                 v-outsideClick="inputCloseHandler"
                 @click.stop
             >
-                <Input type="numberBetween" :value :on-change="changeHandler" v-bind="$attrs"/>
+                <Input type="numberBetween" :value="localValue" :on-change="changeHandler" v-bind="$attrs"/>
             </div>
         </Transition>
     </div>
@@ -112,6 +148,20 @@ export default {
     overflow: visible
     position: relative
     cursor: pointer
+    display: flex
+    align-items: center
+    justify-content: space-between
+
+    .x-button
+        cursor: pointer
+        &:hover
+            .x-ico
+                color: var(--color-red-300)
+        .x-ico
+            color: var(--color-red-400)
+            height: 100%
+            width: 20px
+
 
     &.active
         background-color: var(--button-background-color)

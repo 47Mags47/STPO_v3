@@ -6,6 +6,7 @@ use App\Classes\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\Base\ChatMessage;
 use App\Models\Appeal\Appeal;
+use Exception;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -18,10 +19,23 @@ class Chat extends BaseModel
     ##################################################
     protected $table = 'base__chats';
 
+    public const CHATABLE_TYPES = [
+        \App\Models\Appeal\Appeal::class,
+    ];
+
     ### Методы
     ##################################################
     public function notifySubscribers(string $message, ?array $excludeUserIds = []): void
     {
+        $targetURL = '';
+        $related = $this->getRelated();
+
+        if($related === null)
+            throw new Exception("Не удалось получить связь чата");
+
+        if($related instanceof Appeal)
+            $targetURL = route('appeal.appeals.show', ['appeal' => $related->id]);
+
         $this->subscribers
             ->when(
                 count($excludeUserIds) > 0,
@@ -34,7 +48,7 @@ class Chat extends BaseModel
                 'type_id'      => NotificationType::byCode('message'),
                 'context'      => [
                     'chat_id' => $this->id,
-                    'target_url' => route('appeal.appeals.show', ['appeal' => $this->appeal->id]) // HACK Поменять на поиск типа чата
+                    'target_url' => $targetURL
                 ],
             ]));
     }
@@ -47,6 +61,14 @@ class Chat extends BaseModel
             'is_system' => true,
             'chat_id' => $this->id,
         ]);
+    }
+
+    public function getRelated(): ?BaseModel
+    {
+        if($this->appeal !== null)
+            return $this->appeal;
+
+        return null;
     }
 
     ### Связи

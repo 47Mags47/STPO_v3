@@ -28,7 +28,7 @@ export default {
             type: String,
             default: "id",
         },
-        placeholder: {
+        label: {
             type: String,
             default: "Выбрано:",
         },
@@ -218,9 +218,9 @@ export default {
             )
         },
 
-        placeholderValue() {
+        labelValue() {
             if (this.type === 'multi')
-                return `${this.placeholder} ${this.value?.length}`;
+                return `${this.label} ${this.value?.length}`;
 
             if (this.type === 'single') {
                 const option = this.options.find(
@@ -230,7 +230,7 @@ export default {
                 if (this.getOptionLabel(option))
                     return this.getOptionLabel(option)
                 else
-                    return this.placeholder
+                    return this.label
             }
 
             return
@@ -254,9 +254,12 @@ export default {
             }"
             @click="inputClickHandler"
         >
-            <span> {{ placeholderValue }} </span>
+            <span> {{ labelValue }} </span>
             <div class="ico-wrapper">
-                <button v-if="hasClear && value.length !== 0" @click.stop.prevent="clearHandler">
+                <button
+                    v-if="hasClear && Array.isArray(value) ? value.length !== 0 : ![undefined, null].includes(value)"
+                    @click.stop.prevent="clearHandler"
+                >
                     <Ico class="select-ico x-ico" type="x" />
                 </button>
                 <Ico class="select-ico chevron-ico" type="chevron-right" />
@@ -370,7 +373,7 @@ export default {
                 transition: transform .5s ease
 
         &.open-up, &.open-down
-            .select-ico
+            .chevron-ico
                 transform: rotate(450deg)
 
         &.open-up

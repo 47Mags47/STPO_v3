@@ -47,7 +47,7 @@ export default {
         v-bind="$attrs"
         :on-change="changeHandler"
         :checked="formattedChecked"
-        :value="formattedChecked ? value : null"
+        :value
         type="checkbox"
     />
 </template>

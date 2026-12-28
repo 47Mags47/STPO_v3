@@ -14,7 +14,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header="Федеральная социальная доплата (получатели выплат)"
         :data="recipients.data"
         :meta="recipients.meta"
