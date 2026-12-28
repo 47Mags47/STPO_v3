@@ -19,7 +19,9 @@ class UserPermission extends BasePivotModel
 
     public static array $columns = [
         'user_id'       => [
-            'fillable' => true
+            'fillable'   => true,
+            'filterable' => true,
+            'operator' => 'in',
         ],
         'permission_id' => [
             'fillable' => true

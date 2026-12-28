@@ -89,11 +89,10 @@ export default {
             },
             {
                 type: 'multiSelectPopupFilter',
-                label: 'Отправитель',
                 name: 'sender_id',
                 labelKey: 'full_name',
                 header: 'Отправители',
-                placeholder: 'Отправитель: выбрано -',
+                label: 'Отправитель: выбрано -',
                 url: route('appeal.senders.index'),
                 hasSearchInput: true,
                 columns: [
@@ -113,16 +112,14 @@ export default {
             },
             {
                 type: 'multiSelectFilter',
-                label: 'Тема',
                 name: 'theme_id',
-                placeholder: 'Тема: выбрано -',
+                label: 'Тема: выбрано -',
                 options: themes,
             },
             {
                 type: 'multiSelectFilter',
-                label: 'Статус',
                 name: 'status_id',
-                placeholder: 'Статус: выбрано -',
+                label: 'Статус: выбрано -',
                 options: statuses,
             },
         ]"

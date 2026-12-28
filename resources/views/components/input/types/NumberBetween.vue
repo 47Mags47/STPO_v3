@@ -1,11 +1,11 @@
 <script>
-import NumberInput from './NumberInput.vue'
+import NumberInput  from './NumberInput.vue'
 
 export default {
     inheritAttrs: false,
 
     components: {
-        NumberInput
+        NumberInput,
     },
 
     props: {

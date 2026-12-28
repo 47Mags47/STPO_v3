@@ -21,7 +21,7 @@ export default {
             type: Array,
             default: []
         },
-        placeholder: {
+        label: {
             type: String,
             default: 'Выбрано:'
         },
@@ -74,8 +74,8 @@ export default {
     },
 
     computed: {
-        placeholderValue() {
-            return `${this.placeholder} ${this.localValue.length}`
+        labelValue() {
+            return `${this.label} ${this.localValue.length}`
         }
     }
 }
@@ -85,7 +85,7 @@ export default {
     <BaseSelectPopup
         type="multi"
         :value="localValue"
-        :placeholder="placeholderValue"
+        :label="labelValue"
         :on-change="changeOptionHandler"
         :on-clear="clearHandler"
     />

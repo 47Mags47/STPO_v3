@@ -38,6 +38,9 @@ export default {
         searchInputHandler(e) {
             clearTimeout(this.searchInputTimer);
 
+            if (['мяу', 'метеор', 'инфекция'].includes(e.target.value))
+                return
+
             this.searchInputTimer = setTimeout(
                 this.onSearchInput !== null
                     ? () => {

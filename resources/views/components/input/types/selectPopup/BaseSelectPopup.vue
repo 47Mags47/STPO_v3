@@ -36,7 +36,7 @@ export default {
             type: [Array, String],
             default: null,
         },
-        placeholder: {
+        label: {
             type: String,
             default: 'Выбрано:'
         },
@@ -146,7 +146,7 @@ export default {
                     :class="{ 'filter': isFilter }"
                     @click.stop="isFilter ? openClickHandler($event) : null"
                 >
-                    <span> {{ placeholder }}</span>
+                    <span> {{ label }}</span>
                     <button v-if="isClearVisible" @click.stop.prevent="clearHandler">
                         <Ico class="x-ico" type="x" />
                     </button>
