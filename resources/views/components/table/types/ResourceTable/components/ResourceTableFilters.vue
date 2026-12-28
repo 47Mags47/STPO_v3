@@ -110,7 +110,6 @@ export default {
                     if (!value.to)
                         delete value.to
 
-                    console.log(value)
                     filters[filter.name] = {...value}
                     break
 

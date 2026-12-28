@@ -48,7 +48,12 @@ export default {
             this.isOpen = false
         },
         changeHandler(e, v) {
-            this.localValue = {...v}
+            if (Number(v.from) > Number(v.to)) {
+                this.localValue.from = v.to
+                this.localValue.to = v.from
+            }
+            else
+                this.localValue = {...v}
 
             this.onChange(e, this.localValue)
         },
@@ -98,7 +103,12 @@ export default {
         value: {
             immediate: true,
             handler(val) {
-                this.localValue = {...val}
+                if (val && Number(val.from) > Number(val.to)) {
+                    this.localValue.from = val.to
+                    this.localValue.to = val.from
+                }
+                else
+                    this.localValue = {...val}
             }
         }
     },
