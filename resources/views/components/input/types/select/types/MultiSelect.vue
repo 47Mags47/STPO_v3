@@ -43,12 +43,14 @@ export default {
 
     methods: {
         changeHandler(event, option, value) {
-            if (this.localValue?.includes(value))
-                this.localValue = this.localValue?.filter(item => item !== value)
-            else
-                this.localValue?.push(value)
+            let valueFormatted = String(value)
 
-            this.onChange(event, option, value)
+            if (this.localValue?.includes(valueFormatted))
+                this.localValue = this.localValue?.filter(item => item !== valueFormatted)
+            else
+                this.localValue?.push(valueFormatted)
+
+            this.onChange(event, option, valueFormatted)
         },
 
         clearHandler(event) {

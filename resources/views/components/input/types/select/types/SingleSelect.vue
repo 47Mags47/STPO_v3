@@ -43,9 +43,9 @@ export default {
 
     methods: {
         changeHandler(event, option, value) {
-            this.localValue = value
+            this.localValue = String(value)
 
-            this.onChange(event, option, value)
+            this.onChange(event, option, this.localValue)
         },
 
         clearHandler(event) {
