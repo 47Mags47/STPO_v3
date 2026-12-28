@@ -41,7 +41,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header="Календарь выплат"
         id="payment-event-resource-table"
         :hasCreateButton="hasPermission('payment_admin')"

@@ -20,7 +20,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         :header="`отчет на ${ dateString }`"
         :hasDeleteButton="true"
         :data="reports.data"

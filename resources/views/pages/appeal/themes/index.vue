@@ -20,7 +20,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header="Темы обращений"
         :has-create-button="true"
         :has-delete-button="true"

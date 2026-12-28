@@ -23,7 +23,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header="Организации"
         :hasCreateButton="true"
         :hasDeleteButton="true"

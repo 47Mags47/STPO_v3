@@ -14,7 +14,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header="Группы тем обращений"
         :hasCreateButton="true"
         :hasDeleteButton="true"

@@ -14,7 +14,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header="Группы модулей"
         :hasCreateButton="true"
         :hasDeleteButton="true"

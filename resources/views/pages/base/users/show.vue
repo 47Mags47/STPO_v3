@@ -85,7 +85,6 @@ export default {
 
         <template #footer>
             <Table
-                type="main"
                 header="Подразделения"
                 :data="user.divisions"
                 :has-search-input="false"

@@ -74,7 +74,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header="Обращения"
         :hasCreateButton="true"
         :hasSearchInput="true"

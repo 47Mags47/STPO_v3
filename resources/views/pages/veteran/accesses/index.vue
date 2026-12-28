@@ -17,7 +17,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header='Доступ к модулю "Ветеран труда"'
         :hasCreateButton="true"
         :hasDeleteButton="true"
