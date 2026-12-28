@@ -44,7 +44,7 @@ export default {
             },
             {
                 title: 'Организация',
-                dataIndex: 'permission.division.name',
+                dataIndex: 'division.name',
                 hasSort: true,
                 sortName: 'division.name'
             },

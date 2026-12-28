@@ -256,7 +256,10 @@ export default {
         >
             <span> {{ placeholderValue }} </span>
             <div class="ico-wrapper">
-                <button v-if="hasClear && value.length !== 0" @click.stop.prevent="clearHandler">
+                <button
+                    v-if="hasClear && Array.isArray(value) ? value.length !== 0 : ![undefined, null].includes(value)"
+                    @click.stop.prevent="clearHandler"
+                >
                     <Ico class="select-ico x-ico" type="x" />
                 </button>
                 <Ico class="select-ico chevron-ico" type="chevron-right" />

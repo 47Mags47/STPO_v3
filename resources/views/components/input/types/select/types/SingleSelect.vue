@@ -58,6 +58,11 @@ export default {
     watch: {
         value: {
             handler(val) {
+                if (!val) {
+                    this.localValue = null
+                    return
+                }
+
                 this.localValue = String(val)
             },
             immediate: true

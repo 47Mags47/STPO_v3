@@ -63,7 +63,8 @@ export default {
     watch: {
         value: {
             handler(val) {
-                this.localValue = structuredClone(toRaw(val ?? [])).map(String)
+                this.localValue = structuredClone(toRaw(val ?? []))
+                    .map((v) => (v === null || v === undefined || v === '' ? null : String(v)));
             },
             immediate: true
         },
