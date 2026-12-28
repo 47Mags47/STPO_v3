@@ -370,7 +370,7 @@ export default {
                 transition: transform .5s ease
 
         &.open-up, &.open-down
-            .select-ico
+            .chevron-ico
                 transform: rotate(450deg)
 
         &.open-up
