@@ -14,7 +14,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header="Пользователи"
         :hasDeleteButton="true"
         :data="users.data"

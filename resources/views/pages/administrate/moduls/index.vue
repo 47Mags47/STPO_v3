@@ -14,7 +14,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header="Модули"
         :hasCreateButton="true"
         :hasDeleteButton="true"

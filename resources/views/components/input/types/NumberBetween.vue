@@ -1,11 +1,11 @@
 <script>
-import NumberInput from './NumberInput.vue'
+import NumberInput  from './NumberInput.vue'
 
 export default {
     inheritAttrs: false,
 
     components: {
-        NumberInput
+        NumberInput,
     },
 
     props: {
@@ -50,7 +50,12 @@ export default {
         value: {
             immediate: true,
             handler(val) {
-                this.localValue = {...val}
+                if (val && Number(val.from) > Number(val.to)) {
+                    this.localValue.from = val.to
+                    this.localValue.to = val.from
+                }
+                else
+                    this.localValue = {...val}
             }
         }
     }

@@ -14,7 +14,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header="Федеральная социальная доплата (Категории проезда)"
         :hasCreateButton="true"
         :hasEditButton="true"

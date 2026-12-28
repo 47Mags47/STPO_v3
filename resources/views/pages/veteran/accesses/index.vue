@@ -17,7 +17,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header='Доступ к модулю "Ветеран труда"'
         :hasCreateButton="true"
         :hasDeleteButton="true"
@@ -60,9 +59,33 @@ export default {
                 type: 'singleSelectFilter',
                 name: 'permission.code',
                 options: permissions,
+                label:    'Доступ',
                 valueKey: 'code',
                 labelKey: 'name'
-            }
+            },
+            {
+                type: 'multiSelectPopupFilter',
+                label: 'Сотрудник: выбрано -',
+                name: 'user_id',
+                labelKey: 'full_name',
+                header: 'Сотрудники',
+                url: route('appeal.senders.index'),
+                hasSearchInput: true,
+                columns: [
+                    {
+                        title: 'Фамилия',
+                        dataIndex: 'last_name',
+                    },
+                    {
+                        title: 'Имя',
+                        dataIndex: 'first_name',
+                    },
+                    {
+                        title: 'Отчество',
+                        dataIndex: 'middle_name',
+                    },
+                ],
+            },
         ]"
     />
 </template>

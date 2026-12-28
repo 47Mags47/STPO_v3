@@ -18,7 +18,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header="Выплаты (Получатели)"
         :data="recipients.data"
         :meta="recipients.meta"

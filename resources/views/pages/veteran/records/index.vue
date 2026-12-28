@@ -22,7 +22,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header="Записи отчёта"
         :hasCreateButton="true"
         :hasDeleteButton="true"

@@ -15,7 +15,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header="Ошибки файла"
         :data="errors.data"
         :meta="errors.meta"

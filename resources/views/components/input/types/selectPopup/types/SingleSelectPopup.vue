@@ -20,7 +20,7 @@ export default {
             type: Object,
             default: () => ({})
         },
-        placeholder: {
+        label: {
             type: String,
             default: 'Выбрано:'
         },
@@ -72,8 +72,8 @@ export default {
     },
 
     computed: {
-        placeholderValue() {
-            return `${this.placeholder} ${this.localLabel}`
+        labelValue() {
+            return `${this.label} ${this.localLabel}`
         }
     },
 }
@@ -83,7 +83,7 @@ export default {
     <BaseSelectPopup
         type="single"
         :value="localValue"
-        :placeholder="placeholderValue"
+        :label="labelValue"
         :on-change="changeOptionHandler"
         :on-clear="clearHandler"
     />

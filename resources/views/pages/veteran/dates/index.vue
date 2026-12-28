@@ -21,7 +21,6 @@ export default {
 
 <template>
     <Table
-        type="main"
         header="Даты отчета"
         :hasCreateButton="true"
         :hasDeleteButton="true"
