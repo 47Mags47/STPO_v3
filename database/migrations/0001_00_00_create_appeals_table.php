@@ -49,7 +49,9 @@ return new class extends Migration
 
             $table->text('comment');
 
-            $table->foreignId('chat_id')->constrained(Chat::getTableName());
+            $table->foreignId('chat_id')
+                ->unique()
+                ->constrained(Chat::getTableName());
             $table->foreignId('sender_id')->constrained(User::getTableName());
             $table->foreignId('worker_id')->nullable()->constrained(User::getTableName());
             $table->foreignId('theme_id')->constrained(Theme::getTableName());

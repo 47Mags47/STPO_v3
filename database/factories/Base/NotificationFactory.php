@@ -20,7 +20,7 @@ class NotificationFactory extends Factory
             'message'      => null,
             'context'      => [],
 
-            'is_readed'    => $this->faker->boolean(),
+            'is_readed'    => false,
 
             'recipient_id' => User::randomOrCreate()->id,
             'type_id'      => NotificationType::get()->random()->id,
