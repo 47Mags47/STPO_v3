@@ -77,7 +77,8 @@ export default {
         :rowLinks="[
             {
                 ico: 'landmark',
-                onClick: goToBankReports
+                onClick: goToBankReports,
+                isVisible: hasPermission('payment_admin')
             }
         ]"
     >

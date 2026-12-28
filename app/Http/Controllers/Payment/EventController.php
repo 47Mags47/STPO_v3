@@ -7,13 +7,10 @@ use App\Http\Requests\Payment\EventStoreRequest;
 use App\Models\Administrate\Payment;
 use App\Models\Payment\Event;
 use Carbon\CarbonImmutable;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Inertia\Inertia;
 
 class EventController extends Controller
 {
-    use AuthorizesRequests;
-
     public function __construct()
     {
         $this->authorizeResource(Event::class);
@@ -29,7 +26,7 @@ class EventController extends Controller
         $date_end = $date_start->endOfMonth();
 
         $events = Event::whereBetween('in_date', [$date_start, $date_end])
-            ->getResource(sort: 'in_date');
+            ->getResource(sort: ['in_date']);
 
         if (request()->ajax() and !request()->inertia())
             return $events;

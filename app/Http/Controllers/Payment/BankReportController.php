@@ -14,7 +14,10 @@ use Inertia\Inertia;
 
 class BankReportController extends Controller
 {
-    // HACK Добавить авторизацию
+    public function __construct()
+    {
+        $this->authorizeResource(BankReport::class);
+    }
 
     public function index(Event $event)
     {
@@ -64,6 +67,8 @@ class BankReportController extends Controller
 
     public function reform(BankReport $bankReport)
     {
+        user()->can('reform', $bankReport);
+
         $bank  = $bankReport->bank;
         $event = $bankReport->event;
 

@@ -18,8 +18,7 @@ class ReportFactory extends Factory
     public function definition(): array
     {
         return [
-            'number' => $this->faker->numerify('###-#######'),
-            'in_date' => now()->addDay($this->faker->numberBetween(-5, 5)),
+            'name' => $this->faker->paragraph(),
         ];
     }
 }
