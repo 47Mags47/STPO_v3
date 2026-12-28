@@ -23,9 +23,9 @@ export default {
         <template
             v-for="(_, name) in $slots"
             :key="name"
-            #[name]="slotData"
+            #[name]="slotProps"
         >
-            <slot :name="name" v-bind="slotData || {}" />
+            <slot :name="name" v-bind="slotProps ?? {}" />
         </template>
     </MainButton>
 
@@ -33,9 +33,9 @@ export default {
         <template
             v-for="(_, name) in $slots"
             :key="name"
-            #[name]="slotData"
+            #[name]="slotProps"
         >
-            <slot :name="name" v-bind="slotData || {}" />
+            <slot :name="name" v-bind="slotProps ?? {}" />
         </template>
     </RedButton>
 </template>
