@@ -1,10 +1,10 @@
 <script>
-import { usePage } from '@inertiajs/vue3';
-import { ResourceForm } from '@components';
+import { usePage }  from '@inertiajs/vue3';
+import { Form }     from '@components';
 
 export default {
     components: {
-        ResourceForm,
+        Form,
     },
     data() {
         const city = usePage().props.city.data;
@@ -15,7 +15,7 @@ export default {
 </script>
 
 <template>
-    <ResourceForm
+    <Form
         header="Редактировать запись (город)"
         sbm="Сохранить"
         method="put"
@@ -29,6 +29,5 @@ export default {
                 placeholder: city.name,
             },
         ]"
-    >
-    </ResourceForm>
+    />
 </template>

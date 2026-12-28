@@ -5,13 +5,49 @@ export default {
     components: {
         BaseInput,
     },
+
+    props: {
+        checked: {
+            type: [Number, String, Boolean],
+            default: false
+        },
+
+        value: {
+            type: [Number, String],
+            default: null
+        },
+
+        onChange: {
+            type: Function,
+            default: () => {}
+        }
+    },
+
+    methods: {
+        changeHandler(e, v) {
+            this.onChange(e, e.target.checked ? v : null)
+        }
+    },
+
+    computed: {
+        formattedChecked() {
+            if (typeof this.checked === 'boolean')
+                return this.checked
+            if (typeof this.checked === 'number')
+                return Boolean(this.checked)
+            if (typeof this.checked === 'string')
+                return Boolean(Number(this.checked))
+        },
+    },
 };
 </script>
 
 <template>
     <BaseInput
         v-bind="$attrs"
-        :value="$attrs.value ? $attrs.value : 1"
+        :on-change="changeHandler"
+        :checked="formattedChecked"
+        :value="formattedChecked ? value : null"
         type="checkbox"
     />
 </template>

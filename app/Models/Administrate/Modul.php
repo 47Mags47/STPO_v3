@@ -16,11 +16,19 @@ class Modul extends BaseModel
     ##################################################
     protected $table = 'administrate__modules';
 
-    protected $fillable = [
-        'name',
-        'route_name',
-        'group_id',
-        'in_production',
+    public static array $columns = [
+        'name' => [
+            'fillable' => true,
+        ],
+        'route_name' => [
+            'fillable' => true,
+        ],
+        'group_id' => [
+            'fillable' => true,
+        ],
+        'in_production' => [
+            'fillable' => true,
+        ],
     ];
 
     ### Методы

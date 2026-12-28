@@ -13,8 +13,8 @@ class Status extends BaseModel
     ##################################################
     protected $table = 'appeal__statuses';
 
-    protected $fillable = [
-        'code',
-        'name',
+    public static array $columns = [
+        'code' => [ 'fillable' => true ],
+        'name' => [ 'fillable' => true ],
     ];
 }

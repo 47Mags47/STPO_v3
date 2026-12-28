@@ -1,11 +1,11 @@
 <script>
-import { ResourceForm } from '@components';
-import { usePage } from '@inertiajs/vue3';
-import { route } from 'ziggy-js';
+import { Form }     from '@components';
+import { usePage }  from '@inertiajs/vue3';
+import { route }    from 'ziggy-js';
 
 export default {
     components:{
-        ResourceForm,
+        Form,
     },
 
     computed: {
@@ -27,13 +27,13 @@ export default {
 
     mounted() {
         this.isRecipient = this.recipient.is_recipient
-        console.log(this.recipient.is_recipient)
     }
 }
 </script>
 
 <template>
-<ResourceForm
+<Form
+    type="resource"
     header="Редактировать запись (Получатель)"
     method="PUT"
     :action="route('buh.deceased.recipients.update', { report: report.id, recipient: recipient.id })"

@@ -15,9 +15,9 @@ class BankReportArchive extends FileModel
     ##################################################
     protected $table = 'payment__bank_report_archives';
 
-    protected $fillable = [
-        'event_id',
-        'file_id',
+    public static array $columns = [
+        'event_id' => ['fillable' => true],
+        'file_id'  => ['fillable' => true],
     ];
 
     public static string|null $storage_file_disk = 'payments';

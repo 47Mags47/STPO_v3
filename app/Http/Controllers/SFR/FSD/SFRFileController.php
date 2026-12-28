@@ -18,6 +18,9 @@ class SFRFileController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return SFRFile::getResource(sort: ['created_at' => 'desc']);
+
         return Inertia::render('sfr/fsd/sfr-files/index', [
             'files' => fn() => SFRFile::getResource(sort: ['created_at' => 'desc']),
         ]);

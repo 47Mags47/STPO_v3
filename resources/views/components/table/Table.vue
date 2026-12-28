@@ -10,13 +10,32 @@ export default {
     },
 
     props: {
-        type:    String,
-        default: 'main'
+        type: {
+            type:    String,
+            default: 'main'
+        }
     }
 }
 </script>
 
 <template>
-    <ResourceTable      v-if="type === 'main'" v-bind="$attrs" />
-    <ResourceFileTable  v-if="type === 'file'" v-bind="$attrs" />
+    <ResourceTable      v-if     ="type === 'main'" v-bind="$attrs" >
+        <template
+            v-for="(_, name) in $slots"
+            :key="name"
+            #[name]="slotProps"
+        >
+            <slot :name="name" v-bind="slotProps ?? {}" />
+        </template>
+    </ResourceTable>
+
+    <ResourceFileTable  v-else-if="type === 'file'" v-bind="$attrs" >
+        <template
+            v-for="(_, name) in $slots"
+            :key="name"
+            #[name]="slotProps"
+        >
+            <slot :name="name" v-bind="slotProps ?? {}" />
+        </template>
+    </ResourceFileTable>
 </template>

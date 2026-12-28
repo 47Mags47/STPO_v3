@@ -1,12 +1,12 @@
 <script>
-import { usePage, router }                  from "@inertiajs/vue3";
-import { DashboardLayout }                  from "@layouts";
-import { ResourceForm, Ico, Input, Button } from '@components';
+import { usePage, router }          from "@inertiajs/vue3";
+import { DashboardLayout }          from "@layouts";
+import { Form, Ico, Input, Button } from '@components';
 
 export default {
     components: {
         DashboardLayout,
-        ResourceForm,
+        Form,
         Input,
         Ico,
         Button
@@ -158,7 +158,7 @@ export default {
 
 <template>
     <DashboardLayout>
-        <ResourceForm
+        <Form
             :inputs="inputsForm"
             :sbm-disabled="formDisabled"
             :action="route('base.users.update', { user: current_user.id })"
@@ -218,7 +218,7 @@ export default {
                 </ul>
 
             </template>
-        </ResourceForm>
+        </Form>
     </DashboardLayout>
 </template>
 

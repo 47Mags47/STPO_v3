@@ -25,7 +25,7 @@ class ThemeController extends Controller
             return Theme::getResource(sort: ['group.name', 'name']);
 
         return Inertia::render('appeal/themes/index', [
-            'themes' => fn() => Theme::getResource(),
+            'themes' => fn() => Theme::getResource(sort: ['group.name', 'name']),
         ]);
     }
 

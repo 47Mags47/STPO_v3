@@ -11,8 +11,16 @@ use Inertia\Inertia;
 
 class RecipientController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Report::class);
+    }
+
     public function index(Report $report)
     {
+        if(request()->ajax() and !request()->inertia())
+            return $report->recipients()->getResource();
+
         return Inertia::render('buh/deceased/recipients/index', [
             'report' => fn() => $report->toResource(),
             'recipients' => fn() => $report->recipients()->getResource(),

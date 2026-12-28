@@ -1,10 +1,10 @@
 <script>
-import { usePage } from '@inertiajs/vue3';
-import { ResourceForm } from '@components';
+import { usePage }  from '@inertiajs/vue3';
+import { Form }     from '@components';
 
 export default {
     components:{
-        ResourceForm,
+        Form,
     },
     computed: {
         bank: () => usePage().props.bank.data
@@ -13,7 +13,8 @@ export default {
 </script>
 
 <template>
-<ResourceForm
+<Form
+    type="resource"
     header="Редактировать запись (банк)"
     method="PUT"
     :action="route('administrate.banks.update', { bank: bank.id })"

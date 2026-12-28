@@ -14,15 +14,11 @@ class Report extends BaseModel
     ##################################################
     protected $table = 'buh__deceased__reports';
 
-    protected $fillable = [
-        'name',
+    public static array $columns = [
+        'id'      => ['fillable' => true, 'sortable' => true ],
+        'name'    => ['fillable' => true],
+        'in_date' => ['cast' => 'date'],
     ];
-
-    protected $casts = [
-        'in_date' => 'date'
-    ];
-
-    public array $searchCollumns = [];
 
     ### Методы
     ##################################################

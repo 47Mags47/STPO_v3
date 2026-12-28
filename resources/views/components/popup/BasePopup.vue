@@ -377,5 +377,9 @@ export default {
     </Teleport>
 </template>
 
-<stype lang="sass" scoped>
-</stype>
+<style lang="sass" scoped>
+// Нужен чтобы при передвижении (drag) анимация не отставала за курсором
+// Либо убирать transition с base/reset.sass
+.popup
+    transition: none
+</style>

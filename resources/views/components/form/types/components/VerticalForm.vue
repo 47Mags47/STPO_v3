@@ -1,5 +1,5 @@
 <script>
-import BaseForm from './BaseForm.vue';
+import BaseForm from '../../BaseForm.vue';
 
 export default {
     components: {

@@ -18,19 +18,34 @@ class PaymentFile extends FileModel
     ##################################################
     protected $table = 'payment__payment_files';
 
-    protected $fillable = [
-        'file_id',
-        'bank_id',
-        'event_id',
-        'division_id',
-    ];
+     public static array $columns = [
+        'id'      => ['fillable' => true, 'sortable' => true ],
+        'file_id' => [
+            'fillable' => true,
+            'sortable' => false,
+            'searchable' => false,
+        ],
+        'bank_id' => [
+            'fillable' => true,
+            'sortable' => false,
+            'searchable' => false,
+        ],
+        'division_id' => [
+            'fillable' => true,
+            'sortable' => false,
+            'searchable' => false,
+        ],
+        'event_id' => [
+            'fillable' => true,
+            'sortable' => true,
+            'filterable' => true,
+            'searchable' => false,
+        ],
 
-    protected $casts = [
-        'amount' => 'float',
-    ];
-
-    public static array $filterableColumns = [
-        'event_id'
+        // HACK нужен?
+        'amount'    => [
+            'amount' => 'float'
+        ]
     ];
 
     public static string|null $storage_file_disk = 'payments';

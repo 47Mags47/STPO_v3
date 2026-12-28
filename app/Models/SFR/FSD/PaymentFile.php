@@ -18,14 +18,36 @@ class PaymentFile extends FileModel
     ##################################################
     protected $table = 'sfr__fsd__payment_files';
 
-    protected $fillable = [
-        'in_date',
-        'division_id',
-        'file_id',
+    public static array $columns = [
+        'in_date' => [
+            'fillable' => true,
+            'filterable' => true,
+            'sortable' => true,
+            'cast' => 'datetime:Y-m',
+        ],
+        'division_id' => [
+            'fillable' => true,
+        ],
+        'file_id' => [
+            'fillable' => true,
+        ],
+
+        'division.name' => [
+            'sortable' => true,
+        ],
+        'file.name' => [
+            'sortable' => true,
+            'searchable' => true
+        ],
+        'file.errors' => [
+            'sortable' => true,
+            'filterable' => true,
+        ],
     ];
 
-    protected $casts = [
-        'in_date' => 'datetime:Y-m',
+    public static array $sort = [
+        'in_date' => 'desc',
+        'division.name' => 'asc'
     ];
 
     protected function inDate(): Attribute
@@ -39,8 +61,6 @@ class PaymentFile extends FileModel
     public static string|null $storage_file_disk = 'fsd';
     public static string|null $storage_file_path = 'payment';
     public static string|null $channel = 'sfr.fsd.payment-files';
-
-    public static array $sortableColumns = ['id', 'in_date', 'file_id'];
 
     ### Методы
     ##################################################

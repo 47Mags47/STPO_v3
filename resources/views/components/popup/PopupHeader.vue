@@ -44,7 +44,7 @@ export default {
         <Button
             v-if="hasResize"
             type="main"
-            class="size-[25px]!"
+            class=""
             @mousedown.stop
             @click.stop="onFullScreen"
         >
@@ -53,7 +53,7 @@ export default {
 
         <Button
             type="red"
-            class="size-[25px]!"
+            class=""
             @mousedown.stop
             @click.stop="onClose"
         >
@@ -61,3 +61,9 @@ export default {
         </Button>
     </div>
 </template>
+
+<style lang="sass" scoped>
+button
+    height: 30px
+    width: 30px
+</style>

@@ -17,6 +17,9 @@ class DateController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return Date::getResource(sort: ['in_date' => 'desc']);
+
         return Inertia::render('veteran/dates/index', [
             'dates' => fn() => Date::getResource(sort: ['in_date' => 'desc']),
         ]);

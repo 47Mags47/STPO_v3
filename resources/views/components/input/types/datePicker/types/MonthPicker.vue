@@ -106,7 +106,7 @@ export default {
                 this.currentDate.set({ month: index + 1 }).startOf('month')
             )
         }
-    }
+    },
 }
 </script>
 

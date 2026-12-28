@@ -14,19 +14,13 @@ class TransitEquivalent extends BaseModel
     ##################################################
     protected $table = 'sfr__fsd__transit_equivalents';
 
-    protected $fillable = [
-        'equivalent',
-        'date_start',
-        'date_end',
-        'category_id',
+    public static array $columns = [
+        'equivalent'  => ['fillable' => true],
+        'date_start'  => ['fillable' => true, 'cast' => 'date', 'sortable' => true],
+        'date_end'    => ['fillable' => true, 'cast' => 'date', 'sortable' => true],
+        'category_id' => ['fillable' => true],
+        'id'          => ['sortable' => true],
     ];
-
-    protected $casts = [
-        'date_start' => 'date',
-        'date_end'   => 'date',
-    ];
-
-    public static array $sortableColumns = ['id', 'date_start', 'date_end'];
 
 
     ### Методы

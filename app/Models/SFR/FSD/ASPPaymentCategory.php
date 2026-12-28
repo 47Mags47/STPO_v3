@@ -15,9 +15,10 @@ class ASPPaymentCategory extends BaseModel
     ##################################################
     protected $table = 'sfr__fsd__asp_payment_categories';
 
-    protected $fillable = [
-        'name',
-        'sfr_payment_category_id',
+    public static array $columns = [
+        'id'                      => ['fillable' => true, 'sortable' => true ],
+        'name'                    => ['fillable' => true],
+        'sfr_payment_category_id' => ['fillable' => true],
     ];
 
     ### Связи

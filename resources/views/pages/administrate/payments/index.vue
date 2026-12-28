@@ -25,16 +25,19 @@ export default {
             {
                 title: 'Код',
                 dataIndex: 'code',
-                width: '100px'
+                hasSort: true,
+                width: '100px',
             },
             {
                 title: 'КБК',
                 dataIndex: 'kbk',
+                hasSort: true,
                 width: '200px',
             },
             {
                 title: 'Наименование',
                 dataIndex: 'name',
+                hasSort: true,
             },
         ]"
     />

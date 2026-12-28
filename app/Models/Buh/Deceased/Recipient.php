@@ -13,37 +13,20 @@ class Recipient extends BaseModel
     ##################################################
     protected $table = 'buh__deceased__recipients';
 
-    protected $fillable = [
-        'deceased_last_name',
-        'deceased_first_name',
-        'deceased_middle_name',
-        'famaly_member_last_name',
-        'famaly_member_first_name',
-        'famaly_member_middle_name',
-        'recipient_last_name',
-        'recipient_first_name',
-        'recipient_middle_name',
-        'is_recipient',
-        'account',
-        'summ',
-        'report_id',
-    ];
-
-    protected $casts = [
-        'is_recipient' => 'bool'
-    ];
-
-    public array $searchCollumns = [
-        'deceased_last_name',
-        'deceased_first_name',
-        'deceased_middle_name',
-        'famaly_member_last_name',
-        'famaly_member_first_name',
-        'famaly_member_middle_name',
-        'recipient_last_name',
-        'recipient_first_name',
-        'recipient_middle_name',
-        'account',
+    public static array $columns = [
+        'deceased_last_name'       => ['fillable' => true, 'searchable' => true],
+        'deceased_first_name'      => ['fillable' => true, 'searchable' => true],
+        'deceased_middle_name'     => ['fillable' => true, 'searchable' => true],
+        'famaly_member_last_name'  => ['fillable' => true, 'searchable' => true],
+        'famaly_member_first_name' => ['fillable' => true, 'searchable' => true],
+        'famaly_member_middle_name'=> ['fillable' => true, 'searchable' => true],
+        'recipient_last_name'      => ['fillable' => true, 'searchable' => true],
+        'recipient_first_name'     => ['fillable' => true, 'searchable' => true],
+        'recipient_middle_name'    => ['fillable' => true, 'searchable' => true],
+        'is_recipient'             => ['fillable' => true, 'cast' => 'boolean'],
+        'account'                  => ['fillable' => true, 'searchable' => true],
+        'summ'                     => ['fillable' => true],
+        'report_id'                => ['fillable' => true],
     ];
 
     ### Методы

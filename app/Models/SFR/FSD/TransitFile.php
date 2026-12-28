@@ -14,15 +14,11 @@ class TransitFile extends FileModel
     ##################################################
     protected $table = 'sfr__fsd__transit_files';
 
-    protected $fillable = [
-        'file_id',
-        'date_start',
-        'date_end',
-    ];
-
-    protected $casts = [
-        'date_start' => 'date',
-        'date_end' => 'date',
+    public static array $columns = [
+        'created_at' => ['fillable' => true, 'sortable' => true ],
+        'file_id'    => ['fillable' => true],
+        'date_start' => ['fillable' => true, 'cast' => 'date'],
+        'date_end'   => ['fillable' => true, 'cast' => 'date'],
     ];
 
     public static string|null $storage_file_disk = 'fsd';

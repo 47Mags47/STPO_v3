@@ -1,5 +1,4 @@
 <script>
-import { defineAsyncComponent } from 'vue';
 import TableTd                  from '../components/TableTd.vue';
 import Button                   from '../../../button/Button.vue';
 import Ico                      from '../../../other/Ico.vue';

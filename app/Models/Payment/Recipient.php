@@ -17,27 +17,20 @@ class Recipient extends BaseModel
 
     public $timestamps = false;
 
-    protected $fillable = [
-        'file_id',
-        'first_name',
-        'last_name',
-        'middle_name',
-        'd_rojd',
-        'SNILS',
-        'account',
-        'amount',
-        'p_series',
-        'p_number',
-        'p_date',
-        'p_div',
+    public static array $columns = [
+        'file_id'     => ['fillable' => true],
+        'first_name'  => ['fillable' => true, 'sortable' => true],
+        'last_name'   => ['fillable' => true, 'sortable' => true],
+        'middle_name' => ['fillable' => true, 'sortable' => true],
+        'd_rojd'      => ['fillable' => true, 'cast' => 'date'],
+        'SNILS'       => ['fillable' => true],
+        'account'     => ['fillable' => true],
+        'amount'      => ['fillable' => true],
+        'p_series'    => ['fillable' => true],
+        'p_number'    => ['fillable' => true],
+        'p_date'      => ['fillable' => true, 'cast' => 'date'],
+        'p_div'       => ['fillable' => true],
     ];
-
-    protected $casts = [
-        'd_rojd' => 'date',
-        'p_date' => 'date',
-    ];
-
-    public static array $sortableColumns = ['last_name', 'first_name', 'middle_name'];
 
     ### Связи
     ##################################################

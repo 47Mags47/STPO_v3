@@ -4,7 +4,7 @@ import { usePage } from '@inertiajs/vue3';
 
 export default {
     components: {
-        ResourceTable
+        Table
     },
     computed: {
         banks: () => usePage().props.banks
@@ -16,20 +16,22 @@ export default {
     <Table
         type="main"
         header="Банки"
-        :createButton="{ visible: true }"
-        :deleteButton="{ visible: true }"
-        :hasEditButton="{ visible: true }"
+        :hasCreateButton="true"
+        :hasDeleteButton="true"
+        :hasEditButton="true"
         :data="banks.data"
         :meta="banks.meta"
         :columns="[
             {
                 title: 'Код',
                 dataIndex: 'code',
-                width: '100px'
+                width: '100px',
+                hasSort: true
             },
             {
                 title: 'Наименование',
                 dataIndex: 'name',
+                hasSort: true
             },
         ]"
     />

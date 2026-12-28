@@ -21,12 +21,12 @@ class File extends BaseModel
     ##################################################
     protected $table = 'base__files';
 
-    protected $fillable = [
-        'disk',
-        'path',
-        'name',
-        'origin_name',
-        'status_id',
+    public static array $columns = [
+        'disk'        => ['fillable' => true],
+        'path'        => ['fillable' => true],
+        'name'        => ['fillable' => true],
+        'origin_name' => ['fillable' => true],
+        'status_id'   => ['fillable' => true],
     ];
 
     public static function booted()

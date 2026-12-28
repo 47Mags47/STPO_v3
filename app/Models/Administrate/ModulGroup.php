@@ -15,9 +15,9 @@ class ModulGroup extends BaseModel
     ##################################################
     protected $table = 'administrate__modul_groups';
 
-    protected $fillable = [
-        'code',
-        'name',
+    public static array $columns = [
+        'code' => [ 'fillable' => true ],
+        'name' => [ 'fillable' => true ],
     ];
 
     ### Связи

@@ -1,10 +1,10 @@
 <script>
-import { usePage, router } from '@inertiajs/vue3';
-import { SelectDivisionForm, Ico } from '@components';
+import { usePage, router }  from '@inertiajs/vue3';
+import { Form, Ico }        from '@components';
 
 export default {
     components: {
-        SelectDivisionForm,
+        Form,
         Ico
     },
 
@@ -25,7 +25,8 @@ export default {
 
 <template>
     <div class="size-full">
-        <SelectDivisionForm
+        <Form
+            type="selectDivision"
             :divisions="current_user.divisions"
             :clickHandler="clickHandler"
         >
@@ -39,7 +40,7 @@ export default {
                     </button>
                 </div>
             </template>
-        </SelectDivisionForm>
+        </Form>
     </div>
 </template>
 

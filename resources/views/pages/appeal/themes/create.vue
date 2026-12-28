@@ -1,10 +1,10 @@
 <script>
-import { usePage }      from '@inertiajs/vue3';
-import { ResourceForm } from '@components';
+import { usePage }  from '@inertiajs/vue3';
+import { Form }     from '@components';
 
 export default {
     components: {
-        ResourceForm,
+        Form,
     },
     data() {
         const groups = usePage().props.groups.data;
@@ -15,7 +15,8 @@ export default {
 </script>
 
 <template>
-    <ResourceForm
+    <Form
+        type="resource"
         header="Новая запись (Темы обращений)"
         sbm="Добавить"
         :action="route('appeal.themes.store')"
@@ -38,6 +39,5 @@ export default {
                 label: 'Установить по умолчанию',
             },
         ]"
-    >
-    </ResourceForm>
+    />
 </template>

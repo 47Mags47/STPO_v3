@@ -15,17 +15,23 @@ class Date extends BaseModel
     ##################################################
     protected $table = 'veteran__dates';
 
-    protected $fillable = [
-        'in_date',
-        'is_active',
+    public static array $columns = [
+        'in_date' => [
+            'fillable'   => true,
+            'sortable'   => true,
+            'searchable' => true,
+            'filterable' => true,
+            'operator'   => 'between',
+            'cast'       => 'date'
+        ],
+        'is_active' => [
+            'fillable'   => true,
+            'sortable'   => true,
+            'filterable' => true,
+            'searchable' => false,
+            'cast'       => 'boolean'
+        ],
     ];
-
-    protected $casts = [
-        'in_date'   => 'date',
-        'is_active' => 'boolean',
-    ];
-
-    public static array $sortableColumns = ['in_date'];
 
     ### Методы
     ##################################################

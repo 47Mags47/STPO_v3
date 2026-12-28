@@ -27,9 +27,12 @@ class ReportController extends Controller
 
     public function index(Date $date, Report $report)
     {
+        if(request()->ajax() and !request()->inertia())
+            return $date->reports()->getResource();
+
         return Inertia::render('veteran/reports/index', [
             'date'      => $date->toResource(),
-            'reports'   => $date->reports->toResourceCollection()
+            'reports'   => $date->reports()->getResource(),
         ]);
     }
 

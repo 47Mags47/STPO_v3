@@ -15,9 +15,9 @@ class ModulUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'min:1', 'max:255'],
-            'route_name' => ['required', 'string', 'min:1', 'max:255'],
-            'group_id' => ['required', 'exists:' . ModulGroup::class . ',id']
+            'name'          => ['required', 'string', 'min:1', 'max:255'],
+            'route_name'    => ['required', 'string', 'min:1', 'max:255'],
+            'group_id'      => ['required', 'exists:' . ModulGroup::class . ',id']
         ];
     }
 }

@@ -83,7 +83,7 @@ export default {
                     width: '40px',
                     position: 'center-center',
                     render: (row) => {
-                        const value = Object.get(row, this.valueKey)
+                        const value = String(Object.get(row, this.valueKey))
 
                         return {
                             component: Input,

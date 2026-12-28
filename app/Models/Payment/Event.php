@@ -16,16 +16,24 @@ class Event extends BaseModel
     ##################################################
     protected $table = 'payment__events';
 
-    protected $fillable = [
-        'in_date',
-        'payment_id'
+    public static array $columns = [
+        'id' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'in_date' => [
+            'fillable'   => true,
+            'sortable'   => true,
+            'searchable' => true,
+            'cast'       => 'date'
+        ],
+        'payment_id' => [
+            'fillable' => true,
+            'sortable' => false,
+            'searchable' => true,
+        ],
     ];
-
-    protected $casts = [
-        'in_date' => 'date',
-    ];
-
-    public static array $sortableColumns = ['id', 'in_date'];
 
     ### Методы
     ##################################################

@@ -44,10 +44,13 @@ export default {
 
                     return data.filter(item => item.city.id === row.city.id).length
                 },
+                hasSort: true,
+                sortIndex: 'city.name'
             },
             {
                 title: 'Наименование',
                 dataIndex: 'name',
+                hasSort: true,
             }
         ]"
     />

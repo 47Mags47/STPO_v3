@@ -45,7 +45,7 @@ export default {
 
     methods: {
         changeOptionHandler(e, option) {
-            this.localValue = Object.get(option, this.valueKey)
+            this.localValue = String(Object.get(option, this.valueKey))
             this.localLabel = Object.get(option, this.labelKey)
 
             this.onChange(e, option, this.localValue)
@@ -63,7 +63,7 @@ export default {
                 if (!val)
                     return
 
-                this.localValue = Object.get(val, this.valueKey)
+                this.localValue = String(Object.get(val, this.valueKey))
                 this.localLabel = Object.get(val, this.labelKey) ?? ''
             },
             immediate: true,

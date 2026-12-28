@@ -1,9 +1,9 @@
 <script>
-import Header from "../includes/Header.vue";
-import BaseLayout from "./BaseLayout.vue";
-import SubHeader from '../includes/SubHeader.vue';
-import Pashalka from '../components/pashalki/Pashalka.vue'
-import ChristmasLayout from "./ChristmasLayout.vue";
+import Header           from "../includes/Header.vue";
+import BaseLayout       from "./BaseLayout.vue";
+import SubHeader        from '../includes/SubHeader.vue';
+import Pashalka         from '../components/other/pashalki/Pashalka.vue'
+import ChristmasLayout  from "./ChristmasLayout.vue";
 
 export default {
     components: {

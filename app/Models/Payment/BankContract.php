@@ -16,28 +16,44 @@ class BankContract extends BaseModel
     ##################################################
     protected $table = 'payment__bank_contracts';
 
-    protected $fillable = [
-        'number',
-        'signed_at',
-        'bank_id',
-        'template_id',
-    ];
+    public static array $columns = [
+        'id' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'number' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'signed_at' => [
+            'fillable'   => true,
+            'sortable'   => true,
+            'searchable' => false,
+            'cast'       => 'date'
+        ],
+        'bank_id' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'template_id' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => false,
+        ],
 
-    protected $casts = [
-        'signed_at' => 'date',
-    ];
-
-    public static array $searcheableColumns = [
-        'number',
-        'bank.name',
-        'template.description',
-    ];
-
-    public static array $filterOperators = [
-        'number'                => 'like',
-        'signed_at'             => 'between',
-        'bank.name'             => 'like',
-        'template.description'  => 'like',
+        'bank.name' => [
+            'fillable' => false,
+            'sortable' => false,
+            'searchable' => true,
+        ],
+        'template.description' => [
+            'fillable' => false,
+            'sortable' => false,
+            'searchable' => true,
+        ],
     ];
 
     ### Методы

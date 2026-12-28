@@ -234,17 +234,24 @@ export default {
         visibleColumns() {
             return this.columns.filter(column => column.isVisible !== false)
         },
-        // Исключаем колонки в которые rowLinks isVisible = false
-        // Если функция, вычисляем её в RowLink.vue
         visibleRowLinks() {
-            return this.rowLinks.filter(link => link.isVisible !== false)
+            return this.rowLinks.filter(link => {
+                if (link.isVisible === undefined)
+                    return true
+
+                if (typeof link.isVisible === 'function')
+                    return this.localTable.data.some(row => link.isVisible(row));
+
+                if(typeof link.isVisible === 'boolean')
+                    return link.isVisible !== false;
+            });
         },
         tableHeadValues() {
             let headValues = []
 
             this.visibleColumns.forEach(col => {
                 headValues.push({
-                    hasFilter:  col.filterName && this.localTable.meta.filters?.[col.filterName],
+                    hasFilter:  (col.filterName || col.dataIndex) && this.localTable.meta.filters?.[(col.filterName ?? col.dataIndex)],
                     hasSort:    col.hasSort ? true : false,
                     sortName:   col.hasSort ? col.sortName ?? col.dataIndex : null,
                     title:      col.title ?? '',

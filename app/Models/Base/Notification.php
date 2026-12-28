@@ -18,19 +18,14 @@ class Notification extends BaseModel
     ##################################################
     protected $table = 'base__notifications';
 
-    protected $fillable = [
-        'message',
-        'context',
-        'is_readed',
-        'recipient_id',
-        'sender_id',
-        'type_id',
-    ];
-
-    protected $casts = [
-        'context'   => 'array',
-        'is_readed' => 'boolean',
-        'is_system' => 'boolean',
+    public static array $columns = [
+        'message'      => ['fillable' => true],
+        'context'      => ['fillable' => true, 'cast' => 'array'],
+        'is_readed'    => ['fillable' => true, 'cast' => 'boolean'],
+        'is_system'    => ['cast' => 'boolean'],
+        'recipient_id' => ['fillable' => true],
+        'sender_id'    => ['fillable' => true],
+        'type_id'      => ['fillable' => true],
     ];
 
     /**

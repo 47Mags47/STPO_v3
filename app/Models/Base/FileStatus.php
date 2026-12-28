@@ -15,8 +15,8 @@ class FileStatus extends BaseModel
 
     public $timestamps = false;
 
-    protected $fillable = [
-        'code',
-        'name',
+    public static array $columns = [
+        'code' => ['fillable' => true],
+        'name' => ['fillable' => true],
     ];
 }

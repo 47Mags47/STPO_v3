@@ -1,7 +1,4 @@
-export { default as ResourceForm }          from './form/ResourceForm.vue'
-export { default as VerticalForm }          from './form/VerticalForm.vue'
-export { default as FormItem }              from './other/FormItem.vue'
-export { default as SelectDivisionForm }    from './selectDivision/SelectDivisionForm.vue'
+export { default as Form }                  from './form/Form.vue'
 
 export { default as Ico }                   from './other/Ico.vue'
 

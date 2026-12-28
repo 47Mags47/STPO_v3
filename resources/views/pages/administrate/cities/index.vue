@@ -6,24 +6,15 @@ export default {
     components: {
         Table,
     },
+
     computed: {
         cities: () => usePage().props.cities,
-    },
-    setup() {
-        const columns = [
-            {
-                title: "Наименование",
-                dataIndex: "name",
-            },
-        ];
-        return { columns };
     },
 };
 </script>
 
 <template>
     <Table
-        type="main"
         header="Города"
         :hasCreateButton="true"
         :hasDeleteButton="true"
@@ -34,6 +25,7 @@ export default {
             {
                 title: 'Наименование',
                 dataIndex: 'name',
+                hasSort: true
             }
         ]"
     />

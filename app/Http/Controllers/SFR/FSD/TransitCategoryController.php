@@ -15,7 +15,11 @@ class TransitCategoryController extends Controller
         $this->authorizeResource(TransitCategory::class);
     }
 
-    public function index(){
+    public function index()
+    {
+        if(request()->ajax() and !request()->inertia())
+            return TransitCategory::getResource();
+
         return Inertia::render('sfr/fsd/transit-categories/index', [
             'categories' => fn() => TransitCategory::getResource()
         ]);

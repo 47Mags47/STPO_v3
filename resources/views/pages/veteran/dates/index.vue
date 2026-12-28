@@ -37,13 +37,27 @@ export default {
             {
                 type: 'date',
                 title: 'Дата',
-                dataIndex: 'in_date'
+                dataIndex: 'in_date',
+                hasSort: true
             },
             {
                 type: 'bool',
                 title: 'Активно',
-                dataIndex: 'is_active'
+                dataIndex: 'is_active',
+                hasSort: true
             }
+        ]"
+        :filters="[
+            {
+                type: 'dateFilter',
+                isRange: true,
+                name: 'in_date',
+            },
+            {
+                type: 'checkboxFilter',
+                name: 'is_active',
+                label: 'Активно'
+            },
         ]"
         :rowLinks="[
             {

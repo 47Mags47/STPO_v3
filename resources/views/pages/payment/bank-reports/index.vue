@@ -35,12 +35,14 @@ export default {
             {
                 title: 'Банк',
                 dataIndex: 'bank.name',
+                hasSort: true
             },
             {
                 title: 'Создан',
                 type: 'datetime',
                 dataIndex: 'created_at',
                 width: '150px',
+                hasSort: true
             },
         ]"
         :rowLinks="[

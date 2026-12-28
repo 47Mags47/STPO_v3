@@ -1,6 +1,6 @@
 <script>
-import FormItem     from '../other/FormItem.vue'
-import VerticalForm from '../form/VerticalForm.vue'
+import FormItem     from '../components/FormItem.vue'
+import VerticalForm from '../components/VerticalForm.vue'
 import DivisionItem from './DivisionItem.vue'
 
 export default {

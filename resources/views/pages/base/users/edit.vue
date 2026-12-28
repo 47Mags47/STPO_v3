@@ -1,14 +1,13 @@
 <script>
-import { usePage, router } from "@inertiajs/vue3";
-import { DashboardLayout } from "@layouts";
-import { VerticalForm, Button } from '@components';
-import { toggleTheme } from '@/other/theme';
-import { route } from "ziggy-js";
+import { usePage, router }  from "@inertiajs/vue3";
+import { DashboardLayout }  from "@layouts";
+import { Form, Button }     from '@components';
+import { toggleTheme }      from '@/other/theme';
 
 export default {
     components: {
         DashboardLayout,
-        VerticalForm,
+        Form,
         Button
     },
 
@@ -28,7 +27,7 @@ export default {
 
 <template>
     <DashboardLayout>
-        <VerticalForm>
+        <Form>
             <template #header>
                 <div>
                     <span class="text-2xl"> Настройки </span>
@@ -54,7 +53,7 @@ export default {
                     Сменить тему
                 </Button>
             </template>
-        </VerticalForm>
+        </Form>
     </DashboardLayout>
 </template>
 

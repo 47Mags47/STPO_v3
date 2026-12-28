@@ -12,6 +12,9 @@ class BankContractController extends Controller
 {
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return BankContract::getResource();
+
         return Inertia::render('payment/bank-contracts/index', [
             'bank_contracts' => fn() => BankContract::getResource()
         ]);

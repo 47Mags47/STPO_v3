@@ -103,11 +103,11 @@ export default {
     methods: {
         // CHECKS
         checkCellVisible(row, column) {
-            let visible = column.visible ?? true
+            let isVisible = column.isVisible ?? true
 
-            return typeof visible === 'function'
-                ? visible(row)
-                : visible ?? true
+            return typeof isVisible === 'function'
+                ? isVisible(row)
+                : isVisible ?? true
         },
         checkRowHasShowButton(row) {
             return typeof this.hasShowButton === 'function'
@@ -157,24 +157,28 @@ export default {
         },
         getRowClasses(row) {
             if (this.rowClasses === null)
-                return
+                return;
 
             if (typeof this.rowClasses === 'string')
-                return this.rowClasses
-
-            if (typeof this.rowClasses === 'object')
-                return Object.keys().filter((key) => this.rowClasses[key] === true).join(' ')
+                return this.rowClasses;
 
             if (Array.isArray(this.rowClasses))
-                return this.rowClasses.join(' ')
+                return this.rowClasses.join(' ');
+
+            if (typeof this.rowClasses === 'object')
+                return Object.keys(this.rowClasses)
+                    .filter(key => this.rowClasses[key] === true)
+                    .join(' ');
 
             if (typeof this.rowClasses === 'function') {
-                let returned = this.rowClasses(row)
+                const returned = this.rowClasses(row);
 
-                if ( typeof returned !== 'string' )
-                    console.error('rowClasses должен возвращать строку. Возвращаемое значение: ', returned)
+                if (typeof returned !== 'string') {
+                    console.error('rowClasses должен возвращать строку. Возвращаемое значение:', returned);
+                    return;
+                }
 
-                return returned
+                return returned;
             }
         },
         getDeleteWarningUrl(row) {

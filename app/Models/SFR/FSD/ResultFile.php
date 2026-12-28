@@ -14,9 +14,10 @@ class ResultFile extends FileModel
     ##################################################
     protected $table = 'sfr__fsd__result_files';
 
-    protected $fillable = [
-        'sfr_file_id',
-        'file_id',
+    public static array $columns = [
+        'id'          => ['fillable' => true, 'sortable' => true ],
+        'sfr_file_id' => ['fillable' => true],
+        'file_id'     => ['fillable' => true],
     ];
 
     public static string|null $storage_file_disk = 'fsd';

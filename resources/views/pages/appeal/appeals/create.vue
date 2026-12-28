@@ -1,15 +1,16 @@
 <script>
-import { ResourceForm } from "@components";
+import { Form } from "@components";
 
 export default{
     components: {
-        ResourceForm
+        Form
     },
 }
 </script>
 
 <template>
-    <ResourceForm
+<Form
+    type="resource"
     header="Новая запись (обращение)"
     :action="route('appeal.appeals.store')"
     :inputs="[
@@ -54,5 +55,6 @@ export default{
             name: 'comment',
             label: 'Комментарий'
         },
-    ]"/>
+    ]"
+/>
 </template>

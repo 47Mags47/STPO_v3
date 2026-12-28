@@ -12,6 +12,7 @@ export default {
         PasswordInput:              defineAsyncComponent(() => import('./types/PasswordInput.vue')),
         LoginInput:                 defineAsyncComponent(() => import('./types/LoginInput.vue')),
         NumberInput:                defineAsyncComponent(() => import('./types/NumberInput.vue')),
+        NumberBetweenInput:         defineAsyncComponent(() => import('./types/NumberBetween.vue')),
         SearchInput:                defineAsyncComponent(() => import('./types/SearchInput.vue')),
 
         SwitcherInput:              defineAsyncComponent(() => import('./types/SwitcherInput.vue')),
@@ -33,8 +34,10 @@ export default {
         // FILTERS
         CheckboxFilter:             defineAsyncComponent(() => import('./types/filter/types/CheckboxFilter.vue')),
         DateFilter:                 defineAsyncComponent(() => import('./types/filter/types/DateFilter.vue')),
+        SingleSelectFilter:         defineAsyncComponent(() => import('./types/filter/types/SingleSelectFilter.vue')),
         MultiSelectFilter:          defineAsyncComponent(() => import('./types/filter/types/MultiSelectFilter.vue')),
         MultiSelectPopupFilter:     defineAsyncComponent(() => import('./types/filter/types/MultiSelectPopupFilter.vue')),
+        NumberBetweenFilter:        defineAsyncComponent(() => import('./types/filter/types/NumberBetweenFilter.vue')),
 
         // OTHER
         DatePicker:                 defineAsyncComponent(() => import('./types/datePicker/DatePicker.vue')),
@@ -46,14 +49,16 @@ export default {
             default: 'string',
             validator(value) {
                 const validTypes = [
-                    'string', 'text', 'number', 'phone', 'email', 'search', 'password', 'login',
+                    'string', 'text', 'number', 'numberBetween', 'phone', 'email', 'search', 'password', 'login',
                     'checkbox', 'radio', 'switcher',
                     'bigFile', 'bigFiles',
                     'date', 'month',
                     'monthSelect', 'yearSelect', 'singleSelect', 'multiSelect',
                     'singleSelectPopup', 'multiSelectPopup',
+                    'numberBetweenFilter',
                     'checkboxFilter',
-                    'dateFilter',
+                    'dateFilter', 'monthFilter',
+                    'singleSelectFilter',
                     'multiSelectFilter', 'multiSelectPopupFilter',
                 ];
 
@@ -76,38 +81,42 @@ export default {
 
 <template>
     <!-- SIMPLE -->
-    <StringInput                v-if="type === 'string'                 && !hidden"                             v-bind="$attrs" />
-    <TextInput                  v-if="type === 'text'                   && !hidden"                             v-bind="$attrs" />
-    <NumberInput                v-if="type === 'number'                 && !hidden"                             v-bind="$attrs" />
-    <PhoneInput                 v-if="type === 'phone'                  && !hidden"                             v-bind="$attrs" />
-    <EmailInput                 v-if="type === 'email'                  && !hidden"                             v-bind="$attrs" />
-    <PasswordInput              v-if="type === 'password'               && !hidden"                             v-bind="$attrs" />
-    <LoginInput                 v-if="type === 'login'                  && !hidden"                             v-bind="$attrs" />
-    <SearchInput                v-if="type === 'search'                 && !hidden"                             v-bind="$attrs" />
+    <StringInput                v-if     ="type === 'string'                 " v-show="!hidden"                             v-bind="$attrs" />
+    <TextInput                  v-else-if="type === 'text'                   " v-show="!hidden"                             v-bind="$attrs" />
+    <NumberInput                v-else-if="type === 'number'                 " v-show="!hidden"                             v-bind="$attrs" />
+    <NumberBetweenInput         v-else-if="type === 'numberBetween'          " v-show="!hidden"                             v-bind="$attrs" />
+    <PhoneInput                 v-else-if="type === 'phone'                  " v-show="!hidden"                             v-bind="$attrs" />
+    <EmailInput                 v-else-if="type === 'email'                  " v-show="!hidden"                             v-bind="$attrs" />
+    <PasswordInput              v-else-if="type === 'password'               " v-show="!hidden"                             v-bind="$attrs" />
+    <LoginInput                 v-else-if="type === 'login'                  " v-show="!hidden"                             v-bind="$attrs" />
+    <SearchInput                v-else-if="type === 'search'                 " v-show="!hidden"                             v-bind="$attrs" />
 
-    <Checkbox                   v-if="type === 'checkbox'               && !hidden"                             v-bind="$attrs" />
-    <Radio                      v-if="type === 'radio'                  && !hidden"                             v-bind="$attrs" />
-    <SwitcherInput              v-if="type === 'switcher'               && !hidden"                             v-bind="$attrs" />
+    <Checkbox                   v-else-if="type === 'checkbox'               " v-show="!hidden"                             v-bind="$attrs" />
+    <Radio                      v-else-if="type === 'radio'                  " v-show="!hidden"                             v-bind="$attrs" />
+    <SwitcherInput              v-else-if="type === 'switcher'               " v-show="!hidden"                             v-bind="$attrs" />
 
-    <BigFileInput               v-if="type === 'bigFile'                && !hidden"                             v-bind="$attrs" />
-    <BigFilesInput              v-if="type === 'bigFiles'               && !hidden"                             v-bind="$attrs" />
+    <BigFileInput               v-else-if="type === 'bigFile'                " v-show="!hidden"                             v-bind="$attrs" />
+    <BigFilesInput              v-else-if="type === 'bigFiles'               " v-show="!hidden"                             v-bind="$attrs" />
 
     <!-- SELECTS -->
-    <MonthSelect                v-if="type === 'monthSelect'            && !hidden"                             v-bind="$attrs" />
-    <YearSelect                 v-if="type === 'yearSelect'             && !hidden"                             v-bind="$attrs" />
-    <MultiSelect                v-if="type === 'multiSelect'            && !hidden"                             v-bind="$attrs" />
-    <SingleSelect               v-if="type === 'singleSelect'           && !hidden"                             v-bind="$attrs" />
+    <MonthSelect                v-else-if="type === 'monthSelect'            " v-show="!hidden"                             v-bind="$attrs" />
+    <YearSelect                 v-else-if="type === 'yearSelect'             " v-show="!hidden"                             v-bind="$attrs" />
+    <MultiSelect                v-else-if="type === 'multiSelect'            " v-show="!hidden"                             v-bind="$attrs" />
+    <SingleSelect               v-else-if="type === 'singleSelect'           " v-show="!hidden"                             v-bind="$attrs" />
 
-    <SingleSelectPopup          v-if="type === 'singleSelectPopup'      && !hidden"                             v-bind="$attrs" />
-    <MultiSelectPopup           v-if="type === 'multiSelectPopup'       && !hidden"                             v-bind="$attrs" />
+    <SingleSelectPopup          v-else-if="type === 'singleSelectPopup'      " v-show="!hidden"                             v-bind="$attrs" />
+    <MultiSelectPopup           v-else-if="type === 'multiSelectPopup'       " v-show="!hidden"                             v-bind="$attrs" />
 
     <!-- FILTERS -->
-    <CheckboxFilter             v-if="type === 'checkboxFilter'         && !hidden"                hasClear     v-bind="$attrs" />
-    <DateFilter                 v-if="type === 'dateFilter'             && !hidden"                hasClear     v-bind="$attrs" />
-    <MultiSelectFilter          v-if="type === 'multiSelectFilter'      && !hidden"                hasClear     v-bind="$attrs" />
-    <MultiSelectPopupFilter     v-if="type === 'multiSelectPopupFilter' && !hidden"                hasClear     v-bind="$attrs" />
+    <CheckboxFilter             v-else-if="type === 'checkboxFilter'         " v-show="!hidden"                hasClear     v-bind="$attrs" />
+    <DateFilter                 v-else-if="type === 'dateFilter'             " v-show="!hidden"                hasClear     v-bind="$attrs" />
+    <DateFilter                 v-else-if="type === 'monthFilter'            " v-show="!hidden"  mode="month"  hasClear     v-bind="$attrs" />
+    <SingleSelectFilter         v-else-if="type === 'singleSelectFilter'     " v-show="!hidden"                hasClear     v-bind="$attrs" />
+    <MultiSelectFilter          v-else-if="type === 'multiSelectFilter'      " v-show="!hidden"                hasClear     v-bind="$attrs" />
+    <MultiSelectPopupFilter     v-else-if="type === 'multiSelectPopupFilter' " v-show="!hidden"                hasClear     v-bind="$attrs" />
+    <NumberBetweenFilter        v-else-if="type === 'numberBetweenFilter'    " v-show="!hidden"                hasClear     v-bind="$attrs" />
 
     <!-- OTHER -->
-    <DatePicker                 v-if="type === 'date'                   && !hidden"                             v-bind="$attrs" />
-    <DatePicker                 v-if="type === 'month'                  && !hidden"  mode="month"               v-bind="$attrs" />
+    <DatePicker                 v-else-if="type === 'date'                   " v-show="!hidden"                             v-bind="$attrs" />
+    <DatePicker                 v-else-if="type === 'month'                  " v-show="!hidden"  mode="month"               v-bind="$attrs" />
 </template>

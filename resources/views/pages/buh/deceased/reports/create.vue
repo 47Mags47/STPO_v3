@@ -1,16 +1,17 @@
 <script>
-import { ResourceForm } from '@components';
+import { Form }  from '@components';
 import { route } from 'ziggy-js';
 
 export default {
     components:{
-        ResourceForm,
+        Form,
     },
 }
 </script>
 
 <template>
-<ResourceForm
+<Form
+    type="resource"
     header="Новая запись (Распоряжения)"
     sbm="Добавить"
     :action="route('buh.deceased.reports.store')"

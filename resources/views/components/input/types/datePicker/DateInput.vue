@@ -44,6 +44,10 @@ export default {
         },
 
         // OTHER
+        isFilter: {
+            type: Boolean,
+            default: false,
+        },
         mode: {
             type: String,
             default: 'date'
@@ -94,7 +98,11 @@ export default {
 </script>
 
 <template>
-    <div class="date-input-wrapper" @click.stop="onInputClick">
+    <div
+        class="date-input-wrapper"
+        :class="{ 'filter': isFilter}"
+        @click.stop="onInputClick"
+    >
         <div class="date-input-container flex items-center">
             <Baseinput
                 :type="mode"
@@ -128,6 +136,26 @@ export default {
     align-items: center
     width: 100%
     min-width: 100px
+
+    &.filter
+        cursor: pointer
+        transition: background-color .5s ease
+
+        .ico-wrapper
+            display: none
+
+        .overlay
+            transition: background-color .5s ease
+
+        &:hover
+            background-color: var(--button-background-color)
+            .custom-date-input
+                color: white
+                cursor: pointer
+            .ico
+                color: white
+            .overlay
+                background-color: var(--button-background-color)
 
     button
         cursor: pointer

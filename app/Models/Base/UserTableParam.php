@@ -12,18 +12,27 @@ class UserTableParam extends BaseModel
     ##################################################
     protected $table = 'base__user_table_params';
 
-    protected $fillable = [
-        'model',
-        'user_id',
-        'is_http',
-        'filters',
-        'sort',
-        'page'
-    ];
-
-    protected $casts = [
-        'filters' => 'array',
-        'sort' => 'array',
+    public static array $columns = [
+        'model' => [
+            'fillable' => true,
+        ],
+        'user_id' => [
+            'fillable' => true,
+        ],
+        'is_http' => [
+            'fillable' => true,
+        ],
+        'filters' => [
+            'fillable' => true,
+            'cast' => 'array'
+        ],
+        'sort' => [
+            'fillable' => true,
+            'cast' => 'array'
+        ],
+        'page' => [
+            'fillable' => true,
+        ],
     ];
 
     ### Методы
@@ -43,7 +52,7 @@ class UserTableParam extends BaseModel
 
     public static function setParams(
         string $modelClass,
-        array $sort,
+        string|array $sort,
         array $filters,
         int $page
     ) {
@@ -52,7 +61,7 @@ class UserTableParam extends BaseModel
             ->where('model', $modelClass)
             ->where('is_http', request()->ajax() and !request()->inertia())
             ->update([
-                'sort' => $sort,
+                'sort' => is_array($sort) ? $sort : [$sort => 'asc'],
                 'filters' => $filters,
                 'page' => $page,
             ]);

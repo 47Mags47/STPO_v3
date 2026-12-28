@@ -107,9 +107,13 @@ export default {
             width: 100%
             border-collapse: collapse
             tbody
-                tr.row-active
-                    td:not([rowspan])
-                        background: color-mix(in srgb, var(--table-row-background-color) 40%, transparent)
+                tr
+                    &.row-active
+                        td:not([rowspan])
+                            background: color-mix(in srgb, var(--table-row-active-background-color) 40%, transparent)
+                    &.row-deleted
+                        td:not([rowspan])
+                            background: color-mix(in srgb, var(--table-row-deleted-background-color) 40%, transparent)
                 tr
                     transition: background 0.15s ease
                     &:nth-child(even)

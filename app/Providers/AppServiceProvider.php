@@ -41,6 +41,17 @@ class AppServiceProvider extends ServiceProvider
 
         ### GATES
         ##################################################
+        // Логирование 403
+        Gate::after(function ($user, string $ability, $result, array $arguments) {
+            if ($result !== true) {
+                logger()->debug('Authorization denied', [
+                    'ability'  => $ability,
+                    'model'    => $arguments[0] ?? null,
+                    'user_id'  => $user?->id,
+                ]);
+            }
+        });
+
         Gate::define('manage-veteran-accesses', function (User $user) {
             // Право назначать права для работы с модулем "Ветеран труда" другим пользователям
             return $user->hasPermission('veteran_admin');

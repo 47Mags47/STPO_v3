@@ -16,16 +16,25 @@ class Division extends BaseModel
     ##################################################
     protected $table = 'administrate__divisions';
 
-    protected $fillable = [
-        'name',
-        'city_id',
+    public static array $columns = [
+        'name' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'city_id' => [
+            'fillable' => true,
+        ],
+        'city.name' => [
+            'sortable'   => true,
+            'searchable' => true,
+        ],
     ];
 
-    public static array $searcheableColumns = [
-        'name',
+    public static array $sort = [
+        'city.name' => 'asc',
+        'name' => 'asc'
     ];
-
-    public static array $sortableColumns = ['id', 'name', 'city.name'];
 
     ### Связи
     ##################################################
