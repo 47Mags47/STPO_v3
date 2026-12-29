@@ -15,7 +15,7 @@ export default {
 <template>
     <Form
         type="resource"
-        header="Новая запись (Источник финансирования)"
+        header="Новая запись (Вид финансирования)"
         method="PUT"
         :action="route('administrate.financing-types.update', { financing_type: type.id })"
         :inputs="[

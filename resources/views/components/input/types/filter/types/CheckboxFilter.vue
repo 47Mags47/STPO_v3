@@ -44,7 +44,14 @@ export default {
     watch: {
         checked: {
             handler(val) {
-                this.isChecked = val ?? false
+                if (typeof val === 'boolean')
+                    this.isChecked = val
+                else if (typeof val === 'number')
+                    this.isChecked = Boolean(val)
+                else if (typeof val === 'string')
+                    this.isChecked = Boolean(Number(val))
+
+                else this.isChecked = val ?? false
             },
             immediate: true,
         },

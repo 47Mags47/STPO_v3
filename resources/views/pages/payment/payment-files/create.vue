@@ -35,13 +35,19 @@ export default {
                         type: 'date',
                         dataIndex: 'in_date',
                         rowspan: (row, index, data) => {
-                            const previous = data[index - 1]
+                            const in_date = row.in_date
 
-                            if (previous?.in_date === row.in_date) {
+                            if (index > 0 && data[index - 1].in_date === in_date)
                                 return 0
+
+                            let count = 1
+
+                            for (let i = index + 1; i < data.length; i++) {
+                                if (data[i].in_date !== in_date) break
+                                count++
                             }
 
-                            return data.filter(item => item.in_date === row.in_date).length
+                            return count;
                         },
                     },
                     {
@@ -90,13 +96,19 @@ export default {
                         dataIndex: 'city.name',
                         width: '350px',
                         rowspan: (row, index, data) => {
-                            const previous = data[index - 1]
+                            const cityName = row.city.name
 
-                            if (previous?.city.id === row.city.id) {
+                            if (index > 0 && data[index - 1].city.name === cityName)
                                 return 0
+
+                            let count = 1
+
+                            for (let i = index + 1; i < data.length; i++) {
+                                if (data[i].city.name !== cityName) break
+                                count++
                             }
 
-                            return data.filter(item => item.city.id === row.city.id).length
+                            return count;
                         },
                     },
                     {

@@ -3,8 +3,7 @@ import { DateTime } from "luxon";
 import Select from '../select/Select.vue';
 import Ico from "../../../other/Ico.vue";
 import Button from "../../../button/Button.vue";
-import MonthSelect from "../select/types/MonthSelect.vue";
-import YearSelect from "../select/types/YearSelect.vue";
+import Input from "../../Input.vue";
 import DayPicker from "./types/DayPicker.vue";
 import MonthPicker from "./types/MonthPicker.vue";
 
@@ -13,8 +12,7 @@ export default {
         Select,
         Button,
         Ico,
-        MonthSelect,
-        YearSelect,
+        Input,
         DayPicker,
         MonthPicker,
     },
@@ -137,15 +135,17 @@ export default {
                 <Ico type="chevron-left"/>
             </Button>
             <div class="current-date-container">
-                <MonthSelect
+                <Input
                     v-if="mode !== 'month'"
+                    type="monthSelect"
                     class="month-select"
                     name="month"
                     :value="Number(currentDate.toFormat('M'))"
                     :on-change="setMonthHandler"
                 />
-                <YearSelect
+                <Input
                     v-if="mode !== 'year'"
+                    type="yearSelect"
                     class="year-select"
                     name="year"
                     :value="currentDate.toFormat('yyyy')"
