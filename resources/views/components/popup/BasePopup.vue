@@ -25,7 +25,7 @@ export default {
         },
 
         position: {
-            type: [String, Function],
+            type: [String, Function, Object],
             default: 'center'
         },
 
@@ -122,7 +122,14 @@ export default {
             this.$nextTick(async () => {
                 const popup = this.$refs.popup
 
-                if (this.position === 'top') {
+                if (this.position instanceof HTMLElement) {
+                    const rect = this.position.getBoundingClientRect()
+
+                    this.currentX = rect.left + 'px'
+                    this.currentY = rect.bottom + 'px'
+                }
+
+                else if (this.position === 'top') {
                     this.currentX = (window.innerWidth - popup.offsetWidth) / 2 + 'px'
                     this.currentY = 0
                 }
@@ -142,16 +149,83 @@ export default {
                     this.currentY = (window.innerHeight - popup.offsetHeight) / 2 + 'px'
                 }
 
-                else if (typeof this.position === 'function') {
-                    const position = this.position(popup)
+                else if (this.position === 'center') {
+                    this.currentX = (window.innerWidth - popup.offsetWidth) / 2 + 'px'
+                    this.currentY = (window.innerHeight - popup.offsetHeight) / 2 + 'px'
+                }
 
-                    if (typeof position !== 'object' ) {
-                        console.error('значение функции position должно быть типа object')
+                else if (typeof this.position === 'string') {
+                    const element = document.querySelector(this.position)
+
+                    if (!element) {
+                        console.error(`Элемент ${this.position} не найден`)
                         return
                     }
 
-                    this.currentX = position.left ?? (window.innerWidth - popup.offsetWidth) / 2 + 'px'
-                    this.currentY = position.top ?? (window.innerHeight - popup.offsetHeight) / 2 + 'px'
+                    const rect = element.getBoundingClientRect()
+
+                    this.currentX = rect.left + 'px'
+                    this.currentY = rect.bottom + 'px'
+                }
+
+                else if (typeof this.position === 'function') {
+                    const position = this.position(popup)
+
+                    if (position === 'top') {
+                        this.currentX = (window.innerWidth - popup.offsetWidth) / 2 + 'px'
+                        this.currentY = 0
+                    }
+
+                    else if (position === 'left') {
+                        this.currentX = 0
+                        this.currentY = (window.innerHeight - popup.offsetHeight) / 2 + 'px'
+                    }
+
+                    else if (position === 'bottom') {
+                        this.currentX = (window.innerWidth - popup.offsetWidth) / 2 + 'px'
+                        this.currentY = window.innerHeight - popup.offsetHeight + 'px'
+                    }
+
+                    else if (position === 'right') {
+                        this.currentX = window.innerWidth - popup.offsetWidth + 'px'
+                        this.currentY = (window.innerHeight - popup.offsetHeight) / 2 + 'px'
+                    }
+
+                    else if (position === 'center') {
+                        this.currentX = (window.innerWidth - popup.offsetWidth) / 2 + 'px'
+                        this.currentY = (window.innerHeight - popup.offsetHeight) / 2 + 'px'
+                    }
+
+                    else if (typeof position === 'string') {
+                        const element = document.querySelector(position)
+
+                        if (!element) {
+                            console.error(`Элемент ${position} не найден`)
+                            return
+                        }
+
+                        const rect = element.getBoundingClientRect()
+
+                        this.currentX = rect.left + 'px'
+                        this.currentY = rect.bottom + 'px'
+                    }
+
+                    else if (position instanceof HTMLElement) {
+                        const rect = position.getBoundingClientRect()
+
+                        this.currentX = rect.left + 'px'
+                        this.currentY = rect.bottom + 'px'
+                    }
+
+                    else if (typeof position === 'object' && position !== null) {
+                        this.currentX = position.left ?? (window.innerWidth - popup.offsetWidth) / 2 + 'px'
+                        this.currentY = position.top ?? (window.innerHeight - popup.offsetHeight) / 2 + 'px'
+                    }
+
+                    else {
+                        console.error('Функция position должна возвращать object, string или HTMLElement')
+                        return
+                    }
                 }
 
                 else {
@@ -165,6 +239,9 @@ export default {
         },
 
         startDrag(event) {
+            if (this.isFullScreen)
+                return
+
             const popupRef = this.$refs.popup
             const popupRect = popupRef.getBoundingClientRect()
 
