@@ -60,7 +60,7 @@ export default {
 
     methods: {
         backClickHandler() {
-            window.history.back()
+            router.get(route('appeal.appeals.index'))
         },
     },
 
