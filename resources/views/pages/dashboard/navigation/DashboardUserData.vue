@@ -207,7 +207,7 @@ export default {
                     >
                         <li v-if="warning.type === 'email'">
                             <span class="warning-text-wrapper"> {{ warning.text }} </span>
-                            <Button type="main" @click="emailClickHandler" v-tooltip="'Отправить запрос повторно'">
+                            <Button @click="emailClickHandler" v-tooltip="'Отправить запрос повторно'">
                                 <Ico type="arrow-rotate-left" />
                             </Button>
                         </li>
@@ -245,6 +245,7 @@ export default {
             display: flex
             align-items: center
             gap: .6rem
+            color: var(--warning-text-color)
 
             &::before
                 content: ''
@@ -256,6 +257,7 @@ export default {
 
         :deep(button)
             height: 30px
+            width: fit-content
 
 .avatar-wrapper
     position: relative

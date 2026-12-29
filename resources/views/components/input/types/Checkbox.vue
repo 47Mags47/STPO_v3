@@ -25,7 +25,7 @@ export default {
 
     methods: {
         changeHandler(e, v) {
-            this.onChange(e, e.target.checked ? v : null)
+            this.onChange(e, v)
         }
     },
 

@@ -117,7 +117,7 @@ export default {
         flex-direction: column
 
         overflow-y: auto
-        transition: height 0.25s ease;
+        transition: height 0.25s ease
         .list-item-container
             padding-left: 25px
     &.open

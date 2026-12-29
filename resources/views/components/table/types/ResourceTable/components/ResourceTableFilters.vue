@@ -165,6 +165,12 @@ export default {
         },
     },
 
+    computed: {
+        visibleFilters() {
+            return this.filters.filter(filter => filter.isVisible !== false)
+        }
+    },
+
     watch: {
         filtersValues: {
             deep: true,
@@ -184,7 +190,7 @@ export default {
             :class="{ 'opened': isOpen }"
         >
             <div class="table-filters" :class="{ 'opened': isOpen }">
-                <div class="min-w-[calc(100%/5-12px)] max-w-[calc(100%/5-12px)] flex-1" v-for="filter in filters">
+                <div class="min-w-[calc(100%/5-12px)] max-w-[calc(100%/5-12px)] flex-1" v-for="filter in visibleFilters">
                     <Input
                         :type="filter.type"
                         v-bind="preparePropsFromFilter(filter)"

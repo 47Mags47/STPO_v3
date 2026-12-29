@@ -27,6 +27,7 @@ export default {
     },
 
     methods: {
+        hasPermission,
         getAppealActions(row) {
             const status   = row.status.code;
 
@@ -80,6 +81,11 @@ export default {
         :data="appealList"
         :meta="appeals.meta"
         :links="appeals.links"
+        :row-classes="(row) => {
+            if (row.status.code === 'closed')
+                return 'row-active'
+            return ''
+        }"
         :filters="[
             {
                 type: 'dateFilter',
@@ -93,6 +99,7 @@ export default {
                 labelKey: 'full_name',
                 header: 'Отправители',
                 label: 'Отправитель: выбрано -',
+                isVisible: hasPermission('appeal_work'),
                 url: route('appeal.senders.index'),
                 hasSearchInput: true,
                 columns: [
