@@ -54,13 +54,19 @@ export default {
                 dataIndex: 'in_date',
                 width: '120px',
                 rowspan: (row, index, data) => {
-                    const previous = data[index - 1]
+                    const in_date = row.in_date
 
-                    if (previous?.in_date === row.in_date) {
+                    if (index > 0 && data[index - 1].in_date === in_date)
                         return 0
+
+                    let count = 1
+
+                    for (let i = index + 1; i < data.length; i++) {
+                        if (data[i].in_date !== in_date) break
+                        count++
                     }
 
-                    return data.filter(item => item.in_date === row.in_date).length
+                    return count;
                 },
             },
             {

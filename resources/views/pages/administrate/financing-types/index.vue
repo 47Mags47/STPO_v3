@@ -14,7 +14,7 @@ export default {
 
 <template>
     <Table
-        header="Источники финансирования"
+        header="Виды финансирования"
         :hasCreateButton="true"
         :hasEditButton="true"
         :hasDeleteButton="true"

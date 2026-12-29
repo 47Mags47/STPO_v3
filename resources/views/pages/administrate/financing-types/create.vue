@@ -11,7 +11,7 @@ export default {
 <template>
     <Form
         type="resource"
-        header="Новая запись (Источник финансирования)"
+        header="Новая запись (Вид финансирования)"
         sbm="Добавить"
         :action="route('administrate.financing-types.store')"
         :inputs="[

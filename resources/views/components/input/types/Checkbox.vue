@@ -33,10 +33,12 @@ export default {
         formattedChecked() {
             if (typeof this.checked === 'boolean')
                 return this.checked
-            if (typeof this.checked === 'number')
+            else if (typeof this.checked === 'number')
                 return Boolean(this.checked)
-            if (typeof this.checked === 'string')
+            else if (typeof this.checked === 'string')
                 return Boolean(Number(this.checked))
+
+            return false
         },
     },
 };

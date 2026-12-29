@@ -15,7 +15,7 @@ export default{
             type: [Number, String],
             default: null
         },
-        placeholder: {
+        label: {
             type: String,
             default: 'Год: '
         },
@@ -84,7 +84,7 @@ export default{
         type="single"
         :options="yearList"
         :value="localValue"
-        :placeholder
+        :label
         labelKey="label"
         valueKey="value"
         :on-change="changeHandler"

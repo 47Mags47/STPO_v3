@@ -95,8 +95,8 @@ export default {
             const value = this.getOptionValue(option);
 
             return this.type === "multi"
-                ? this.value?.some(item => String(item) === String(value))
-                : String(this.value) === String(value);
+                ? this.valueFormatted?.some(item => item === value)
+                : this.valueFormatted === value
         },
         focusActiveOption() {
             this.$nextTick(() => {
@@ -208,6 +208,13 @@ export default {
     },
 
     computed: {
+        valueFormatted() {
+            if (this.type === 'single')
+                return String(this.value)
+            if (this.type === 'multi')
+                return this.value.map(String)
+        },
+
         filteredOptions() {
             const query = this.searchQuery.toLowerCase()
 
@@ -220,12 +227,10 @@ export default {
 
         labelValue() {
             if (this.type === 'multi')
-                return `${this.label} ${this.value?.length}`;
+                return `${this.label} ${this.valueFormatted?.length}`;
 
             if (this.type === 'single') {
-                const option = this.options.find(
-                    (option) => this.getOptionValue(option) === this.value,
-                )
+                const option = this.options.find(option => this.getOptionValue(option) === this.valueFormatted)
 
                 if (this.getOptionLabel(option))
                     return this.getOptionLabel(option)
@@ -257,7 +262,7 @@ export default {
             <span> {{ labelValue }} </span>
             <div class="ico-wrapper">
                 <button
-                    v-if="hasClear && Array.isArray(value) ? value.length !== 0 : ![undefined, null].includes(value)"
+                    v-if="hasClear && (Array.isArray(value) ? value.length !== 0 : ![undefined, null].includes(value))"
                     @click.stop.prevent="clearHandler"
                 >
                     <Ico class="select-ico x-ico" type="x" />

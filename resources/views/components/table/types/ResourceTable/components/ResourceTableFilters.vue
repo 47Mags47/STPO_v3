@@ -46,8 +46,10 @@ export default {
             const { type, label, ...rest } = filter
             const filterValue = this.localFiltersValues[filter.name] ?? null
 
-            rest.value = filterValue ?? rest.value ?? null
+            if (type === 'checkboxFilter')
+                rest.checked = (filterValue || rest.value) ? true : false
 
+            rest.value = filterValue ?? rest.value ?? null
 
             return rest;
         },
@@ -114,7 +116,10 @@ export default {
                     break
 
                 default:
-                    filters[filter.name] = value;
+                    filters[filter.name] = value
+
+                    if (!filters[filter.name])
+                        delete filters[filter.name]
             }
 
             this.localFiltersValues = {...filters}

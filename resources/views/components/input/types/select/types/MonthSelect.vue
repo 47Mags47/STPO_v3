@@ -32,7 +32,7 @@ export default{
                     return value >= 1 && value <= 12
             }
         },
-        placeholder: {
+        label: {
             type: String,
             default: 'Месяц: '
         },
@@ -110,7 +110,7 @@ export default{
         type="single"
         :options="monthList"
         :value="localValue"
-        :placeholder
+        :label
         label-key="label"
         value-key="value"
         :on-change="changeHandler"
