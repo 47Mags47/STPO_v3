@@ -1,6 +1,6 @@
 <?php
 
-namespace Database\Seeders\Prod\Auth;
+namespace Database\Seeders\Local\Auth;
 
 use App\Models\Administrate\Division;
 use App\Models\Auth\Permission;
