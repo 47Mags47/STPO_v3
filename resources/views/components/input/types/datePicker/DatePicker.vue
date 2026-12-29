@@ -288,16 +288,9 @@ export default {
                 :onClose="popupCloseHandler"
                 :has-resize="false"
                 :position="(el) => {
-                    const dateInputWrapperRef = isRange ?
-                            this.$refs.dateInputBetweenWrapperRef.$el
+                    return isRange
+                        ? this.$refs.dateInputBetweenWrapperRef.$el
                         : this.$refs.dateInputWrapperRef.$el
-
-                    const inputPopupRect = dateInputWrapperRef.getBoundingClientRect()
-
-                    return {
-                        left: `${inputPopupRect.left}px`,
-                        top: `${inputPopupRect.bottom}px`
-                    }
                 }"
             >
                 <DateInputPopup
