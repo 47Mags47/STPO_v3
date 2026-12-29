@@ -84,7 +84,7 @@ export default {
                 : 'bg-(--switcher-background-off-color)'"
         >
             <div
-                class="size-3 rounded-full bg-white transition-transform duration-200"
+                class="switcher-circle size-3 rounded-full bg-white transition-transform! duration-200"
                 :class="localValue ? 'translate-x-[21px]' : 'translate-x-0'"
             ></div>
         </div>

@@ -22,7 +22,7 @@ export default {
             MainButton: shallowRef(MainButton),
             RedButton: shallowRef(RedButton),
             appealList: [...usePage().props.appeals.data],
-            router, hasPermission,
+            router,
         }
     },
 
