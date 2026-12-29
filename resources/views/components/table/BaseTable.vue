@@ -108,13 +108,6 @@ export default {
             border-collapse: collapse
             tbody
                 tr
-                    &.row-active
-                        td:not([rowspan])
-                            background: color-mix(in srgb, var(--table-row-active-background-color) 100%, transparent)
-                    &.row-deleted
-                        td:not([rowspan])
-                            background: color-mix(in srgb, var(--table-row-deleted-background-color) 100%, transparent)
-                tr
                     transition: background 0.15s ease
                     &:nth-child(even)
                         background: var(--table-row-background-color)
@@ -124,5 +117,11 @@ export default {
                     &:hover
                         td:not([rowspan])
                             background: var(--table-row-background-color-hover)
-
+                tr
+                    &.row-active
+                        td:not([rowspan])
+                            background: color-mix(in srgb, var(--table-row-active-background-color) 100%, transparent)
+                    &.row-deleted
+                        td:not([rowspan])
+                            background: color-mix(in srgb, var(--table-row-deleted-background-color) 100%, transparent)
 </style>
