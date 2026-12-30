@@ -6,11 +6,12 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Auth\Access\AuthorizationException;
-
+use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 use Inertia\Inertia;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
+use Symfony\Component\Mailer\Exception\TransportException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -85,5 +86,13 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             return null;
+        });
+        // Пишем ошибки почты в отдельный лог
+        $exceptions->report(function (TransportException $e) {
+            Log::channel('mail_errors')->error($e->getMessage(), [
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return false;
         });
     })->create();

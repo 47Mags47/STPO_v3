@@ -32,7 +32,8 @@ class EmailController extends Controller
     }
 
     public function send(Request $request){
-        $request->user()->sendEmailVerificationNotification();
+        user()->sendEmailVerificationNotification();
+
         return Inertia::render('email/create');
     }
 }

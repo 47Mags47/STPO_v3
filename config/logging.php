@@ -51,7 +51,21 @@ return [
     */
 
     'channels' => [
+        /*
+        | Кастомные
+        */
 
+        // Ошибки почты
+        'mail_errors' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/mail-errors.log'),
+            'level' => 'error',
+            'days' => 14,
+        ],
+
+        /*
+        | По умолчанию
+        */
         'check' => [
             'driver' => 'single',
             'path' => storage_path('logs/check.log'),
@@ -96,7 +110,7 @@ return [
             'handler_with' => [
                 'host' => env('PAPERTRAIL_URL'),
                 'port' => env('PAPERTRAIL_PORT'),
-                'connectionString' => 'tls://'.env('PAPERTRAIL_URL').':'.env('PAPERTRAIL_PORT'),
+                'connectionString' => 'tls://' . env('PAPERTRAIL_URL') . ':' . env('PAPERTRAIL_PORT'),
             ],
             'processors' => [PsrLogMessageProcessor::class],
         ],
