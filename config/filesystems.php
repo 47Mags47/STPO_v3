@@ -58,6 +58,11 @@ return [
             'root' => storage_path('app/private/parts'),
         ],
 
+        'chats' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/chats'),
+        ],
+
         'uploads' => [
             'driver' => 'local',
             'root' => storage_path('app/private/uploads'),

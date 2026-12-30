@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Base;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Base\ChatMessageStoreRequest;
+use App\Models\Appeal\Appeal;
 use App\Models\Base\Chat;
 use App\Models\Base\ChatMessage;
 use App\Models\Base\ChatMessageAttachment;
@@ -31,9 +32,21 @@ class ChatMessageController extends Controller
         ]);
 
         if ($request->has('files')) {
+            $disk = 'chats';
+            $path = $chat->id;
+
+            $related = $chat->getRelated();
+
+            if($related instanceof Appeal){
+                $disk = 'appeals';
+                $path = 'messages/' . $related->id;
+            }
+
             foreach ($request->input('files') as $file_id) {
                 UploadFile::moveToModel($file_id, ChatMessageAttachment::class, [
                     'message_id' => $message->id,
+                    'disk' => $disk,
+                    'path' => $path
                 ]);
             }
         }
