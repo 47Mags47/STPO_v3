@@ -6,6 +6,7 @@ use App\Classes\BaseModel;
 use App\Events\Appeal\AppealCreated;
 use App\Events\Appeal\StatusChanged;
 use App\Models\Base\Chat;
+use App\Models\Base\ChatMessage;
 use App\Models\Base\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -66,6 +67,12 @@ class Appeal extends BaseModel
     public static function booted()
     {
         self::created(function (self $appeal) {
+            ChatMessage::factory()->create([
+                'message'   => $appeal->comment,
+                'sender_id' => user()->id,
+                'chat_id'   => $appeal->chat_id,
+            ]);
+
             broadcast(new AppealCreated($appeal))->toOthers();
         });
 

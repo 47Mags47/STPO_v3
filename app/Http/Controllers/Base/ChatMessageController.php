@@ -25,7 +25,7 @@ class ChatMessageController extends Controller
             return abort(403);
 
         $message = ChatMessage::factory()->create([
-            'message'   => $request->input('message'),
+            'message'   => $request->validated('message') ?? '',
             'sender_id' => user()->id,
             'chat_id'   => $chat->id,
         ]);
