@@ -1,47 +1,50 @@
 <script>
-import { router, usePage } from "@inertiajs/vue3";
-import Ico from "../components/Ico.vue";
-import BlueButton from "../components/buttons/BlueButton.vue";
-import { List } from "./../components/List";
+import { router, usePage }  from '@inertiajs/vue3';
+import Ico                  from '../components/other/Ico.vue';
+import Button               from '../components/button/Button.vue';
+import List                 from '../components/list/List.vue';
 
 export default {
     components: {
         Ico,
         List,
-        BlueButton
+        Button
     },
 
     data() {
         return {
-            moduls: usePage().props.menu ?? [],
+            menu: usePage().props.menu ?? [],
             isOpen: false,
         };
     },
 
     computed: {
         menuList() {
-            let moduls = this.moduls
+            const modules = this.menu.modules ?? [];
+            const groups = this.menu.module_groups ?? [];
 
-            moduls = moduls.map(item => 'moduls' in item
-                ? {
-                    'label': item.name,
-                    'childs': item.moduls.data.map((item) => ({
-                        'label': item.name,
-                        'route': item.route_name
-                    })),
-                }
-                : {
-                    'label': item.name,
-                    'route': item.route_name
-                }
-            );
+            const menu = groups.map(group => ({
+                label: group.name,
+                childs: modules
+                    .filter(module => module.group_id === group.id)
+                    .map(module => ({
+                        label: module.name,
+                        route: module.route_name
+                    }))
+            }));
 
-            moduls = moduls.filter((item) => 'childs' in item
-                ? Object.keys(item.childs).length > 0
-                : true
-            )
+            // Добавляем модули без группы
+            const standaloneModules = modules
+                .filter(module => module.group_id === null)
+                .map(module => ({
+                    label: module.name,
+                    route: module.route_name
+                }));
 
-            return moduls
+            return [
+                ...standaloneModules,
+                ...menu.filter(group => group.childs.length > 0)
+            ];
         }
     },
 
@@ -62,9 +65,9 @@ export default {
 
 <template>
     <div class="menu-container" v-if="menuList.length > 0" v-outsideClick="outsideClickHandler">
-        <BlueButton class="button-container size-[40px]!" @click="togleOpen">
+        <Button type="main" class="button-container size-[40px]!" @click="togleOpen">
             <Ico type="bars" />
-        </BlueButton>
+        </Button>
         <div :class="{ 'menu-list-container': true, open: isOpen }">
             <List :items="menuList" :onItemClick="(item) => menuItemClickHandler(item)" />
         </div>
@@ -79,6 +82,8 @@ export default {
             height: 25px
             cursor: pointer
         .menu-list-container
+            @include hidden-scroll()
+
             position: absolute
             top: 100%
             right: 0
@@ -88,9 +93,8 @@ export default {
 
             background: var(--menu-background-color)
 
-            overflow: hidden
+            overflow-y: auto
             z-index: 1000
-            transition: .5s
             &.open
                 width: 350px
 
@@ -98,10 +102,12 @@ export default {
         :deep()
             .list-item-container
                 font-size: 1.2rem
+                white-space: nowrap
                 &:hover
                     background: var(--menu-background-color-hover)
             .list-group-container .list-group-label
                 font-size: 1.2rem
+                white-space: nowrap
                 &:hover
                     background: var(--menu-background-color-hover)
 </style>

@@ -1,21 +1,15 @@
 <script>
-import { usePage } from '@inertiajs/vue3';
-import { Ico, BlueButton } from '@components';
-import { http } from '@/helpers/http';
-import Notification from '../components/Notifications/Notification.vue';
+import { usePage }      from '@inertiajs/vue3';
+import { Ico, Button }  from '@components';
+import Notification     from '../components/notifications/Notification.vue';
 
 export default {
+    inject: ['isChristmas'],
+
     components: {
         Ico,
-        BlueButton,
+        Button,
         Notification
-    },
-
-    props: {
-        isChristmas: {
-            type: Boolean,
-            default: false
-        }
     },
 
     data() {
@@ -45,6 +39,11 @@ export default {
         outsideClickHandler() {
             this.isOpen = false
         },
+
+        deleteNotificationsClickHandler(e) {
+            http.post(route('notifications.destroy'))
+            this.notifications = []
+        }
     },
 
     watch: {
@@ -90,16 +89,16 @@ export default {
 
 <template>
     <div class="notifications-container" v-outsideClick="outsideClickHandler">
-        <BlueButton class="bell-container size-[40px]!" @click="togleOpen">
+        <Button type="main" class="bell-container size-[40px]!" @click="togleOpen">
             <Ico type="bell" />
-            <span v-if="isChristmas" class="absolute top-[6px] left-[7px] text-[20px]!">🎀</span>
+            <span v-if="isChristmas?.()" class="absolute top-[6px] left-[7px] text-[20px]">🎀</span>
             <div v-show="numberNots > 0" class="couner-container">
                 <span class="text-white!"> {{ numberNots <= 99 ? numberNots : '99+' }} </span>
             </div>
-        </BlueButton>
+        </Button>
 
         <div class="notification-list-container" :class="{ 'open': isOpen }">
-            <div class="notification-list" v-if="notifications.length > 0" ref="notificationList">
+            <div v-if="notifications.length > 0" class="notification-list" ref="notificationList">
                 <template v-for="notification in notifications">
                     <Notification v-bind="notification" :closeFunction="closePopup" />
                 </template>
@@ -107,7 +106,11 @@ export default {
 
             <div v-else class="empty-notifications-container">
                 <Ico type="circle-check"/>
-                <span> уведомлений нет </span>
+                <span> уведомлений нет :) </span>
+            </div>
+
+            <div class="notification-footer">
+                <Button v-if="notifications.length > 0" type="red" text="очистить" @click="deleteNotificationsClickHandler"/>
             </div>
         </div>
     </div>
@@ -115,7 +118,7 @@ export default {
 
 <style lang="sass" scoped>
 .notifications-container
-    .bell-container
+    :deep(.bell-container)
         position: relative
         .couner-container
             position: absolute
@@ -141,28 +144,14 @@ export default {
             background: red
 
             user-select: none
-    .empty-notifications-container
-        width: 100%
-        height: 100%
-
-        display: flex
-        flex-direction: column
-        gap: 10px
-        justify-content: center
-        align-items: center
-        .ico-container
-            width: 125px
-            height: 125px
-            color: var(--notifications-empty-ico-color)
-        span
-            font-size: 2rem
-            font-weight: bold
-            color: white
 
     .notification-list-container
         position: absolute
         top: 100%
         right: 6px
+
+        display: flex
+        flex-direction: column
 
         width: 350px
         height: 0
@@ -173,12 +162,15 @@ export default {
 
         border-radius: 0 0 0 16px
 
+        background: var(--menu-background-color)
+
         &.open
             height: 400px
             width: 350px
         .notification-list
             width: 100%
-            height: 100%
+            flex: 1
+            min-height: 0
 
             display: flex
             flex-direction: column
@@ -188,4 +180,37 @@ export default {
 
             transition: .5s
             @include hidden-scroll()
+
+        .empty-notifications-container
+            width: 100%
+            flex: 1
+            min-height: 0
+
+            display: flex
+            flex-direction: column
+            gap: 10px
+            justify-content: center
+            align-items: center
+
+            .ico-container
+                width: 125px
+                height: 125px
+                color: var(--color-green-400)
+            span
+                font-size: 2rem
+                font-weight: bold
+                color: white
+
+        .notification-footer
+            flex-shrink: 0
+            height: 40px
+            display: flex
+            align-items: center
+            justify-content: center
+            border-top: var(--table-border)
+            padding: 0.6rem
+
+            :deep(button)
+                height: 100%
+                width: 100%
 </style>

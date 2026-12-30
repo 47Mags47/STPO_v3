@@ -16,5 +16,6 @@ class PermissionGroupSeeder extends Seeder
         PermissionGroup::create(['code' => 'payment_work',      'name' => 'Работа с выплатами']);
         PermissionGroup::create(['code' => 'FSD',               'name' => 'Работа с файлами ФСД']);
         PermissionGroup::create(['code' => 'veteran',           'name' => 'Работа с заявлениями "Ветеран труда"']);
+        PermissionGroup::create(['code' => 'deceased',          'name' => 'Работа с выплатами раненым и погибшим']);
     }
 }

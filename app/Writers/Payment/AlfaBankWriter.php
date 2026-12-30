@@ -2,12 +2,12 @@
 
 namespace App\Writers\Payment;
 
-use App\Classes\BankRaportWriter;
+use App\Classes\BankReportWriter;
 use App\Classes\FileModel;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 
-class AlfaBankWriter extends BankRaportWriter
+class AlfaBankWriter extends BankReportWriter
 {
     public function getFileName(int $in_raport_npp): string
     {

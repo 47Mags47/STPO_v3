@@ -18,8 +18,11 @@ class PaymentFileController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return PaymentFile::getResource();
+
         return Inertia::render('sfr/fsd/payment-files/index', [
-            'files' => fn() => PaymentFile::getResource(['in_date' => 'desc', 'file_id' => 'asc'])
+            'files' => fn() => PaymentFile::getResource()
         ]);
     }
 

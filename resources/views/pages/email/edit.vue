@@ -1,12 +1,12 @@
 <script>
-import { usePage } from "@inertiajs/vue3";
-import { DashboardLayout } from "@layouts";
-import { ResourceForm } from '@components';
+import { usePage }          from "@inertiajs/vue3";
+import { DashboardLayout }  from "@layouts";
+import { Form }             from '@components';
 
 export default {
     components: {
         DashboardLayout,
-        ResourceForm
+        Form
     },
 
     computed: {
@@ -33,12 +33,11 @@ export default {
 
 <template>
     <DashboardLayout>
-        <ResourceForm
+        <Form
             header="Смена почты"
             :inputs="inputsForm"
             :action="route('email.update', { user: current_user.id })"
             method="put"
-        >
-        </ResourceForm>
+        />
     </DashboardLayout>
 </template>

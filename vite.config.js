@@ -10,9 +10,9 @@ const env = loadEnv("all", process.cwd());
 export default defineConfig({
     resolve: {
         alias: {
-            "@stores":      "/resources/js/stores",
+            '@js':          "/resources/js",
+            "@storage":     "/resources/js/storage",
             "@components":  "/resources/views/components",
-            "@widjets":     "/resources/views/widjets",
             "@layouts":     "/resources/views/layouts",
         },
     },
@@ -52,7 +52,7 @@ export default defineConfig({
             ignored: [
                 '**/vendor/**',
                 '**/node_modules/**',
-                '**/storage/**',
+                './storage/**',
                 '**/tests/**',
             ],
         },

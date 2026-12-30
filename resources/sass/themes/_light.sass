@@ -12,7 +12,11 @@ $theme-light: (
     scroll-background-color:                            $blue-200,
     scroll-background-color-hover:                      $blue-550,
 
+    divider:                                            var(--color-gray-400),
+    divider-text:                                       var(--color-gray-500),
+
     text-color:                                         black,
+    text-color-2:                                       $blue-300,
     overlay-text-color:                                 white,
     text-hover-color:                                   $blue-400,
     ico-color:                                          white,
@@ -49,7 +53,7 @@ $theme-light: (
     table-row-background-color:                         $gray-100,
     table-row-background-color-hover:                   $blue-10,
     table-row-deleted-background-color:                 $red-300,
-    table-row-active-background-color:                  $emerald-300,
+    table-row-active-background-color:                  rgb(198, 255, 198),
 
     table-head-indicator:                               $gray-400,
 
@@ -61,6 +65,7 @@ $theme-light: (
     danger-button-background-color-hover:               $red-500,
     button-shadow:                                      $blue-shadow-gradient-100,
     danger-button-shadow:                               $red-shadow-gradient-100,
+    button-text:                                        white,
 
     // OPTION
     option-background-hover:                            $gray-100,
@@ -71,10 +76,10 @@ $theme-light: (
     error-background-color:                             $red-600,
 
     // APPEAL STATUSES
-    appeal-status-new:                                #1d4ed8,
-    appeal-status-closed:                             #15803d,
-    appeal-status-work:                               #a16207,
-    appeal-status-reaccepted:                         #b91c1c,
+    appeal-status-new:                                  #1d4ed8,
+    appeal-status-closed:                               var(--color-green-700),
+    appeal-status-work:                                 #a16207,
+    appeal-status-reaccepted:                           #b91c1c,
 
     // NOTIFICATIONS
     notification-not-readed-background:                 $red-400,
@@ -86,6 +91,7 @@ $theme-light: (
     // DASHBOARD USERDATA WARNING
     warning-background-color:                         #ffeca6,
     warning-border-color:                             #f19100,
+    warning-text-color:                                 var(--color-orange-800),
 
     // SELECT-DIVISION PAGE
     item-background-color:                              $blue-20,
@@ -96,7 +102,7 @@ $theme-light: (
     item-role-text-color:                               $blue-400,
 
     // POPUP
-    header-background-color:                            $blue-400,
+    header-background-color:                            $blue-300,
     popup-border-dragging-color:                        $blue-500,
 
     // FLASH ALERTS

@@ -1,5 +1,3 @@
-import { http } from './http';
-
 // EVENTS:
 // onAllFileUploaded
 // onFileUploaded

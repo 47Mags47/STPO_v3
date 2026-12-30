@@ -15,9 +15,10 @@ class SFRPaymentCategory extends BaseModel
     ##################################################
     protected $table = 'sfr__fsd__sfr_payment_categories';
 
-    protected $fillable = [
-        'pay_number',
-        'name',
+    public static array $columns = [
+        'pay_number' => ['fillable' => true],
+        'name'       => ['fillable' => true, 'sortable' => true],
+        'id'         => ['sortable' => true],
     ];
 
     ### Связи

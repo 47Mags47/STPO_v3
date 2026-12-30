@@ -18,6 +18,9 @@ class SFRFileController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return SFRFile::getResource(sort: ['created_at' => 'desc']);
+
         return Inertia::render('sfr/fsd/sfr-files/index', [
             'files' => fn() => SFRFile::getResource(sort: ['created_at' => 'desc']),
         ]);
@@ -35,5 +38,11 @@ class SFRFileController extends Controller
         ReadSFRFileJob::dispatch($SFRFile);
 
         return redirect()->route('sfr.fsd.sfr-files.index')->with('success', 'Запись успешно создана');
+    }
+
+    public function destroy(SFRFile $SFRFile){
+        $SFRFile->delete();
+
+        return redirect()->route('sfr.fsd.sfr-files.index')->with('success', 'Запись удалена');
     }
 }

@@ -4,38 +4,36 @@ namespace App\Http\Controllers\Payment;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Payment\EventStoreRequest;
-use App\Http\Requests\Payment\EventUpdateRequest;
 use App\Models\Administrate\Payment;
 use App\Models\Payment\Event;
 use Carbon\CarbonImmutable;
-use Illuminate\Http\Request;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Inertia\Inertia;
 
 class EventController extends Controller
 {
-    use AuthorizesRequests;
-
     public function __construct()
     {
         $this->authorizeResource(Event::class);
     }
-    public function index(Request $request)
+
+    public function index()
     {
         $date_start = CarbonImmutable::create(
-            $request->year ?? now()->format('Y'),
-            $request->month ?? now()->format('m'),
+            request()->year ?? now()->format('Y'),
+            request()->month ?? now()->format('m'),
         );
 
         $date_end = $date_start->endOfMonth();
 
         $events = Event::whereBetween('in_date', [$date_start, $date_end])
-            ->orderBy('in_date')
-            ->paginate();
+            ->getResource(sort: ['in_date']);
+
+        if (request()->ajax() and !request()->inertia())
+            return $events;
 
         return Inertia::render('payment/events/index', [
-            'events' => fn() => $events->toResourceCollection(),
-            'current_date' => $date_start
+            'events' => fn() => $events,
+            'current_date' => fn() => $date_start
         ]);
     }
 
@@ -51,21 +49,6 @@ class EventController extends Controller
         Event::create($request->validated());
 
         return redirect()->route('payment.events.index')->with('success', 'Запись успешно создана');
-    }
-
-    public function edit(Event $event)
-    {
-        return Inertia::render('payment/events/edit', [
-            'event'     => fn() => $event->toResource(),
-            'payments'  => fn() => Payment::all()->toResourceCollection(),
-        ]);
-    }
-
-    public function update(EventUpdateRequest $request, Event $event)
-    {
-        $event->update($request->validated());
-
-        return redirect()->route('payment.events.index')->with('success', 'Запись успешно обновлена');
     }
 
     public function destroy(Event $event)

@@ -1,5 +1,3 @@
-import { http } from './http';
-
 export default class FileUploader {
     #events;
 

@@ -110,9 +110,7 @@ class WriteResultFileChunkJob implements ShouldQueue
             }
 
             // Пишем выплаты
-            foreach ($persons[$snils]['payments'] as $payment) {
-                $this->writePayments($payment);
-            }
+            $errors = array_merge($errors, $this->writePayments($persons[$snils]['payments'], $snils));
 
             // Пишем проезд
             foreach ($persons[$snils]['period_start']->toPeriod($persons[$snils]['period_end'])->month() as $month) {
@@ -130,6 +128,10 @@ class WriteResultFileChunkJob implements ShouldQueue
                     $this->writeDefault($month, $persons[$snils]['birth']);
                 }
             }
+        }
+
+        if (! empty($errors)) {
+            $this->resultFile->addErrors($errors);
         }
     }
 
@@ -156,33 +158,39 @@ class WriteResultFileChunkJob implements ShouldQueue
             ->groupBy('SNILS')
             ->map(function (Collection $payments, string $snils) use ($persons) {
                 $payments = $payments->filter(fn ($payment) => $payment->file_in_date->between($persons[$snils]['period_start'], $persons[$snils]['period_end']));
+                // В рамках одной выплаты (одного файла на выплату) должна идти одна сумма,
+                // поэтому группируем по категории, ПКУ и типу финансирования
                 $payments = $payments->groupBy([
-                    'file_in_date',
-                    'financingType.sfr_fsd_code',
-                    'aspPaymentCategory.sfrCategory.pay_number',
+                    fn (Payment $payment) => $payment->file_in_date->format('Y-m-d'),
+                    fn (Payment $payment) => $payment->aspPaymentCategory?->sfr_payment_category_id,
+                    fn (Payment $payment) => $payment->PKU,
+                    fn (Payment $payment) => $payment->financing_type_id,
                 ]);
 
                 $data = [$snils => []];
                 foreach ($payments as $in_date => $in_dates) {
                     $in_date_carbon = CarbonImmutable::make($in_date);
 
-                    foreach ($in_dates as $SFR_code => $SFRCodes) {
-                        foreach ($SFRCodes as $pay_number => $pay_numbers) {
-                            foreach ($pay_numbers as $payment) {
+                    foreach ($in_dates as $sfrCategories) {
+                        foreach ($sfrCategories as $PKUs) {
+                            foreach ($PKUs as $financingTypes) {
+                                /** @var Payment $payment */
+                                $payment = $financingTypes->first();
+
                                 $data[$snils][] = [
                                     'in_date' => $in_date_carbon->format('Y/m/d'),
                                     'start_of_month' => $in_date_carbon->startOfMonth()->format('Y/m/d'),
                                     'end_of_month' => $in_date_carbon->endOfMonth()->format('Y/m/d'),
-                                    'SFR_code' => $SFR_code,
-                                    'pay_number' => $pay_number,
-                                    'amount' => ($data[$snils]['amount'] ?? 0) + $payment->amount,
+                                    'SFR_code' => $payment->financingType->sfr_fsd_code,
+                                    'pay_number' => $payment->aspPaymentCategory->sfrCategory->pay_number,
+                                    'amount' => $financingTypes->sum('amount'),
                                 ];
                             }
                         }
                     }
                 }
 
-                return collect($data);
+                return $data[$snils];
             });
 
         $transits = TransitRecipient::query()
@@ -195,7 +203,7 @@ class WriteResultFileChunkJob implements ShouldQueue
 
         foreach ($persons as $snils => $person) {
             $persons[$snils] = array_merge($persons[$snils], [
-                'payments' => $payments->get($person['SNILS'], collect()),
+                'payments' => $payments->get($person['SNILS'], []),
                 'transits' => $transits->get($person['SNILS'], collect()),
             ]);
         }
@@ -246,9 +254,24 @@ class WriteResultFileChunkJob implements ShouldQueue
         return $person;
     }
 
-    private function writePayments(array $payments)
+    /**
+     * Пишет выплаты получателя в итоговый файл.
+     * Отрицательная сумма выплаты недопустима: строка пропускается,
+     * а к файлу добавляется ошибка.
+     *
+     * @return array<int, string> список ошибок
+     */
+    private function writePayments(array $payments, string $snils): array
     {
+        $errors = [];
+
         foreach ($payments as $payment) {
+            if ($payment['amount'] < 0) {
+                $errors[] = 'Отрицательная сумма выплаты у получателя '.$snils.': '.number_format((float) $payment['amount'], 2, '.', '').' (дата '.$payment['in_date'].', выплата '.$payment['pay_number'].', код '.$payment['SFR_code'].')';
+
+                continue;
+            }
+
             $line =
                 'М'.
                 $payment['in_date'].
@@ -262,6 +285,8 @@ class WriteResultFileChunkJob implements ShouldQueue
 
             fwrite($this->toFileCursor, mb_convert_encoding($line, 'CP-866', 'UTF-8'));
         }
+
+        return $errors;
     }
 
     public function writeDefault(Carbon $month, Carbon $birth)

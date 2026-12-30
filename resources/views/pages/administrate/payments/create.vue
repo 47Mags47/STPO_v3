@@ -1,10 +1,10 @@
 <script>
-import { usePage } from '@inertiajs/vue3';
-import { ResourceForm } from '@components';
+import { usePage }  from '@inertiajs/vue3';
+import { Form }     from '@components';
 
 export default {
     components:{
-        ResourceForm,
+        Form,
     },
     computed: {
         laws: () => usePage().props.laws.data
@@ -13,7 +13,8 @@ export default {
 </script>
 
 <template>
-<ResourceForm
+<Form
+    type="resource"
     header="Новая запись (выплата)"
     sbm="Добавить"
     :action="route('administrate.payments.store')"
@@ -34,10 +35,21 @@ export default {
             label: 'Наименование',
         },
         {
-            type: 'singleSelect',
+            type: 'singleSelectPopup',
             name: 'law_id',
             label: 'Закон',
-            options: laws,
+            url: route('administrate.laws.index'),
+            columns: [
+                {
+                    title: 'Номер',
+                    dataIndex: 'number',
+                    width: '125px'
+                },
+                {
+                    title: 'Наименование',
+                    dataIndex: 'name',
+                },
+            ]
         }
     ]"
 />

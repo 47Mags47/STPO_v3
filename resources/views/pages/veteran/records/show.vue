@@ -1,12 +1,10 @@
 <script>
-import {
-    ResourceForm,
-} from "@components";
-import { usePage } from "@inertiajs/vue3";
+import { usePage }  from "@inertiajs/vue3";
+import { Form }     from "@components";
 
 export default {
     components: {
-        ResourceForm,
+        Form,
     },
 
     computed: {
@@ -17,7 +15,7 @@ export default {
 </script>
 
 <template>
-    <ResourceForm
+    <Form
         header="Новая запись"
         sbm="К записям"
         :action="route('veteran-work.records.index', { report: report.id })"
@@ -45,6 +43,5 @@ export default {
                 readonly: true
             },
         ]"
-    >
-    </ResourceForm>
+    />
 </template>

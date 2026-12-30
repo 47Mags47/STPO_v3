@@ -29,17 +29,6 @@ class FileWriter
             $this->content = $this->content();
     }
 
-    public function __get(string|callable $attribute)
-    {
-        if($attribute !== null and property_exists($this, $attribute))
-            return $this->$attribute;
-
-        if (method_exists($this, $attribute))
-            return $this->$attribute();
-
-        throw new \Exception( $this::class .' has not attribute "' . $attribute . '"');
-    }
-
     protected function fileName(){
         return Str::random(40);
     }

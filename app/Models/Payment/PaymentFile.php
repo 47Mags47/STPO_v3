@@ -5,6 +5,7 @@ namespace App\Models\Payment;
 use App\Classes\FileModel;
 use App\Models\Administrate\Bank;
 use App\Models\Administrate\Division;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -17,15 +18,34 @@ class PaymentFile extends FileModel
     ##################################################
     protected $table = 'payment__payment_files';
 
-    protected $fillable = [
-        'file_id',
-        'bank_id',
-        'event_id',
-        'division_id',
-    ];
+     public static array $columns = [
+        'id'      => ['fillable' => true, 'sortable' => true ],
+        'file_id' => [
+            'fillable' => true,
+            'sortable' => false,
+            'searchable' => false,
+        ],
+        'bank_id' => [
+            'fillable' => true,
+            'sortable' => false,
+            'searchable' => false,
+        ],
+        'division_id' => [
+            'fillable' => true,
+            'sortable' => false,
+            'searchable' => false,
+        ],
+        'event_id' => [
+            'fillable' => true,
+            'sortable' => true,
+            'filterable' => true,
+            'searchable' => false,
+        ],
 
-    protected $casts = [
-        'amount' => 'float',
+        // HACK нужен?
+        'amount'    => [
+            'amount' => 'float'
+        ]
     ];
 
     public static string|null $storage_file_disk = 'payments';
@@ -35,6 +55,21 @@ class PaymentFile extends FileModel
     ### Методы
     ##################################################
     //
+
+    ### Ограничения
+    ##################################################
+    public static function scopeHasAccess(Builder $builder): Builder
+    {
+        return $builder->where(function ($query) {
+            $query->whereNull('id');
+
+            if (user()->hasPermission('payment_admin'))
+                $query->orWhereNotNull('id');
+
+            if (user()->hasPermission('payment_worker'))
+                $query->orWhere('division_id', user()->getCurrentDivision()->id);
+        });
+    }
 
     ### Связи
     ##################################################

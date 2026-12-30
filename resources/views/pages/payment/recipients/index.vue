@@ -1,11 +1,11 @@
 <script>
-import { ResourceTable } from "@components";
-import { usePage } from "@inertiajs/vue3";
+import { usePage }  from "@inertiajs/vue3";
 import { DateTime } from "luxon";
+import { Table }    from "@components";
 
 export default {
     components: {
-        ResourceTable,
+        Table,
     },
     computed: {
         recipients: () => usePage().props.recipients,
@@ -17,8 +17,8 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
-        caption="Выплаты (Получатели)"
+    <Table
+        header="Выплаты (Получатели)"
         :data="recipients.data"
         :meta="recipients.meta"
         :columns="[
@@ -69,7 +69,6 @@ export default {
             {
                 title: 'Выдан',
                 type: 'render',
-                width: '600px',
                 render: (recipient) => ({
                     component: 'p',
                     props: {

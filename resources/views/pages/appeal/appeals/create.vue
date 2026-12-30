@@ -1,15 +1,16 @@
 <script>
-import { ResourceForm } from "@components";
+import { Form } from "@components";
 
 export default{
     components: {
-        ResourceForm
+        Form
     },
 }
 </script>
 
 <template>
-    <ResourceForm
+<Form
+    type="resource"
     header="Новая запись (обращение)"
     :action="route('appeal.appeals.store')"
     :inputs="[
@@ -17,9 +18,9 @@ export default{
             type: 'singleSelectPopup',
             name: 'theme_id',
             label: 'Тема',
-            caption: 'Темы',
+            header: 'Темы',
             hasSearchInput: true,
-            url: route('api.appeal.themes.index'),
+            url: route('appeal.themes.index'),
             columns: [
                 {
                     title: 'Раздел',
@@ -27,13 +28,20 @@ export default{
                     width: '180px',
                     name: 'group',
                     rowspan: (row, index, data) => {
-                        const previous = data[index - 1]
+                        const groupName = row.group.name;
 
-                        if (previous?.group.name === row.group.name) {
-                            return 0
+                        if (index > 0 && data[index - 1].group.name === groupName) {
+                            return 0;
                         }
 
-                        return data.filter(item => item.group.name === row.group.name).length
+                        let count = 1;
+
+                        for (let i = index + 1; i < data.length; i++) {
+                            if (data[i].group.name !== groupName) break;
+                            count++;
+                        }
+
+                        return count;
                     },
                 },
                 {
@@ -47,5 +55,6 @@ export default{
             name: 'comment',
             label: 'Комментарий'
         },
-    ]"/>
+    ]"
+/>
 </template>

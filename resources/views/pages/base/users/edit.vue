@@ -1,15 +1,14 @@
 <script>
-import { usePage, router } from "@inertiajs/vue3";
-import { DashboardLayout } from "@layouts";
-import { VerticalForm, BlueButton } from '@components';
-import { toggleTheme } from '@/theme';
-import { route } from "ziggy-js";
+import { usePage, router }  from "@inertiajs/vue3";
+import { DashboardLayout }  from "@layouts";
+import { Form, Button }     from '@components';
+import { toggleTheme }      from '@/other/theme';
 
 export default {
     components: {
         DashboardLayout,
-        VerticalForm,
-        BlueButton
+        Form,
+        Button
     },
 
     computed: {
@@ -28,7 +27,7 @@ export default {
 
 <template>
     <DashboardLayout>
-        <VerticalForm>
+        <Form>
             <template #header>
                 <div>
                     <span class="text-2xl"> Настройки </span>
@@ -36,22 +35,29 @@ export default {
             </template>
 
             <template #content>
-                <BlueButton :on-click="() => routeTo('email.edit')">
+                <Button type="main" class="user-edit-button" :on-click="() => routeTo('email.edit')">
                     Сменить почту
-                </BlueButton>
-                <BlueButton :on-click="() => routeTo('password.edit')">
+                </Button>
+                <Button type="main" class="user-edit-button" :on-click="() => routeTo('password.edit')">
                     Сменить пароль
-                </BlueButton>
-                <BlueButton
+                </Button>
+                <Button
                     v-if="this.current_user.divisions.length > 1"
+                    type="main"
+                    class="user-edit-button"
                     :on-click="() => routeTo('select-division.index')"
                 >
                     Сменить организацию
-                </BlueButton>
-                <BlueButton :on-click="toggleTheme">
+                </Button>
+                <Button type="main" class="user-edit-button" :on-click="toggleTheme">
                     Сменить тему
-                </BlueButton>
+                </Button>
             </template>
-        </VerticalForm>
+        </Form>
     </DashboardLayout>
 </template>
+
+<style lang="sass" scoped>
+:deep(.user-edit-button.button)
+    width: 100%
+</style>

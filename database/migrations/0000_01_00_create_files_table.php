@@ -40,7 +40,7 @@ return new class extends Migration
             $table->foreignId('file_id')
                 ->constrained(File::getTableName())
                 ->cascadeOnDelete();
-            $table->string('error');
+            $table->text('error');
         });
 
         Schema::create('base__file_uploads', function (Blueprint $table) {

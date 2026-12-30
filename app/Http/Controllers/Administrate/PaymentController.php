@@ -18,6 +18,9 @@ class PaymentController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return Payment::getResource();
+
         return Inertia::render('administrate/payments/index', [
             'payments' => fn() => Payment::getResource(),
         ]);
@@ -26,7 +29,7 @@ class PaymentController extends Controller
     public function create()
     {
         return Inertia::render('administrate/payments/create', [
-            'laws' => Law::getResource(),
+            'laws' => fn() => Law::getResource(),
         ]);
     }
 
@@ -41,7 +44,7 @@ class PaymentController extends Controller
     {
         return Inertia::render('administrate/payments/edit', [
             'payment' => fn() => $payment->toResource(),
-            'laws' => Law::getResource(),
+            'laws' => fn() => Law::getResource(),
         ]);
     }
 

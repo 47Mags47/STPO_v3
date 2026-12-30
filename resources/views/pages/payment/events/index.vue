@@ -1,17 +1,14 @@
 <script>
-import { DateTime } from "luxon";
-import { router, usePage } from "@inertiajs/vue3";
-import { route } from "ziggy-js"
-
-import { Table, TableRow, TableTd, BlueButton, Ico, ResourceTable, EditButton } from "@components"
+import { DateTime }             from 'luxon';
+import { router, usePage }      from '@inertiajs/vue3';
+import { route }                from 'ziggy-js'
+import { Button, Ico, Table }   from '@components'
 
 export default {
     components: {
-        Table, TableRow, TableTd,
         Ico,
-        BlueButton,
-        EditButton,
-        ResourceTable,
+        Button,
+        Table,
     },
 
     computed: {
@@ -34,40 +31,20 @@ export default {
                 year: nextDate.year,
             })
         },
-
-        editButtonClickHandler(event){
-            router.get(route('payment.events.edit', {
-                event: event.id,
-            }))
+        goToBankReports(event){
+            router.get(route('payment.bank-reports.index', { event: event.id }))
         },
-
-        showButtonClickHandler(event){
-            router.get(route('payment.payment-files.index', {
-                event: event.id,
-            }))
-        },
-
-        goToBunksButtonClickHandler(event){
-            router.get(route('payment.banks.index', {
-                event: event.id,
-            }))
-        },
-
-        getDateFormatted(date) {
-            return DateTime
-                .fromSQL(date)
-                .setLocale('ru')
-                .toFormat('dd.MM.yyyy')
-        },
+        hasPermission,
     },
 }
 </script>
 
 <template>
-    <ResourceTable
-        caption="Календарь выплат"
+    <Table
+        header="Календарь выплат"
         id="payment-event-resource-table"
-        :hasCreateButton="true"
+        :hasCreateButton="hasPermission('payment_admin')"
+        :hasDeleteButton="true"
         :data="paymentEvents.data"
         :meta="paymentEvents.meta"
         :columns="[
@@ -75,19 +52,27 @@ export default {
                 title: 'Дата',
                 type: 'date',
                 dataIndex: 'in_date',
+                width: '120px',
                 rowspan: (row, index, data) => {
-                    const previous = data[index - 1]
+                    const in_date = row.in_date
 
-                    if (previous?.in_date === row.in_date) {
+                    if (index > 0 && data[index - 1].in_date === in_date)
                         return 0
+
+                    let count = 1
+
+                    for (let i = index + 1; i < data.length; i++) {
+                        if (data[i].in_date !== in_date) break
+                        count++
                     }
 
-                    return data.filter(item => item.in_date === row.in_date).length
+                    return count;
                 },
             },
             {
                 title: 'код',
                 dataIndex: 'payment.code',
+                width: '120px',
             },
             {
                 title: 'Наименование',
@@ -96,46 +81,32 @@ export default {
         ]"
         :rowLinks="[
             {
-                color: 'blue',
-                ico: 'pen',
-                onClick: editButtonClickHandler
-            },
-            {
-                color: 'blue',
-                ico: 'file',
-                onClick: showButtonClickHandler
-            },
-            {
-                color: 'blue',
-                ico: 'building-columns',
-                onClick: goToBunksButtonClickHandler
-            },
+                ico: 'landmark',
+                onClick: goToBankReports,
+                isVisible: hasPermission('payment_admin')
+            }
         ]"
     >
-        <template #header>
-            test
-        </template>
-
         <template #toolbar-left>
             <div class="month-picker-container">
-                <BlueButton :onClick="prevMonthButtonClickHandler">
+                <Button type="main" :onClick="prevMonthButtonClickHandler">
                     <Ico type="arrow-left" />
-                </BlueButton>
+                </Button>
 
                 <div class="w-[120px] flex items-center justify-center">
                     <span class=""> {{  currentDate.setLocale('ru').toFormat('LLLL yyyy') }} </span>
                 </div>
 
-                <BlueButton :onClick="nextMonthButtonClickHandler">
+                <Button type="main" :onClick="nextMonthButtonClickHandler">
                     <Ico type="arrow-right" />
-                </BlueButton>
+                </Button>
             </div>
         </template>
         <template #colgroup>
             <col width="100px">
             <col width="auto">
         </template>
-    </ResourceTable>
+    </Table>
 </template>
 
 <style lang="sass" scoped>
@@ -149,7 +120,7 @@ export default {
     span
         white-space: nowrap
 
-    .blue-button
+    :deep(button)
         width: 35px
         flex-shrink: 0
 </style>

@@ -1,10 +1,10 @@
 <script>
-import { usePage } from "@inertiajs/vue3";
-import { ResourceTable } from "@components";
+import { usePage }  from "@inertiajs/vue3";
+import { Table }    from "@components";
 
 export default {
     components: {
-        ResourceTable,
+        Table,
     },
     computed: {
         equivalents: () => usePage().props.equivalents,
@@ -13,8 +13,8 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
-        caption="Федеральная социальная доплата (Эквиваленты по проезду)"
+    <Table
+        header="Федеральная социальная доплата (Эквиваленты по проезду)"
         :hasCreateButton="true"
         :data="equivalents.data"
         :meta="equivalents.meta"

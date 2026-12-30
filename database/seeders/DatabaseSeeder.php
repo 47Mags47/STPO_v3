@@ -19,11 +19,16 @@ class DatabaseSeeder extends Seeder
                 $this->call(Prod\ProdSeeder::class);
                 break;
             case 'local':
-                $this->call(Prod\ProdSeeder::class);
-                $this->call(Local\LocalSeeder::class);
-
-                if(is_dir(database_path('seeders/Hidden')) and file_exists(database_path('seeders/Hidden/HiddenSeeder.php')))
+                if (
+                    is_dir(database_path('seeders/Hidden'))
+                    and file_exists(database_path('seeders/Hidden/HiddenSeeder.php'))
+                ) {
                     $this->call(Hidden\HiddenSeeder::class);
+                } else {
+                    $this->call(Prod\ProdSeeder::class);
+                    $this->call(Local\LocalSeeder::class);
+                }
+
                 break;
 
             case 'testing':

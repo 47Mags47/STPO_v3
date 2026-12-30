@@ -2,8 +2,6 @@
 
 namespace Tests\Feature\Controller\Cases;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\DB;
 use Override;
 use Tests\Feature\Controller\Interfaces\ControllerTestCaseInterface;
 use Tests\Feature\Controller\Traits\ControllerHasRESTMethod;
@@ -18,8 +16,6 @@ abstract class ControllerTestCase
 extends TestCase
 implements ControllerTestCaseInterface
 {
-    use DatabaseTransactions;
-
     use ControllerHasRESTMethod;
 
     use RouteReturnStatus;
@@ -30,9 +26,6 @@ implements ControllerTestCaseInterface
 
     ### Settings
     ##################################################
-    // Общие данные
-    protected static bool $seeded = false;
-
     // Методы контроллера
     public bool $hasIndex       = true;
     public bool $hasCreate      = true;
@@ -50,15 +43,6 @@ implements ControllerTestCaseInterface
         parent::setUp();
 
         $this->disableAuthMiddleware();
-
-        if (!$this::$seeded) {
-            $this->runProdSeeder();
-
-            DB::commit();
-            DB::beginTransaction();
-
-            $this::$seeded = true;
-        }
 
         $this->actingAsUser();
     }

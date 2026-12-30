@@ -21,12 +21,12 @@ class File extends BaseModel
     ##################################################
     protected $table = 'base__files';
 
-    protected $fillable = [
-        'disk',
-        'path',
-        'name',
-        'origin_name',
-        'status_id',
+    public static array $columns = [
+        'disk'        => ['fillable' => true],
+        'path'        => ['fillable' => true],
+        'name'        => ['fillable' => true],
+        'origin_name' => ['fillable' => true],
+        'status_id'   => ['fillable' => true],
     ];
 
     public static function booted()
@@ -140,6 +140,26 @@ class File extends BaseModel
         }
 
         fclose($toFileCursor);
+
+        // Удаляем части после успешного слияния в единый файл
+        $this->deleteParts();
+
+        return $this;
+    }
+
+    /**
+     * Удаляет части файла вместе с их содержимым в хранилище.
+     *
+     * @return self
+     */
+    public function deleteParts(): self
+    {
+        $parts = $this->parts()->get();
+
+        // Удаляем модели, чтобы сработали события и очистилось хранилище
+        foreach ($parts as $part) {
+            $part->delete();
+        }
 
         return $this;
     }

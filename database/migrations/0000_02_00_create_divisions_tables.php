@@ -21,7 +21,7 @@ return new class extends Migration
         Schema::create('administrate__divisions', function (Blueprint $table) {
             $table->id();
 
-            $table->string('name')->unique();
+            $table->string('name');
 
             $table->foreignId('city_id')->constrained(City::getTableName())->cascadeOnDelete();
 
@@ -34,7 +34,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('administrate_cities');
         Schema::dropIfExists('administrate__divisions');
+        Schema::dropIfExists('administrate__cities');
     }
 };

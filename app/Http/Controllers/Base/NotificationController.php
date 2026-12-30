@@ -23,4 +23,9 @@ class NotificationController extends Controller
 
         return response(null);
     }
+
+    public function destroyAll()
+    {
+        user()->notifications()->delete();
+    }
 }

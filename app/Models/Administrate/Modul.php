@@ -16,11 +16,19 @@ class Modul extends BaseModel
     ##################################################
     protected $table = 'administrate__modules';
 
-    protected $fillable = [
-        'name',
-        'route_name',
-        'group_id',
-        'in_production',
+    public static array $columns = [
+        'name' => [
+            'fillable' => true,
+        ],
+        'route_name' => [
+            'fillable' => true,
+        ],
+        'group_id' => [
+            'fillable' => true,
+        ],
+        'in_production' => [
+            'fillable' => true,
+        ],
     ];
 
     ### Методы
@@ -33,24 +41,18 @@ class Modul extends BaseModel
 
         $intersectPermissions = user()->permissions->intersect($this->permissions);
 
-        // Проверяем наличие прав без привязки к территории
-        // Если есть - возвращаем true
-        $flag = true;
         foreach ($intersectPermissions as $permission) {
-            if($permission->pivot->division_id !== null)
-                $flag = false;
-        }
-        if($flag)
-            return true;
+            // Проверяем наличие прав без привязки к организации
+            // Если есть - возвращаем true
+            if($permission->pivot->division_id === null)
+                return true;
 
-        // Проверяем права с привязкой к территории
-        $flag = false;
-        foreach ($intersectPermissions as $permission) {
+            // Если нет - проверяем организацию
             if($permission->pivot->division_id === user()->getCurrentDivision()->id)
-                $flag = true;
+                return true;
         }
 
-        return $flag;
+        return false;
     }
 
     ### Связи

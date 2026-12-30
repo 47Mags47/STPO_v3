@@ -1,10 +1,10 @@
 <script>
-import { ResourceForm } from '@components'
 import { usePage } from '@inertiajs/vue3';
+import { Form } from '@components'
 
 export default {
     components: {
-        ResourceForm
+        Form
     },
     data() {
         return {
@@ -32,7 +32,8 @@ export default {
 </script>
 
 <template>
-    <ResourceForm
+    <Form
+        header="Новая запись (доступ)"
         :action="route('veteran.accesses.store')"
         sbm="Добавить"
         :inputs="[
@@ -40,7 +41,7 @@ export default {
                 type: 'singleSelectPopup',
                 name: 'division_id',
                 label: 'Организация',
-                url: route('api.administrate.divisions.index'),
+                url: route('administrate.divisions.index'),
                 onChange: selectDivisionHandler,
                 columns: [
                     {
@@ -54,8 +55,9 @@ export default {
                 name: 'user_id',
                 label: 'Пользователь',
                 labelKey: 'full_name',
-                url: route('api.base.users.index'),
-                urlParams: { filters: { division: division?.id }},
+                url: route('base.users.index'),
+                // HACK отфильтровать юзеров по этому дивизиону
+                urlParams: { filters: { division_id: division?.id }},
                 disabled: division === null,
                 onChange: selectUserHandler,
                 value: user ?? {},

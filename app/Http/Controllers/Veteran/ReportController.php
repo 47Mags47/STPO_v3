@@ -20,18 +20,23 @@ class ReportController extends Controller
         if(!user()->can('report', Report::class))
             abort(403);
 
-        return redirect()->route('veteran.reports.create', ['date' => Date::getActive()->id]);
+       return Date::getActive()
+            ? redirect()->route('veteran.reports.create', ['date' => Date::getActive()->id])
+            : redirect()->route('veteran.dates.index')->with('warning', 'Создайте или назначьте активную запись!');
     }
 
     public function index(Date $date, Report $report)
     {
+        if(request()->ajax() and !request()->inertia())
+            return $date->reports()->getResource();
+
         return Inertia::render('veteran/reports/index', [
             'date'      => $date->toResource(),
-            'reports'   => $date->reports->toResourceCollection()
+            'reports'   => $date->reports()->getResource(),
         ]);
     }
 
-    public function create(Date $date)
+    public function create(?Date $date=null)
     {
         return Inertia::render('veteran/reports/create', [
             'date' => fn() => $date->toResource(),

@@ -1,10 +1,10 @@
 <script>
-import { usePage } from "@inertiajs/vue3";
-import { ResourceTable } from "@components";
+import { usePage }  from "@inertiajs/vue3";
+import { Table }    from "@components";
 
 export default {
     components: {
-        ResourceTable,
+        Table,
     },
     computed: {
         modulGroups: () => usePage().props.modulGroups,
@@ -13,13 +13,11 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
-        caption="Группы модулей"
-
+    <Table
+        header="Группы модулей"
         :hasCreateButton="true"
         :hasDeleteButton="true"
         :hasEditButton="true"
-
         :data="modulGroups.data"
         :meta="divisions.meta"
         :columns="[

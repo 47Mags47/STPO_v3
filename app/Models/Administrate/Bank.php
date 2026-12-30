@@ -5,10 +5,8 @@ namespace App\Models\Administrate;
 use App\Classes\BaseModel;
 use App\Models\Administrate\Template;
 use App\Models\Payment\BankContract;
-use App\Models\Payment\Event;
 use App\Models\Payment\PaymentFile;
 use App\Traits\HasCode;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -23,17 +21,33 @@ class Bank extends BaseModel
     ##################################################
     protected $table = 'administrate__banks';
 
-    protected $fillable = [
-        'code',
-        'name',
-        'number'
+    public static array $columns = [
+        'code' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'number' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'name' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+    ];
+
+    ### Фильтрация поиск и сортировка
+    ##################################################
+    public static array $sort = [
+        'name' => 'asc'
     ];
 
     ### Методы
     ##################################################
-    public function scopePaymentFilesFromEvent(Builder $builder, Event $event){
-        return $this->payment_paymentFiles()->where('event_id', $event->id);
-    }
+    //
 
     ### Связи
     ##################################################
@@ -43,7 +57,8 @@ class Bank extends BaseModel
         return $this->hasMany(PaymentFile::class, 'bank_id');
     }
 
-    public function payment_template(): HasOneThrough{
+    public function payment_template(): HasOneThrough
+    {
         return $this->hasOneThrough(Template::class, BankContract::class, 'bank_id', 'id', 'id', 'template_id');
     }
 

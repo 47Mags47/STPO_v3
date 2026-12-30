@@ -12,18 +12,13 @@ class TransitRecipient extends BaseModel
     ##################################################
     protected $table = 'sfr__fsd__transit_recipients';
 
-    protected $fillable = [
-        'SNILS',
-        'date_start',
-        'date_end',
-        'wp_category_id',
-        'file_id',
-        'hash'
-    ];
-
-    protected $casts = [
-        'date_start' => 'date',
-        'date_end' => 'date',
+    public static array $columns = [
+        'SNILS'          => ['fillable' => true],
+        'date_start'     => ['fillable' => true, 'cast' => 'date'],
+        'date_end'       => ['fillable' => true, 'cast' => 'date'],
+        'wp_category_id' => ['fillable' => true],
+        'file_id'        => ['fillable' => true],
+        'hash'           => ['fillable' => true],
     ];
 
     ### Связи

@@ -2,12 +2,17 @@
 
 namespace App\Writers\Payment;
 
-use App\Classes\BankRaportWriter;
+use App\Classes\BankReportWriter;
 
-class SberWriter extends BankRaportWriter
+class SberWriter extends BankReportWriter
 {
     protected string $encoding = 'WINDOWS-1251';
     protected ?int $delimiter = 25000;
+
+    protected array $data = [
+        'xml_prologue' => '<?xml version="1.0" encoding="windows-1251"?>'
+    ];
+
 
     public function getFileName(int $in_raport_npp): string
     {

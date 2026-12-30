@@ -16,18 +16,12 @@ class SFRFile extends FileModel
     ##################################################
     protected $table = 'sfr__fsd__sfr_files';
 
-    protected $fillable = [
-        'in_date',
-        'file_id',
-
-        'date_start',
-        'date_end',
-    ];
-
-    protected $casts = [
-        'in_date'       => 'datetime:Y-m',
-        'date_start'    => 'date',
-        'date_end'      => 'date',
+    public static array $columns = [
+        'created_at' => ['fillable' => true, 'sortable' => true ],
+        'in_date'    => ['fillable' => true, 'cast' => 'datetime:Y-m'],
+        'file_id'    => ['fillable' => true],
+        'date_start' => ['fillable' => true, 'cast' => 'date'],
+        'date_end'   => ['fillable' => true, 'cast' => 'date'],
     ];
 
     protected function inDate(): Attribute

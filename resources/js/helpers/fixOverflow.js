@@ -1,5 +1,4 @@
-// HACK сделать код чище
-export function fixOverflow(el) {
+function fixOverflow(el) {
     if (typeof el !== 'object') {
         console.error('Аргумент не является объектом!')
         return

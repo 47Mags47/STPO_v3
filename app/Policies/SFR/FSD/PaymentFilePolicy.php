@@ -12,7 +12,7 @@ class PaymentFilePolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->hasPermission('FSD_administrator');
+        return $user->hasPermission('FSD_administrator') or $user->hasPermission('FSD_worker');
     }
 
     /**
@@ -20,7 +20,7 @@ class PaymentFilePolicy
      */
     public function create(User $user): bool
     {
-        return $user->hasPermission('FSD_administrator');
+        return $user->hasPermission('FSD_administrator') or $user->hasPermission('FSD_worker');
     }
 
     /**
@@ -36,7 +36,7 @@ class PaymentFilePolicy
      */
     public function update(User $user, PaymentFile $category): bool
     {
-        return $user->hasPermission('FSD_administrator');
+        return $user->hasPermission('FSD_administrator') or $user->hasPermission('FSD_worker');
     }
 
     /**

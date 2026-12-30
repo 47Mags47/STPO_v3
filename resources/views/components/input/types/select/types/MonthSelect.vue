@@ -1,0 +1,119 @@
+<script>
+import BaseSelect from '../BaseSelect.vue'
+import Input from '../../../Input.vue';
+
+export default{
+    components: {
+        BaseSelect,
+        Input
+    },
+
+    props:{
+        // INPUT
+        value:{
+            type: [String, Number],
+            validator(value){
+                if(typeof value === 'string')
+                    return [
+                        'Январь',
+                        'Февраль',
+                        'Март',
+                        'Апрель',
+                        'Май',
+                        'Июнь',
+                        'Июль',
+                        'Август',
+                        'Сентябрь',
+                        'Октябрь',
+                        'Ноябрь',
+                        'Декабрь',
+                    ].includes(value)
+                if(typeof value === 'number')
+                    return value >= 1 && value <= 12
+            }
+        },
+        label: {
+            type: String,
+            default: 'Месяц: '
+        },
+
+        // HANDLERS
+        onChange: {
+            type: Function,
+            default: () => {},
+        },
+        onClear: {
+            type: Function,
+            default: () => {}
+        },
+    },
+
+    data(){
+        return {
+            monthList: [
+                { label: 'Январь',      value: 1    },
+                { label: 'Февраль',     value: 2    },
+                { label: 'Март',        value: 3    },
+                { label: 'Апрель',      value: 4    },
+                { label: 'Май',         value: 5    },
+                { label: 'Июнь',        value: 6    },
+                { label: 'Июль',        value: 7    },
+                { label: 'Август',      value: 8    },
+                { label: 'Сентябрь',    value: 9    },
+                { label: 'Октябрь',     value: 10   },
+                { label: 'Ноябрь',      value: 11   },
+                { label: 'Декабрь',     value: 12   },
+            ],
+            localValue: null,
+        }
+    },
+
+    methods: {
+        findMonth(find){
+            let findMonth = null
+
+            if(typeof find === 'string')
+                findMonth = this.monthList?.find(month => month.label === find) ?? null
+
+            if(typeof find === 'number')
+                findMonth = this.monthList?.find(month => month.value === find) ?? null
+
+            return findMonth?.value
+        },
+
+        changeHandler(event, option, value) {
+            this.localValue = this.findMonth(value)
+
+            this.onChange(event, option, value)
+        },
+
+        clearHandler(event) {
+            this.localValue = null
+
+            this.onClear(event)
+        }
+    },
+
+    watch:{
+        value: {
+            handler(val) {
+                this.localValue = this.findMonth(val)
+            },
+            immediate: true
+        }
+    }
+}
+</script>
+
+<template>
+    <BaseSelect
+        type="single"
+        :options="monthList"
+        :value="localValue"
+        :label
+        label-key="label"
+        value-key="value"
+        :on-change="changeHandler"
+        :on-clear="clearHandler"
+    />
+</template>

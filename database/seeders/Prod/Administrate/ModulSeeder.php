@@ -68,6 +68,15 @@ class ModulSeeder extends Seeder
         ]);
         $modul->permissions()->attach(Permission::byCode('laws_administrate'));
 
+        // Templates
+        $modul = Modul::firstOrCreate([
+            'in_production' => true,
+            'name'          => 'Шаблоны',
+            'route_name'    => 'administrate.templates.index',
+            'group_id'      => ModulGroup::byCode('administrate')->id,
+        ]);
+        $modul->permissions()->attach(Permission::byCode('template_administrate'));
+
         ### FSD
         ##################################################
         $modul = Modul::firstOrCreate([
@@ -131,13 +140,31 @@ class ModulSeeder extends Seeder
         ##################################################
         $modul = Modul::firstOrCreate([
             'in_production' => true,
+            'name'          => 'Договора с банками',
+            'route_name'    => 'payment.bank-contracts.index',
+            'group_id'      => ModulGroup::byCode('payments')->id,
+        ]);
+        $modul->permissions()->attach(Permission::byCode('payment_admin'));
+
+        $modul = Modul::firstOrCreate([
+            'in_production' => true,
             'name'          => 'Календарь выплат',
             'route_name'    => 'payment.events.index',
             'group_id'      => ModulGroup::byCode('payments')->id,
         ]);
-        $modul->permissions()->attach(Permission::byCode('payment_event_view'));
+        $modul->permissions()->attach(Permission::byCode('payment_worker'));
+        $modul->permissions()->attach(Permission::byCode('payment_admin'));
 
-        ### Payments
+        $modul = Modul::firstOrCreate([
+            'in_production' => true,
+            'name'          => 'Файлы на выплату',
+            'route_name'    => 'payment.payment-files.index',
+            'group_id'      => ModulGroup::byCode('payments')->id,
+        ]);
+        $modul->permissions()->attach(Permission::byCode('payment_worker'));
+        $modul->permissions()->attach(Permission::byCode('payment_admin'));
+
+        ### Appeal
         ##################################################
         $modul = Modul::firstOrCreate([
             'in_production' => true,
@@ -180,6 +207,16 @@ class ModulSeeder extends Seeder
             'group_id'      => ModulGroup::byCode('veteran')->id,
         ]);
         $modul->permissions()->attach(Permission::byCode('veteran_worker'));
+
+        ### DECEAUSED
+        ##################################################
+        $modul = Modul::firstOrCreate([
+            'in_production' => true,
+            'name'          => 'Распоряжения',
+            'route_name'    => 'buh.deceased.reports.index',
+            'group_id'      => ModulGroup::byCode('deceased')->id,
+        ]);
+        $modul->permissions()->attach(Permission::byCode('deceased_worker'));
 
         ### Telephone directory
         ##################################################

@@ -1,20 +1,10 @@
 <script>
 import { router } from '@inertiajs/vue3';
-import BlueButton from '../components/buttons/BlueButton.vue';
 
 export default {
-    components: {
-        BlueButton
-    },
-
     methods: {
         clickHandler() {
-            router.get(route('appeal.appeals.index'),
-                {},
-                {
-                    hasFilters: true
-                }
-            )
+            router.get(route('appeal.appeals.index'))
         }
     }
 }

@@ -1,10 +1,10 @@
 <script>
-import { ResourceTable } from "@components";
-import { usePage } from "@inertiajs/vue3";
+import { usePage }  from "@inertiajs/vue3";
+import { Table }    from "@components";
 
 export default {
     components: {
-        ResourceTable,
+        Table,
     },
 
     computed: {
@@ -14,8 +14,8 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
-        caption="Ошибки файла"
+    <Table
+        header="Ошибки файла"
         :data="errors.data"
         :meta="errors.meta"
         :columns="[

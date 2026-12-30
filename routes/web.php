@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\Administrate\Division;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -55,6 +54,7 @@ Route::middleware(['auth'])->group(function () {
         // SYSTEM
         Route::post('/notifications-readed',                             [App\Http\Controllers\Base\NotificationController::class, 'readAll'])->name('notifications-readAll');
         Route::post('/notification-readed',                              [App\Http\Controllers\Base\NotificationController::class, 'read'])->name('notification-read');
+        Route::post('/notifications-destroy',                            [App\Http\Controllers\Base\NotificationController::class, 'destroyAll'])->name('notifications.destroy');
         Route::post('/game',                                             [App\Http\Controllers\Base\GameController::class, 'updateScore'])->name('update-score');
 
         // DASHBOARD
@@ -65,7 +65,7 @@ Route::middleware(['auth'])->group(function () {
             // HACK создать страницу "вам необходимо подтвердить Email" маршрут ниже
             Route::get('/verify',                                       [App\Http\Controllers\Auth\EmailController::class, 'notice'])->name('notice');
             Route::get('/verify/{id}/{hash}',                           [App\Http\Controllers\Auth\EmailController::class, 'verify'])->name('verify')->middleware(['signed']);
-            Route::get('/verification-notification',                    [App\Http\Controllers\Auth\EmailController::class, 'send'])->name('send')->middleware(['throttle:6,1']);
+            Route::post('/verification-notification',                   [App\Http\Controllers\Auth\EmailController::class, 'send'])->name('send')->middleware(['throttle:6,1']);
         });
 
         Route::prefix('email')->controller(App\Http\Controllers\Auth\EmailController::class)->group(function () {
@@ -86,7 +86,7 @@ Route::middleware(['auth'])->group(function () {
 
         // BASE
         Route::name('base.')->prefix('/base')->group(function () {
-            Route::resource('/users',                                  App\Http\Controllers\Base\UserController::class)->only(['edit', 'update', 'show']);
+            Route::resource('/users',                                  App\Http\Controllers\Base\UserController::class)->only(['index', 'edit', 'update', 'show']);
         });
 
         // ADMINISTRATE
@@ -94,12 +94,15 @@ Route::middleware(['auth'])->group(function () {
             Route::resource('/cities',                                  App\Http\Controllers\Administrate\CityController::class)->except('show');
             Route::resource('/divisions',                               App\Http\Controllers\Administrate\DivisionController::class)->except('show');
             Route::resource('/payments',                                App\Http\Controllers\Administrate\PaymentController::class)->except('show');
-            Route::allResource('/banks',                                   App\Http\Controllers\Administrate\BankController::class);
+            Route::allResource('/banks',                                App\Http\Controllers\Administrate\BankController::class);
             Route::resource('/financing-types',                         App\Http\Controllers\Administrate\FinancingTypeController::class)->except('show');
             Route::resource('/laws',                                    App\Http\Controllers\Administrate\LawController::class)->except('show');
+            Route::resource('/templates',                               App\Http\Controllers\Administrate\TemplateController::class)->except('show');
         });
 
+        // APPEALS
         Route::name('appeal.')->prefix('/appeal')->group(function () {
+            Route::resource('/senders',                                 App\Http\Controllers\Appeal\SenderController::class)->only(['index']);
             Route::resource('/theme-groups',                            App\Http\Controllers\Appeal\ThemeGroupController::class)->except('show');
             Route::resource('/themes',                                  App\Http\Controllers\Appeal\ThemeController::class)->except('show');
             Route::resource('/appeals',                                 App\Http\Controllers\Appeal\AppealController::class)->only(['index', 'create', 'store', 'show']);
@@ -110,9 +113,10 @@ Route::middleware(['auth'])->group(function () {
             });
         });
 
+        // FSD
         Route::name('sfr.')->prefix('/sfr')->group(function () {
             Route::name('fsd.')->prefix('/fsd')->group(function () {
-                Route::resource('/sfr-files',                               App\Http\Controllers\SFR\FSD\SFRFileController::class)->only(['index', 'create', 'store', 'show']);
+                Route::resource('/sfr-files',                               App\Http\Controllers\SFR\FSD\SFRFileController::class)->only(['index', 'create', 'store', 'destroy']);
                 Route::resource('/sfr-files/{SFRFile}/result-files',        App\Http\Controllers\SFR\FSD\ResultFileController::class)->only(['index', 'store', 'show']);
                 Route::resource('/payment-files',                           App\Http\Controllers\SFR\FSD\PaymentFileController::class)->only(['index', 'create', 'store', 'destroy']);
                 Route::resource('/sfr-payment-categories',                  App\Http\Controllers\SFR\FSD\SFRPaymentCategoryController::class)->except(['show']);
@@ -123,17 +127,17 @@ Route::middleware(['auth'])->group(function () {
             });
         });
 
+        // PAYMENTS
         Route::name('payment.')->prefix('/payment')->group(function () {
-            Route::resource('/events',                                      App\Http\Controllers\Payment\EventController::class)->except('show');
-            Route::prefix('/events/{event}')->group(function () {
-                Route::resource('/payment-files',                           App\Http\Controllers\Payment\PaymentFileController::class)->only(['index', 'create', 'store', 'destroy']);
-                Route::resource('/payment-files/{paymentFile}/recipients',  App\Http\Controllers\Payment\RecipientController::class)->except('show');
-                Route::resource('/banks',                                   App\Http\Controllers\Payment\BankController::class)->only('index');
-                Route::resource('/banks/{bank}/raports',                    App\Http\Controllers\Payment\BankRaportController::class)->only(['index', 'store', 'show']);
-                Route::resource('/archives',                                App\Http\Controllers\Payment\ArchiveController::class)->only(['index', 'store', 'show']);
-            });
+            Route::resource('/bank-contracts',                              App\Http\Controllers\Payment\BankContractController::class)->except('show');
+            Route::resource('/events',                                      App\Http\Controllers\Payment\EventController::class)->only(['index', 'create', 'store', 'destroy']);
+            Route::resource('/payment-files',                               App\Http\Controllers\Payment\PaymentFileController::class)->only(['index', 'create', 'store', 'destroy']);
+            Route::resource('/payment-files/{paymentFile}/recipients',      App\Http\Controllers\Payment\RecipientController::class)->only(['index']);
+            Route::resource('/events/{event}/bank-reports',                 App\Http\Controllers\Payment\BankReportController::class)->only(['index', 'create', 'store', 'destroy']);
+            Route::resource('/events/{event}/bank-report-archives',         App\Http\Controllers\Payment\BankReportArchiveController::class)->only(['store']);
         });
 
+        // VETERAN
         Route::name('veteran.')->prefix('/veteran')->group(function () {
             Route::resource('/accesses',                                    App\Http\Controllers\Veteran\AccessController::class)->only(['index', 'create', 'store']);
             Route::delete('/accesses',                                      [App\Http\Controllers\Veteran\AccessController::class, 'destroy'])->name('accesses.destroy');
@@ -142,6 +146,15 @@ Route::middleware(['auth'])->group(function () {
             Route::get('/report',                                           [App\Http\Controllers\Veteran\ReportController::class, 'report'])->name('report');
         });
 
+        // DECEAUSED
+        Route::name('buh.')->prefix('/buh')->group(function () {
+            Route::name('deceased.')->prefix('/deceased')->group(function () {
+                Route::resource('/reports',                     App\Http\Controllers\Buh\Deceased\ReportController::class)->only(['index', 'create', 'store', 'show', 'destroy']);
+                Route::resource('/reports/{report}/recipients', App\Http\Controllers\Buh\Deceased\RecipientController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+            });
+        });
+
+        // TELEPHONE
         Route::name('telephone.')->prefix('/telephone')->group(function () {
             Route::resource('/accesses',                                    App\Http\Controllers\Telephone\AccessController::class)->only(['index', 'create', 'store']);
             Route::resource('/glossary',                                    App\Http\Controllers\Telephone\GlossaryController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);

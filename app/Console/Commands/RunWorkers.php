@@ -12,9 +12,10 @@ use Symfony\Component\Process\Process;
 class RunWorkers extends Command
 {
     private array $queues = [
-        'default'  => ['processes' => 4],
-        'SFR-FSD'  => ['processes' => 16],
-        'files'    => ['processes' => 4],
+        'default'   => ['processes' => 4],
+        'files'     => ['processes' => 4],
+        'SFR-FSD'   => ['processes' => 16],
+        'Payment'   => ['processes' => 16],
     ];
 
     /** @var Process[] */

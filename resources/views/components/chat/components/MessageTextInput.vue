@@ -1,11 +1,11 @@
 <script>
-import BlueButton from '../../buttons/BlueButton.vue';
-import Ico from '../../Ico.vue';
-import DragAndDropFull from '../../DragAndDropFull.vue';
+import Button from '../../button/Button.vue';
+import Ico from '../../other/Ico.vue';
+import DragAndDropFull from '../../other/DragAndDropFull.vue';
 
 export default {
     components: {
-        BlueButton,
+        Button,
         Ico,
         DragAndDropFull
     },
@@ -80,12 +80,12 @@ export default {
             />
 
             <div class="h-full flex  gap-3">
-                <BlueButton class="action-button" @click="onAddFile">
+                <Button type="main"class="action-button" @click="onAddFile">
                     <Ico type="paperclip" />
-                </BlueButton>
-                <BlueButton class="action-button" @click="onSendMessage">
+                </Button>
+                <Button type="main" class="action-button" @click="onSendMessage">
                     <Ico type="paper-plane" />
-                </BlueButton>
+                </Button>
             </div>
 
         </div>

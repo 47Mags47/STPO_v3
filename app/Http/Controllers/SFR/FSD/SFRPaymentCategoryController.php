@@ -17,6 +17,9 @@ class SFRPaymentCategoryController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return SFRPaymentCategory::getResource();
+
         return Inertia::render('sfr/fsd/sfr-payment-categories/index', [
             'categories' => fn() => SFRPaymentCategory::getResource()
         ]);

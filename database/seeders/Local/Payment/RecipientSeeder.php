@@ -10,10 +10,12 @@ class RecipientSeeder extends Seeder
 {
     public function run(): void
     {
-        PaymentFile::get('id')->each(function ($file) {
+        $paymentFilesIds = PaymentFile::pluck('id');
+
+        foreach ($paymentFilesIds as $fileId) {
             Recipient::factory(5)->create([
-                'file_id' => $file->id,
+                'file_id' => $fileId,
             ]);
-        });
+        }
     }
 }

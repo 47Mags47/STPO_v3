@@ -1,22 +1,21 @@
+// DEFAULT
+import { createApp, h } from "vue";
+
+// LIBS
+import { ZiggyVue } from "ziggy-js";
+import { createInertiaApp } from "@inertiajs/vue3";
+
+// JS
 import './bootstrap'
 import './helpers';
-import './reset';
-import { initTheme } from './theme';
-import { initSeason } from './season.js';
-import { createApp, h } from "vue";
-import { createInertiaApp } from "@inertiajs/vue3";
-import { createPinia } from 'pinia'
+import './other/theme';
 import * as derectives from "./derectives";
-import { ZiggyVue } from "ziggy-js";
-import MainLayout from '../views/layouts/MainLayout.vue';
-import LoadingOverlay from '../views/components/LoadingOverlay.vue';
 
+// VUE
+import { MainLayout } from '@layouts';
+import LoadingOverlay from '../views/components/other/LoadingOverlay.vue';
 
-initTheme();
-initSeason();
-
-const layoutExceptions = ['httpError/', 'NoEmail'];
-const pinia = createPinia()
+const pagesWithoutLayout = ['httpError/', 'NoEmail'];
 
 createInertiaApp({
     // Резолвинг страниц генерируется плагином @inertiajs/vite
@@ -26,7 +25,7 @@ createInertiaApp({
     },
 
     // Штатный механизм layout'ов Inertia v3 вместо мутации page.default.layout
-    layout: (name) => layoutExceptions.some(n => name.startsWith(n)) ? null : MainLayout,
+    layout: (name) => pagesWithoutLayout.some(n => name.startsWith(n)) ? null : MainLayout,
 
     defaults: {
         visitOptions: (href, options) => {
@@ -53,7 +52,6 @@ createInertiaApp({
 
         app.use(plugin);
         app.use(ZiggyVue);
-        app.use(pinia);
         app.directive("outsideClick", derectives.outsideClick);
         app.directive("tooltip",      derectives.tooltip);
         app.mount(el);

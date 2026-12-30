@@ -1,10 +1,10 @@
 <script>
-import ResourceForm from "./../../../components/forms/ResourceForm.vue";
-import { usePage } from "@inertiajs/vue3";
+import { usePage }  from '@inertiajs/vue3';
+import { Form }     from '@components';
 
 export default {
     components: {
-        ResourceForm,
+        Form,
     },
     computed: {
         cities: () => usePage().props.cities?.data
@@ -13,7 +13,8 @@ export default {
 </script>
 
 <template>
-    <ResourceForm
+    <Form
+        type="resource"
         header="Новая запись (организация)"
         sbm="Добавить"
         :action="route('administrate.divisions.store')"
@@ -25,13 +26,18 @@ export default {
                 placeholder: 'Введите наименование',
             },
             {
-                type: 'singleSelect',
+                type: 'singleSelectPopup',
                 name: 'city_id',
                 label: 'Город',
-                options: cities,
-                placeholder: 'Выберите город',
+                url: route('administrate.cities.index'),
+                columns: [
+                    {
+                        title: 'Наименование',
+                        dataIndex: 'name',
+                        hasSort: true
+                    }
+                ]
             },
         ]"
-    >
-    </ResourceForm>
+    />
 </template>

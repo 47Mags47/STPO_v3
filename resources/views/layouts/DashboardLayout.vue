@@ -1,7 +1,7 @@
 <script>
 import { router } from "@inertiajs/vue3";
 import DashNavigation from "../components/dashboard/navigation/DashNavigation.vue";
-import Ico from "../components/Ico.vue";
+import Ico from "../components/other/Ico.vue";
 
 export default {
     components: {

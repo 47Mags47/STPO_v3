@@ -8,7 +8,6 @@ use App\Models\Appeal\Appeal;
 use App\Models\Appeal\Status;
 use App\Models\Appeal\Theme;
 use App\Models\Base\Chat;
-use App\Models\Base\User;
 use Inertia\Inertia;
 
 class AppealController extends Controller
@@ -25,7 +24,6 @@ class AppealController extends Controller
 
         return Inertia::render('appeal/appeals/index', [
             'appeals' => fn() => Appeal::hasPermission()->getResource(),
-            'senders' => fn() => User::whereIn('id', Appeal::select('sender_id')->distinct()->pluck('sender_id'))->get()->toResourceCollection(),
             'themes' => fn() => Theme::all()->toResourceCollection(),
             'statuses' => fn() => Status::all()->toResourceCollection(),
         ]);
@@ -55,7 +53,7 @@ class AppealController extends Controller
     public function show(Appeal $appeal)
     {
         return Inertia::render('appeal/messages/index', [
-            'appeal' => $appeal->toResource(),
+            'appeal' => fn() => $appeal->toResource(),
             'messages' => Inertia::scroll(fn() => $appeal->chat->messages()->orderBy('created_at', 'desc')->paginate(15)->toResourceCollection())
         ]);
     }

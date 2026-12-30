@@ -2,179 +2,26 @@
 
 namespace App\Classes;
 
-use App\Classes\Filter;
 use App\Traits\ModelMethods;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\Resources\Json\ResourceCollection;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Str;
+use Override;
 
 abstract class BaseModel extends Model
 {
     use ModelMethods;
 
-    public array $searchColumns = [
-        'code',
-        'name',
-        'number'
-    ];
-
-    public array $filterableColumns = [];
-    public array $filterOperators = [];
-    public array $sortableColumns = ['id', 'created_at', 'updated_at'];
-
-    ### SCOPES
-    ##################################################
-    /**
-     * Возвращает отфильтрованный и отсортированный ресурс
-     *
-     * @param string|array|null $sort
-     * @param ?string $search
-     * @param ?array $filters
-     * @param ?bool $withTrashed
-     * @param ?int $paginate
-     * @param ?string $resourceClass
-     * @return ResourceCollection Отфильтрованный и отсортированный ресурс
-     */
-    public static function scopeGetResource(
-        Builder $query,
-        null|string|array $sort = ['id' => 'desc'],
-        ?string $search = null,
-        ?array $filters = null,
-        ?bool $withTrashed = false,
-        ?int $paginate = 25,
-        ?string $resourceClass = null
-    ): ResourceCollection {
-        if ($withTrashed)
-            $query = $query->withTrashed();
-
-        // search
-        $search = request()->input('search') ?? $search;
-        if ($search !== null)
-            $query = $query->search(request()->input('search'));
-
-        // filter
-        $filters = request()->input('filters') ?? $filters;
-        if ($filters !== null)
-            $query = $query->filter(request()->input('filters'));
-
-        // sort
-        $sort = request()->input('sort') ?? $sort;
-        if ($sort !== null)
-            $query = $query->sort($sort);
-
-        // paginate
-        $queryResult = $paginate !== null
-            ? $query->paginate($paginate)
-            : $query->get();
-
-        // resource
-        if ($resourceClass !== null) {
-            if (!class_exists($resourceClass))
-                throw new \RuntimeException("Класс ресурса $resourceClass не найден");
-
-            return $resourceClass::collection($queryResult);
-        }
-
-        return self::getGuessNames('resource')
-            ? self::getGuessNames('resource')::collection($queryResult)
-            : $queryResult->toResourceCollection();
-    }
-
-    public static function scopeSearch(Builder $builder, string $search): Builder
+    #[Override]
+    protected static function booted()
     {
-        return self::getGuessNames('filter')
-            ? new (self::getGuessNames('filter'))($builder)->search($search)
-            : new Filter($builder)->search($search);
-    }
-
-    public static function scopeFilter(Builder $builder, array $filters): Builder
-    {
-        return self::getGuessNames('filter')
-            ? new (self::getGuessNames('filter'))($builder)->filter($filters)
-            : new Filter($builder)->filter($filters);
-    }
-
-    public static function scopeSort(Builder $builder, string|array|null $sort = ['id' => 'desc']): Builder
-    {
-        return self::getGuessNames('filter')
-            ? new (self::getGuessNames('filter'))($builder)->sort($sort)
-            : new Filter($builder)->sort($sort);
+        parent::booted();
     }
 
     ### Методы
     ##################################################
-    protected static function getGuessNames(?string $name = null): array| string| bool
-    {
-        $modelClass = static::class;
-
-        if (! Str::contains($modelClass, '\\Models\\')) {
-            return [];
-        }
-
-        $relativeNamespace = Str::after($modelClass, '\\Models\\');
-        $path = Str::before($modelClass, 'App\\Models');
-
-        $names = [
-            'class'             => $modelClass,
-            'className'         => $relativeNamespace,
-            'path'              => $path,
-            'factory'           => self::getClassKnowingFolderAndEnding('Database\\Factories', $relativeNamespace, 'Factory'),
-            'localseeder'       => self::getClassKnowingFolderAndEnding('Database\\Seeders\\Local', $relativeNamespace, 'Seeder'),
-            'prodseeder'        => self::getClassKnowingFolderAndEnding('Database\\Seeders\\Prod', $relativeNamespace, 'Seeder'),
-            'filter'            => self::getClassKnowingFolderAndEnding('App\\Filters', $relativeNamespace, 'Filter'),
-            'controller'        => self::getClassKnowingFolderAndEnding('App\\Http\\Controllers', $relativeNamespace, 'Controller'),
-            'policy'            => self::getClassKnowingFolderAndEnding('App\\Policies', $relativeNamespace, 'Policy'),
-            'storerequest'      => self::getClassKnowingFolderAndEnding('App\\Http\\Requests', 'Store' . $relativeNamespace, 'Request'),
-            'updaterequest'     => self::getClassKnowingFolderAndEnding('App\\Http\\Requests', 'Update' . $relativeNamespace, 'Request'),
-            'resource'          => self::getClassKnowingFolderAndEnding('App\\Http\\Resources', $relativeNamespace, 'Resource'),
-        ];
-
-        return $name !== null
-            ? $names[$name]
-            : $names;
-    }
-
     public static function randomOrCreate(array $attributes = [])
     {
-        return self::count() > 0
-            ? self::all()->random()
-            : self::factory()->create($attributes);
-    }
-
-    private static function getClassKnowingFolderAndEnding(string $namespace, string $class, string $ending = ''): string|bool
-    {
-        $path = base_path($namespace . '\\' . $class . $ending);
-        $path = str_replace('\\', '/', $path);
-        $path = str_replace('/App/', '/app/', $path);
-        $path = $path . '.php';
-
-        if (!file_exists($path))
-            return false;
-
-        if (class_exists($namespace . '\\' . $class . $ending))
-            return $namespace . '\\' . $class . $ending;
-
-        if (class_exists($namespace . '\\' . $class))
-            return $namespace . '\\' . $class;
-
-        return false;
-    }
-
-    public function hasColumn(string $column): bool
-    {
-        return Schema::hasColumn($this->getTable(), $column);
-    }
-
-    public function splitRelation(string $key): array
-    {
-        $parts = explode('.', $key);
-        $column = array_pop($parts);
-
-        return [
-            'relation' => implode('.', $parts),
-            'column' => $column
-        ];
+        return static::count() > 0
+            ? static::inRandomOrder()->limit(1)->first()
+            : static::factory()->create($attributes);
     }
 }

@@ -50,7 +50,7 @@ export {
     Bug                         as bug,
 
     Database                    as database,
-    Landmark                    as 'building-columns',
+    Landmark                    as landmark,
 
     LoaderCircle                as spinner,
 
@@ -92,6 +92,8 @@ export {
     Bird                        as 'bird',
 
     Lock                        as lock,
+
+    MailCheck                   as 'mail-check',
 
     CircleQuestionMark,
 } from '@lucide/vue';

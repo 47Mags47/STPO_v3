@@ -21,6 +21,13 @@ class AppealControllerTest extends RESTControllerTestCase
         'show'  => 'appeal',
     ];
 
+    public array $notCheckableProps = [
+        'index'     => [],
+        'create'    => [],
+        'show'      => ['messages'],
+        'edit'      => [],
+    ];
+
     public bool $hasEdit = false;
     public bool $hasUpdate = false;
     public bool $hasDestroy = false;

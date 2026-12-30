@@ -1,6 +1,6 @@
 <script>
-import { usePage } from '@inertiajs/vue3';
-import Ico from '../../components/Ico.vue';
+import { usePage }  from '@inertiajs/vue3';
+import { Ico }      from '@components';
 
 export default {
     components: {

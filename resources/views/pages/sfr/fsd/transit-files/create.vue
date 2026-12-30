@@ -1,15 +1,15 @@
 <script>
-import { ResourceForm } from "@components";
+import { Form } from "@components";
 
 export default {
     components: {
-        ResourceForm,
+        Form,
     },
 };
 </script>
 
 <template>
-    <ResourceForm
+    <Form
         header="Новая запись (Файлы проезда)"
         sbm="Добавить"
         :action="route('sfr.fsd.transit-files.store')"

@@ -18,6 +18,9 @@ class ASPPaymentCategoryController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return ASPPaymentCategory::getResource();
+
         return Inertia::render('sfr/fsd/asp-payment-categories/index', [
             'categories' => fn() => ASPPaymentCategory::getResource()
         ]);

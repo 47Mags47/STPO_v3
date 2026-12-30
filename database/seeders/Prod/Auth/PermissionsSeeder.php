@@ -13,8 +13,6 @@ class PermissionsSeeder extends Seeder
      */
     public function run(): void
     {
-        Permission::create(['code' => 'permission_assigning',           'name' => 'Назначение разрешений']);
-
         ### Administrate
         ##################################################
         Permission::create(['code' => 'city_administrate',              'name' => 'Работа со справочником городов',                 'group_id' => PermissionGroup::byCode('glossary_writer')->id]);
@@ -23,6 +21,7 @@ class PermissionsSeeder extends Seeder
         Permission::create(['code' => 'financing_types_administrate',   'name' => 'Работа со справочником типов финансирования',    'group_id' => PermissionGroup::byCode('glossary_writer')->id]);
         Permission::create(['code' => 'payments_administrate',          'name' => 'Работа со справочником выплат',                  'group_id' => PermissionGroup::byCode('glossary_writer')->id]);
         Permission::create(['code' => 'laws_administrate',              'name' => 'Работа со справочником законов',                 'group_id' => PermissionGroup::byCode('glossary_writer')->id]);
+        Permission::create(['code' => 'template_administrate',          'name' => 'Работа со справочником шаблонов',                'group_id' => PermissionGroup::byCode('glossary_writer')->id]);
 
         ### FSD
         ##################################################
@@ -36,13 +35,20 @@ class PermissionsSeeder extends Seeder
 
         ### Payments
         ##################################################
-        Permission::create(['code' => 'payment_event_view',             'name' => 'Доступ к календарю выплат',                      'group_id' => PermissionGroup::byCode('payment_work')->id]);
-        Permission::create(['code' => 'payment_file_upload',            'name' => 'Загрузка файлов на выплату',                     'group_id' => PermissionGroup::byCode('payment_work')->id]);
-        Permission::create(['code' => 'payment_raport_create',          'name' => 'Формирование отчетов по выплате',                'group_id' => PermissionGroup::byCode('payment_work')->id]);
+        Permission::create(['code' => 'payment_admin',                  'name' => 'Администратор выплатной программы',              'group_id' => PermissionGroup::byCode('payment_work')->id]);
+        Permission::create(['code' => 'payment_worker',                 'name' => 'Загрузка файлов на выплату',                     'group_id' => PermissionGroup::byCode('payment_work')->id]);
 
         ### Veteran
         ##################################################
         Permission::create(['code' => 'veteran_admin',                  'name' => 'Администратор формы "Ветеран труда"',            'group_id' => PermissionGroup::byCode('veteran')->id]);
         Permission::create(['code' => 'veteran_worker',                 'name' => 'Заполняющий формы "Ветеран труда"',              'group_id' => PermissionGroup::byCode('veteran')->id]);
+
+        ### Deceased
+        ##################################################
+        Permission::create(['code' => 'deceased_worker',                'name' => 'Работа с выплатами раненым и погибшим',          'group_id' => PermissionGroup::byCode('deceased')->id]);
+
+        ### Monitoring
+        ##################################################
+        Permission::create(['code' => 'monitoring',                     'name' => 'Доступ к мониторингу сайта']);
     }
 }

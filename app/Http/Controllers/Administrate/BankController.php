@@ -17,6 +17,9 @@ class BankController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return Bank::getResource();
+
         return Inertia::render('administrate/banks/index', [
             'banks' => fn() => Bank::getResource(),
         ]);

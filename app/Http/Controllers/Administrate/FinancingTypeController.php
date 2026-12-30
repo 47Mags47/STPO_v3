@@ -17,6 +17,9 @@ class FinancingTypeController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return FinancingType::getResource();
+
         return Inertia::render('administrate/financing-types/index', [
             'types' => fn() => FinancingType::getResource(),
         ]);

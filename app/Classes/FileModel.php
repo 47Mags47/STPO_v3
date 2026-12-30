@@ -9,6 +9,7 @@ use App\Models\Base\FileStatus;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Override;
 
 abstract class FileModel extends BaseModel
 {
@@ -26,8 +27,11 @@ abstract class FileModel extends BaseModel
      *
      * @return void
      */
+    #[Override]
     public static function booted()
     {
+        parent::booted();
+
         self::creating(function ($model) {
             if ($model->file_id === null) {
                 $file = File::createForOwner($model::class);

@@ -12,7 +12,7 @@ class PaymentFilePolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->hasPermission('payment_file_upload');
+        return $user->hasPermission('payment_admin') or $user->hasPermission('payment_worker');
     }
 
     /**
@@ -20,7 +20,7 @@ class PaymentFilePolicy
      */
     public function create(User $user): bool
     {
-        return $user->hasPermission('payment_file_upload');
+        return $user->hasPermission('payment_admin') or $user->hasPermission('payment_worker');
     }
 
     /**
@@ -28,6 +28,11 @@ class PaymentFilePolicy
      */
     public function delete(User $user, PaymentFile $paymentFile): bool
     {
-        return $user->hasPermission('payment_file_upload');
+        return
+            $user->hasPermission('payment_admin')
+            or (
+                $user->hasPermission('payment_worker')
+                and user()->divisions()->where('id', $paymentFile->division_id)->exists()
+            );
     }
 }

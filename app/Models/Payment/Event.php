@@ -3,7 +3,6 @@
 namespace App\Models\Payment;
 
 use App\Classes\BaseModel;
-use App\Models\Administrate\Bank;
 use App\Models\Administrate\Payment;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,13 +16,23 @@ class Event extends BaseModel
     ##################################################
     protected $table = 'payment__events';
 
-    protected $fillable = [
-        'in_date',
-        'payment_id'
-    ];
-
-    protected $casts = [
-        'in_date' => 'date',
+    public static array $columns = [
+        'id' => [
+            'fillable' => true,
+            'sortable' => true,
+            'searchable' => true,
+        ],
+        'in_date' => [
+            'fillable'   => true,
+            'sortable'   => true,
+            'searchable' => true,
+            'cast'       => 'date'
+        ],
+        'payment_id' => [
+            'fillable' => true,
+            'sortable' => false,
+            'searchable' => true,
+        ],
     ];
 
     ### Методы
@@ -39,16 +48,16 @@ class Event extends BaseModel
 
     public function paymentFiles(): HasMany
     {
-        return $this->hasMany(PaymentFile::class, 'event_id')->orderBy('created_at', 'desc');
+        return $this->hasMany(PaymentFile::class, 'event_id');
     }
 
-    public function bankRaports(Bank $bank): HasMany
+    public function bankReports(): HasMany
     {
-        return $this->hasMany(BankRaport::class, 'event_id')->where('bank_id', $bank->id)->orderBy('id', 'desc');
+        return $this->hasMany(BankReport::class, 'event_id');
     }
 
-    public function archives()
+    public function bankReportArchives(): HasMany
     {
-        return $this->hasMany(Archive::class, 'event_id')->orderBy('created_at', 'desc');
+        return $this->hasMany(BankReportArchive::class, 'event_id');
     }
 }

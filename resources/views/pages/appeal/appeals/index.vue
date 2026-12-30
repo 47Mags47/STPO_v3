@@ -1,11 +1,14 @@
 <script>
-import { router, usePage } from "@inertiajs/vue3";
-import { ResourceTable, BlueButton, RedButton } from "@components";
-import { shallowRef } from "vue";
+import { router, usePage }  from "@inertiajs/vue3";
+import { shallowRef }       from "vue";
+import { Table }            from "@components";
+import MainButton           from "../../../components/button/types/MainButton.vue";
+import RedButton            from "../../../components/button/types/RedButton.vue";
 
 export default {
     components: {
-        ResourceTable,
+        Table,
+        MainButton
     },
     computed: {
         appeals:            () => usePage().props.appeals,
@@ -16,14 +19,15 @@ export default {
     },
     data(){
         return {
-            BlueButton: shallowRef(BlueButton),
+            MainButton: shallowRef(MainButton),
             RedButton: shallowRef(RedButton),
             appealList: [...usePage().props.appeals.data],
-            router, hasPermission,
+            router,
         }
     },
 
     methods: {
+        hasPermission,
         getAppealActions(row) {
             const status   = row.status.code;
 
@@ -31,14 +35,14 @@ export default {
             const isWorker = this.current_user.id === row.worker?.id;
             const canWork  = hasPermission('appeal_work');
 
-            const canAccept   = status === 'new' && canWork && !isSender
+            const canAccept   = (status === 'new' && canWork && !isSender) || (canWork && status === 'reaccepted' && !isSender)
             const canGo       = isSender || isWorker
             const canClose    = (status === 'new' || status === 'in_work' || status === 'reaccepted') && (isSender || isWorker)
             const canReaccept = status === 'closed' && (isSender || isWorker)
 
             return {
                 first: {
-                    component: (canAccept || canGo) ? this.BlueButton : null,
+                    component: (canAccept || canGo) ? this.MainButton : null,
                     text: canAccept ? 'Принять' : canGo ? 'Перейти' : null,
                     onClick: () => {
                         if (canAccept)
@@ -48,7 +52,7 @@ export default {
                     }
                 },
                 second: {
-                    component: canClose ? this.RedButton : canReaccept ? this.BlueButton : null,
+                    component: canClose ? this.RedButton : canReaccept ? this.MainButton : null,
                     text: canClose ? 'Закрыть' : canReaccept ? 'Возобновить' : null,
                     onClick: () => {
                         if (canClose)
@@ -70,40 +74,34 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
-        id="appeals-table-1"
-        caption="Обращения"
+    <Table
+        header="Обращения"
         :hasCreateButton="true"
         :hasSearchInput="true"
         :data="appealList"
         :meta="appeals.meta"
+        :links="appeals.links"
+        :row-classes="(row) => {
+            if (row.status.code === 'closed')
+                return 'row-active'
+            return ''
+        }"
         :filters="[
             {
-                type: 'date',
+                type: 'dateFilter',
                 isRange: true,
                 label: 'Дата создания',
                 name: 'created_at',
             },
             {
-                type: 'multiSelectPopup',
-                label: 'Отправитель',
+                type: 'multiSelectPopupFilter',
                 name: 'sender_id',
                 labelKey: 'full_name',
-                caption: 'Отправители',
-                placeholder: 'Отправитель: выбрано -',
-                url: route('api.appeal.senders.index'),
+                header: 'Отправители',
+                label: 'Отправитель: выбрано -',
+                isVisible: hasPermission('appeal_work'),
+                url: route('appeal.senders.index'),
                 hasSearchInput: true,
-                filters: [
-                    {
-                        type: 'multiSelectPopup',
-                        label: 'Отправитель',
-                        name: 'sender_id',
-                        labelKey: 'full_name',
-                        caption: 'Отправители',
-                        placeholder: 'Отправитель: выбрано -',
-                        url: route('api.appeal.senders.index'),
-                    }
-                ],
                 columns: [
                     {
                         title: 'Фамилия',
@@ -116,21 +114,19 @@ export default {
                     {
                         title: 'Отчество',
                         dataIndex: 'middle_name',
-                    }
-                ]
+                    },
+                ],
             },
             {
-                type: 'multiSelect',
-                label: 'Тема',
+                type: 'multiSelectFilter',
                 name: 'theme_id',
-                placeholder: 'Тема: выбрано -',
+                label: 'Тема: выбрано -',
                 options: themes,
             },
             {
-                type: 'multiSelect',
-                label: 'Статус',
+                type: 'multiSelectFilter',
                 name: 'status_id',
-                placeholder: 'Статус: выбрано -',
+                label: 'Статус: выбрано -',
                 options: statuses,
             },
         ]"
@@ -188,7 +184,8 @@ export default {
             {
                 // Перейти или принять
                 type: 'render',
-                width: '125px',
+                width: '100px',
+                position: 'center-center',
                 render: (row) => {
                     const action = this.getAppealActions(row).first;
                     return {
@@ -204,6 +201,7 @@ export default {
                 // Закрыть или возобновить
                 type: 'render',
                 width: '125px',
+                position: 'center-center',
                 render: (row) => {
                     const action = this.getAppealActions(row).second;
                     return {

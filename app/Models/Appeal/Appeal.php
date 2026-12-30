@@ -6,6 +6,7 @@ use App\Classes\BaseModel;
 use App\Events\Appeal\AppealCreated;
 use App\Events\Appeal\StatusChanged;
 use App\Models\Base\Chat;
+use App\Models\Base\ChatMessage;
 use App\Models\Base\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -19,44 +20,59 @@ class Appeal extends BaseModel
     ##################################################
     protected $table = 'appeal__appeals';
 
-    protected $fillable = [
-        'comment',
-        'chat_id',
-        'sender_id',
-        'worker_id',
-        'status_id',
-        'theme_id',
-    ];
+    public static array $columns = [
+        'id' => [
+            'searchable' => true,
+            'sortable' => true,
+        ],
+        'comment' => [
+            'fillable' => true,
+            'searchable' => true,
+        ],
+        'chat_id' => [
+            'fillable' => true,
+        ],
+        'sender_id' => [
+            'fillable' => true,
+            'filterable' => true,
+            'operator' => 'in',
+        ],
+        'worker_id' => [
+            'fillable' => true,
+        ],
+        'status_id' => [
+            'fillable' => true,
+            'filterable' => true,
+            'operator' => 'in',
+        ],
+        'theme_id' => [
+            'fillable' => true,
+            'filterable' => true,
+            'operator' => 'in',
+        ],
 
-    public array $searchColumns = [
-        'id',
-        'comment',
-    ];
-
-    public array $filterableColumns = [
-        'created_at',
-        'sender_id',
-        'theme_id',
-        'status_id',
-    ];
-
-    public array $filterOperators = [
-        'created_at' => 'between',
-        'sender_id' => 'in',
-        'theme_id' => 'in',
-        'status_id' => 'in',
-    ];
-
-    public array $sortableColumns = [
-        'id',
-        'created_at',
-        'theme.name',
-        'status.name',
+        'created_at' => [
+            'filterable' => true,
+            'sortable' => true,
+            'operator' => 'between'
+        ],
+        'theme.name' => [
+            'sortable' => true,
+        ],
+        'status.name' => [
+            'sortable' => true,
+        ]
     ];
 
     public static function booted()
     {
         self::created(function (self $appeal) {
+            ChatMessage::factory()->create([
+                'message'   => $appeal->comment,
+                'sender_id' => user()->id,
+                'chat_id'   => $appeal->chat_id,
+            ]);
+
             broadcast(new AppealCreated($appeal))->toOthers();
         });
 

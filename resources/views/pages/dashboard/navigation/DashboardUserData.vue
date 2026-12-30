@@ -1,14 +1,15 @@
 <script>
-import { usePage } from "@inertiajs/vue3";
-import { DashboardLayout } from "@layouts";
-import { ResourceForm, Ico, Input } from '@components';
+import { usePage, router }          from "@inertiajs/vue3";
+import { DashboardLayout }          from "@layouts";
+import { Form, Ico, Input, Button } from '@components';
 
 export default {
     components: {
         DashboardLayout,
-        ResourceForm,
+        Form,
         Input,
-        Ico
+        Ico,
+        Button
     },
     data() {
         return {
@@ -43,6 +44,10 @@ export default {
 
             this.avatarPreview = URL.createObjectURL(file);
         },
+
+        emailClickHandler(e) {
+            router.post(route('verification.send'))
+        }
     },
     computed: {
         current_user: () => usePage().props.current_user.data,
@@ -53,7 +58,7 @@ export default {
             const warnings = []
 
             if (!this.isEmailVerified)
-                warnings.push('Почта не подтверждена!')
+                warnings.push({ type: 'email', text: 'Почта не подтверждена!' })
 
             return warnings
         },
@@ -77,7 +82,7 @@ export default {
                     name: 'first_name',
                     label: '* Имя',
                     value: this.first_name,
-                    disabled: this.formDisabled,
+                    readonly: this.formDisabled,
                     onInput: (val) => {
                         this.first_name = val.target.value
                     }
@@ -87,7 +92,7 @@ export default {
                     name: 'last_name',
                     label: 'Фамилия',
                     value: this.last_name,
-                    disabled: this.formDisabled,
+                    readonly: this.formDisabled,
                     onInput: (val) => {
                         this.last_name = val.target.value
                     }
@@ -97,7 +102,7 @@ export default {
                     name: 'middle_name',
                     label: 'Отчество',
                     value: this.middle_name,
-                    disabled: this.formDisabled,
+                    readonly: this.formDisabled,
                     onInput: (val) => {
                         this.middle_name = val.target.value
                     }
@@ -114,21 +119,21 @@ export default {
                     name: 'login',
                     label: '* Логин',
                     value: this.current_user.login,
-                    disabled: this.formDisabled
+                    readonly: this.formDisabled
                 },
                 {
                     type: 'string',
                     name: 'email',
                     label: 'почта',
                     value: this.current_user.email,
-                    disabled: true
+                    readonly: true
                 },
                 {
                     type: 'string',
                     name: 'division',
                     label: 'организация',
                     value: this.current_user.current_division?.name,
-                    disabled: true
+                    readonly: true
                 },
                 {
                     type: 'phone',
@@ -137,7 +142,7 @@ export default {
                     hasDob: true,
                     value: this.current_user.phone,
                     dobValue: this.current_user.phone_dob,
-                    disabled: this.formDisabled
+                    readonly: this.formDisabled
                 },
             ]
         }
@@ -153,7 +158,7 @@ export default {
 
 <template>
     <DashboardLayout>
-        <ResourceForm
+        <Form
             :inputs="inputsForm"
             :sbm-disabled="formDisabled"
             :action="route('base.users.update', { user: current_user.id })"
@@ -192,15 +197,28 @@ export default {
                     />
                 </div>
 
-                <div
-                    v-if="warnings.length !== 0"
+                <ul
+                    v-if="warnings.length"
                     class="warnings-form"
                 >
-                    <span v-for="warning in warnings"> {{ warning }} </span>
-                </div>
+                    <template
+                        v-for="(warning, index) in warnings"
+                        :key="index"
+                    >
+                        <li v-if="warning.type === 'email'">
+                            <span class="warning-text-wrapper"> {{ warning.text }} </span>
+                            <Button @click="emailClickHandler" v-tooltip="'Отправить запрос повторно'">
+                                <Ico type="arrow-rotate-left" />
+                            </Button>
+                        </li>
+                        <li v-else>
+                            <span class="warning-text-wrapper"> {{ warning.text }} </span>
+                        </li>
+                    </template>
+                </ul>
 
             </template>
-        </ResourceForm>
+        </Form>
     </DashboardLayout>
 </template>
 
@@ -213,6 +231,34 @@ export default {
     padding: 7px
     border-left: 6px solid var(--warning-border-color)
     margin-top: 14px
+    font-size: 14px
+
+    > li
+        position: relative
+        width: 100%
+        font-size: 1rem
+        display: flex
+        align-items: center
+        justify-content: space-between
+
+        .warning-text-wrapper
+            display: flex
+            align-items: center
+            gap: .6rem
+            color: var(--warning-text-color)
+
+            &::before
+                content: ''
+                flex: 0 0 5px
+                width: 5px
+                height: 5px
+                border-radius: 50%
+                background: currentColor
+
+        :deep(button)
+            height: 30px
+            width: fit-content
+
 .avatar-wrapper
     position: relative
     overflow: hidden

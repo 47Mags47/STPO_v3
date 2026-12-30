@@ -1,17 +1,17 @@
 <script>
-import { ResourceForm } from '@components'
-import { usePage } from '@inertiajs/vue3';
+import { Form }     from '@components'
 
 export default {
     components: {
-        ResourceForm
+        Form
     },
 }
 </script>
 
 <template>
-    <ResourceForm
-        header="Новая запись (Источник финансирования)"
+    <Form
+        type="resource"
+        header="Новая запись (Вид финансирования)"
         sbm="Добавить"
         :action="route('administrate.financing-types.store')"
         :inputs="[

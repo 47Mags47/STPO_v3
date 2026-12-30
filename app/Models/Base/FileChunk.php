@@ -14,15 +14,14 @@ class FileChunk extends FileModel
     ##################################################
     protected $table = 'base__file_upload_chunks';
 
-    protected $fillable = [
-        'upload_file_id',
-        'file_id',
-        'uploaded',
-        'npp',
-    ];
-
-    protected $casts = [
-        'uploaded' => 'bool',
+    public static array $columns = [
+        'upload_file_id' => [ 'fillable' => true ],
+        'file_id'        => [ 'fillable' => true ],
+        'npp'            => [ 'fillable' => true ],
+        'uploaded' => [
+            'fillable' => true,
+            'cast'     => 'bool'
+        ],
     ];
 
     public static string|null $storage_file_disk = 'uploads';

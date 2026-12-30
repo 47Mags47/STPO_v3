@@ -1,12 +1,11 @@
 <script>
-import { usePage } from "@inertiajs/vue3";
-import { ResourceForm, ResourceTable } from "@components";
-import Ico from "../../../components/Ico.vue";
+import { usePage }          from "@inertiajs/vue3";
+import { Form, Table, Ico } from '@components';
 
 export default {
     components: {
-        ResourceForm,
-        ResourceTable,
+        Form,
+        Table,
         Ico
     },
 
@@ -19,7 +18,8 @@ export default {
 </script>
 
 <template>
-    <ResourceForm
+    <Form
+        type="resource"
         :has-submit="false"
         :inputs="[
             {
@@ -65,7 +65,7 @@ export default {
                 <div
                     class="avatar-wrapper flex items-center justify-center"
                 >
-                    <img v-if="![null, undefined].includes(user.avatar?.url)" :src="user.avatar?.url" />
+                    <img v-if="![null, undefined].includes(user.avatar)" :src="user.avatar" />
                     <Ico v-else class="avatar-mock-ico" type="circle-user" />
                     <input
                         ref="avatarInput"
@@ -84,8 +84,8 @@ export default {
         </template>
 
         <template #footer>
-            <ResourceTable
-                caption="Подразделения"
+            <Table
+                header="Подразделения"
                 :data="user.divisions"
                 :has-search-input="false"
                 :columns="[
@@ -96,7 +96,7 @@ export default {
                 ]"
             />
         </template>
-    </ResourceForm>
+    </Form>
 </template>
 
 <style lang="sass" scoped>

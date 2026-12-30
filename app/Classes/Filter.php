@@ -3,6 +3,7 @@
 namespace App\Classes;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -10,7 +11,7 @@ class Filter
 {
     protected Request $request;
     protected Builder $builder;
-    protected BaseModel $model;
+    protected BaseModel|Pivot $model;
 
     public function __construct(Builder $builder)
     {
@@ -22,7 +23,7 @@ class Filter
     public function search(string $search)
     {
         $this->builder->where(function ($query) use ($search) {
-            foreach ($this->model->searchColumns as $column) {
+            foreach ($this->model::getSearchableColumns() as $column) {
                 // Если существует кастомный метод, используем его
                 $methodName = Str::camel('search_' . str_replace('.', '_', $column));
 
@@ -57,9 +58,12 @@ class Filter
 
     private function prepareFilter(string $column, mixed $value)
     {
-        $operator = array_key_exists($column, $this->model->filterOperators)
-            ? $this->model->filterOperators[$column]
+        $operators = $this->model::getFilterOperators();
+
+        $operator = array_key_exists($column, $operators)
+            ? $operators[$column]
             : '=';
+
         $operatorMethod = 'where';
         $subOperator = null;
 
@@ -131,8 +135,8 @@ class Filter
         $this->builder->where(function (Builder $query) use ($filters) {
             foreach ($filters as $column => $value) {
                 // Проверяем, что по этой колонке можно фильтровать
-                if (!in_array($column, $this->model->filterableColumns))
-                    throw new \RuntimeException("Поле $column не указано в доступных для фильтрации");
+                if (!in_array($column, $this->model::getFilterableColumns()))
+                    throw new \RuntimeException("Поле $column не указано в доступных для фильтрации в " . $this->builder->getModel()::class);
 
                 // Если существует кастомный метод, используем его
                 $methodName = Str::camel('filter_' . str_replace('.', '_', $column));
@@ -200,8 +204,8 @@ class Filter
             $methodName = Str::camel('sort_' . str_replace('.', '_', $column));
 
             // Проверяем, что по этой колонке можно фильтровать
-            if (!in_array($column, $this->model->sortableColumns) and !method_exists($this, $methodName))
-                throw new \RuntimeException("Поле $column не указано в доступных для сортировки");
+            if (!in_array($column, $this->model::getSortableColumns()) and !method_exists($this, $methodName))
+                throw new \RuntimeException("Поле $column не указано в доступных для сортировки в " . $this->builder->getModel()::class);
 
             // Если существует кастомный метод, используем его
             if (method_exists($this, $methodName)) {

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="windows-1251" ?>
+{!! $xml_prologue !!}
 <ФайлОСЗН>
     <ВХОДЯЩАЯ_ОПИСЬ>
         <ДатаСоставления>{{ $event->in_date->format('d.m.Y') }}</ДатаСоставления>

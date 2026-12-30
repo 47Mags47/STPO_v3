@@ -1,9 +1,16 @@
 <script>
 export default {
+    provide() {
+        return {
+            isChristmas: () => this.isChristmas,
+            getYear: () => this.getYear,
+        };
+    },
+
     data() {
         return {
-            lights: Array.from({ length: 24 }, (_, i) => i + 1),
-            snowflakes: Array.from({ length: 35 }, (_, i) => ({
+            lights: Array.from({ length: 30 }, (_, i) => i + 1),
+            snowflakes: Array.from({ length: 150 }, (_, i) => ({
                 id: i,
                 left: `${Math.random() * 100}%`,
                 delay: `${Math.random() * 10}s`,
@@ -20,14 +27,14 @@ export default {
             const now = new Date();
             const month = now.getMonth();
 
-            return month >= 11 || (month === 0);
+            return month === 11 || (month === 0);
         },
 
         getYear() {
             const now = new Date();
             const month = now.getMonth();
 
-            return now.getFullYear() + (month >= 11 ? 1 : 0)
+            return now.getFullYear() + (month === 11 ? 1 : 0)
         },
     },
 };
@@ -66,7 +73,9 @@ export default {
 
 <style lang="sass" scoped>
 .christmas-layout
-    position: relative
+    display: flex
+    flex-direction: column
+    height: 100%
     width: 100%
 
     .christmas-lights
@@ -146,10 +155,13 @@ export default {
 @keyframes snowfall
     0%
         transform: translate3d(0, -15px, 0) rotate(0deg)
+        opacity: 1
 
     50%
         transform: translate3d(var(--drift), 30px, 0) rotate(180deg)
+        opacity: 0.75
 
     100%
-        transform: translate3d(0, 80px, 0) rotate(360deg)
+        transform: translate3d(0, 110px, 0) rotate(360deg)
+        opacity: 0
 </style>

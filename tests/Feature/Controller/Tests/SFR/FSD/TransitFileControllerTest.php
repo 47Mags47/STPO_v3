@@ -24,17 +24,27 @@ class TransitFileControllerTest extends RESTControllerTestCase
     public bool $hasUpdate = false;
     public bool $hasDestroy = false;
 
+    /**
+     * file_id (File) пустого файла, который проставится целевой модели
+     */
+    protected ?int $emptyFileId = null;
+
     #[Override]
     public function modifySendData(array $data): array
     {
-        $data['file_id'] = UploadFile::emptyFile()->id;
+        $uploadFile = UploadFile::emptyFile();
+        $this->emptyFileId = $uploadFile->file_id;
+
+        $data['file_id'] = $uploadFile->id;
         return $data;
     }
 
     #[Override]
     public function modifyCheckData(array $data): array
     {
-        $data['file_id'] = UploadFile::emptyFile()->file_id;
+        // Целевой модели проставляется file_id перемещаемого файла
+        $data['file_id'] = $this->emptyFileId;
+
         return $data;
     }
 }

@@ -1,11 +1,10 @@
 <script>
-import ResourceForm from '../../components/forms/ResourceForm.vue'
-import { router, usePage } from '@inertiajs/vue3';
-import { route } from 'ziggy-js';
+import { usePage }  from '@inertiajs/vue3';
+import { Form }     from '@components'
 
 export default {
     components: {
-        ResourceForm
+        Form
     },
     computed: {
         current_user() {
@@ -16,7 +15,7 @@ export default {
 </script>
 
 <template>
-    <ResourceForm
+    <Form
         sbm="Отправить"
         :action="route('verification.send')"
         :inputs="[
@@ -37,5 +36,5 @@ export default {
                     </span>
                 </div>
             </template>
-    </ResourceForm>
+    </Form>
 </template>

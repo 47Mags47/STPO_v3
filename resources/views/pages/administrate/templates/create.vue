@@ -1,55 +1,34 @@
 <script>
-import { usePage } from "@inertiajs/vue3";
-import ResourceForm from "./../../../components/forms/ResourceForm.vue";
+import { Form } from '@components';
 
 export default {
     components: {
-        ResourceForm,
-    },
-    data() {
-        const templateStyles = usePage().props.templateStyles.data;
-        const templateTypes = usePage().props.templateTypes.data;
-
-        return { templateStyles, templateTypes };
+        Form,
     },
 };
 </script>
 
 <template>
-    <ResourceForm
+    <Form
+        type="resource"
         header="Новая запись (Шаблон)"
         sbm="Добавить"
         :action="route('administrate.templates.store')"
         :inputs="[
             {
-                type: 'string',
-                name: 'name',
-                label: 'Наименование',
-                placeholder: 'Введите наименование',
+                type: 'text',
+                name: 'description',
+                label: 'Описание',
             },
             {
-                type: 'singleSelect',
-                name: 'style_id',
-                label: 'Вид',
-                options: templateStyles,
+                name: 'writer',
+                label: 'Класс',
             },
             {
-                type: 'select',
-                name: 'type_id',
-                label: 'Тип',
-                options: templateTypes,
-            },
-            {
-                type: 'number',
-                name: 'chunk',
-                label: 'Разбивать',
-            },
-            {
-                type: 'file',
-                name: 'file',
-                label: 'Файл',
+                type: 'bigFile',
+                name: 'file_id',
+                label: 'Файл шалона',
             },
         ]"
-    >
-    </ResourceForm>
+    />
 </template>

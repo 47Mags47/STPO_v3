@@ -116,7 +116,7 @@ class Clear extends Command
         $this->info('Удаление устаревших помеченных записей');
 
         $purged = File::onlyTrashed()
-            ->where('deleted_at', '<', now()->subMonth())
+            ->where('deleted_at', '<', now()->subDays(7))
             ->forceDelete();
 
         $this->info("Безвозвратно удалено записей: {$purged}");

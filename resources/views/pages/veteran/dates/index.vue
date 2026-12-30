@@ -1,10 +1,10 @@
 <script>
-import { ResourceTable } from '@components'
-import { router, usePage } from '@inertiajs/vue3';
+import { router, usePage }  from '@inertiajs/vue3';
+import { Table }            from '@components'
 
 export default {
     components: {
-        ResourceTable
+        Table
     },
 
     data(){
@@ -20,8 +20,8 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
-        caption="Даты отчета"
+    <Table
+        header="Даты отчета"
         :hasCreateButton="true"
         :hasDeleteButton="true"
         :hasShowButton="true"
@@ -36,13 +36,27 @@ export default {
             {
                 type: 'date',
                 title: 'Дата',
-                dataIndex: 'in_date'
+                dataIndex: 'in_date',
+                hasSort: true
             },
             {
                 type: 'bool',
                 title: 'Активно',
-                dataIndex: 'is_active'
+                dataIndex: 'is_active',
+                hasSort: true
             }
+        ]"
+        :filters="[
+            {
+                type: 'dateFilter',
+                isRange: true,
+                name: 'in_date',
+            },
+            {
+                type: 'checkboxFilter',
+                name: 'is_active',
+                label: 'Активно'
+            },
         ]"
         :rowLinks="[
             {

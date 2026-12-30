@@ -1,10 +1,10 @@
 <script>
-import { usePage } from "@inertiajs/vue3";
-import { ResourceTable } from "@components";
+import { usePage }  from "@inertiajs/vue3";
+import { Table }    from "@components";
 
 export default {
     components: {
-        ResourceTable,
+        Table,
     },
     computed: {
         categories: () => usePage().props.categories,
@@ -13,8 +13,8 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
-        caption="Федеральная социальная доплата (Категории проезда)"
+    <Table
+        header="Федеральная социальная доплата (Категории проезда)"
         :hasCreateButton="true"
         :hasEditButton="true"
         :hasDeleteButton="true"

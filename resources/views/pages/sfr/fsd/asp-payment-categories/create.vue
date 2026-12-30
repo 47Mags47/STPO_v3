@@ -1,10 +1,10 @@
 <script>
-import { ResourceForm } from "@components";
 import { usePage } from "@inertiajs/vue3";
+import { Form } from "@components";
 
 export default {
     components: {
-        ResourceForm,
+        Form,
     },
     computed: {
         sfr_categories: () => usePage().props.sfr_categories,
@@ -13,7 +13,7 @@ export default {
 </script>
 
 <template>
-    <ResourceForm
+    <Form
         header="Новая запись (Категория АСП)"
         sbm="Добавить"
         :action="route('sfr.fsd.asp-payment-categories.store')"

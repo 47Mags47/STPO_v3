@@ -17,6 +17,9 @@ class DateController extends Controller
 
     public function index()
     {
+        if(request()->ajax() and !request()->inertia())
+            return Date::getResource(sort: ['in_date' => 'desc']);
+
         return Inertia::render('veteran/dates/index', [
             'dates' => fn() => Date::getResource(sort: ['in_date' => 'desc']),
         ]);
@@ -29,6 +32,9 @@ class DateController extends Controller
 
     public function store(DateStoreRequest $request)
     {
+        if($request->validated('is_active'))
+            Date::query()->update(['is_active' => false]);
+
         Date::create($request->validated());
 
         return redirect()->route('veteran.dates.index')->with('success', 'Запись успешно создана');

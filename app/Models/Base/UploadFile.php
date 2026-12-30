@@ -7,7 +7,6 @@ use App\Jobs\Base\MoveUploadFileJob;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Bus;
-use Illuminate\Support\Facades\Storage;
 
 class UploadFile extends FileModel
 {
@@ -17,9 +16,9 @@ class UploadFile extends FileModel
     ##################################################
     protected $table = 'base__file_uploads';
 
-    protected $fillable = [
-        'file_id',
-        'totalChunks',
+    public static array $columns = [
+        'file_id'     => [ 'fillable' => true ],
+        'totalChunks' => [ 'fillable' => true ],
     ];
 
     public static string|null $storage_file_disk = 'uploads';
@@ -70,28 +69,50 @@ class UploadFile extends FileModel
         return $model;
     }
 
+    public static function changeToModel(
+        string $uploadFileId,
+        FileModel $model,
+        ?array $attributes = [],
+        ?array $after = []
+    ) {
+        $uploadFile = UploadFile::find((int) $uploadFileId);
+
+        if ($uploadFile === null)
+            abort(404);
+
+        $model->update(array_merge($attributes, [
+            'file_id' => $uploadFile->file->id,
+        ]));
+
+        if (empty($after))
+            MoveUploadFileJob::dispatch($uploadFile, $model);
+
+        else {
+            $jobs = [new MoveUploadFileJob($uploadFile, $model)];
+            foreach ($after as $job)
+                $jobs[] = is_callable($job) ? $job($model) : $job;
+
+            Bus::chain($jobs)->dispatch();
+        }
+
+        return $model;
+    }
+
+    /**
+     * Создаёт новый пустой файл в хранилище и связанную запись UploadFile.
+     *
+     * @return self
+     */
     public static function emptyFile(): self
     {
-        if (!Storage::disk('uploads')->has('empty'))
-            Storage::disk('uploads')->put('empty', '');
+        $file = File::createForOwner(self::class, [
+            'status_id' => FileStatus::byCode('ok')->id,
+        ]);
 
-        if (File::where('origin_name', 'empty')->count() == 0)
-            File::factory()->create([
-                'disk'          => 'uploads',
-                'path'          => '',
-                'name'          => 'empty',
-                'origin_name'   => 'empty',
-                'status_id'     => FileStatus::byCode('ok'),
-            ]);
-
-        $file = File::where('origin_name', 'empty')->get()->first();
-        if (self::where('file_id', $file->id)->count() == 0)
-            self::create([
-                'file_id' => $file->id,
-                'totalChunks' => 1
-            ]);
-
-        return self::where('file_id', $file->id)->get()->first();
+        return self::create([
+            'file_id'     => $file->id,
+            'totalChunks' => 1,
+        ]);
     }
 
     ### Связи
