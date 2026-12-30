@@ -3,6 +3,7 @@
 namespace App\Policies\SFR\FSD;
 
 use App\Models\Base\User;
+use App\Models\SFR\FSD\SFRFile;
 
 class SFRFilePolicy
 {
@@ -25,9 +26,8 @@ class SFRFilePolicy
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user): bool
+    public function delete(User $user, SFRFile $SFRFile): bool
     {
-        dd(1);
         return $user->hasPermission('FSD_administrator');
     }
 }

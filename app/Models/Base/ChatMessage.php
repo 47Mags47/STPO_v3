@@ -39,11 +39,6 @@ class ChatMessage extends BaseModel
         });
     }
 
-    public static string|null $storage_file_disk = 'appeals';
-    public static string|null $storage_file_path = 'chat';
-
-    public static bool $createInStorage = false;
-
     private $morphs = [
         'appeal',
     ];

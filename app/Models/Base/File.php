@@ -228,7 +228,7 @@ class File extends BaseModel
 
         $toDiskName = $newDisk ?? $this->disk;
         $toDisk = Storage::disk($toDiskName);
-        $toPath = trim((string) $newPath ?? $this->path, '/');
+        $toPath = trim((string)( $newPath ?? $this->path), '/');
         $toName = $newName ?? $this->name;
         $toLocalPath = $toPath !== null ?  $toPath . '/' . $toName : $toName;
 

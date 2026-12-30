@@ -21,6 +21,8 @@ class MoveUploadFileJob implements ShouldQueue
     public function __construct(
         public UploadFile $uploadFile,
         public FileModel $fileModel,
+        public ?string $disk = null,
+        public ?string $path = null,
     ) {
         $this->onQueue('files');
     }
@@ -37,8 +39,8 @@ class MoveUploadFileJob implements ShouldQueue
 
     public function handle(): void
     {
-        $toDisk = $this->fileModel::$storage_file_disk;
-        $toPath = $this->fileModel::$storage_file_path;
+        $toDisk = $this->disk ?? $this->fileModel::$storage_file_disk;
+        $toPath = $this->path ?? $this->fileModel::$storage_file_path;
         if($toPath == '')
             $toPath = null;
         $toName = $this->uploadFile->name;

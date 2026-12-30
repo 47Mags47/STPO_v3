@@ -52,14 +52,18 @@ class UploadFile extends FileModel
         if (!(new $modelClass() instanceof FileModel))
             abort(404);
 
+        $disk = $attributes['disk'] ?? null;
+        $path = $attributes['path'] ?? null;
+        unset($attributes['disk'], $attributes['path']);
+
         $model = $modelClass::create(array_merge($attributes, [
             'file_id' => $uploadFile->file->id,
         ]));
 
         if (empty($after))
-            MoveUploadFileJob::dispatch($uploadFile, $model);
+            MoveUploadFileJob::dispatch($uploadFile, $model, $disk, $path);
         else {
-            $jobs = [new MoveUploadFileJob($uploadFile, $model)];
+            $jobs = [new MoveUploadFileJob($uploadFile, $model, $disk, $path)];
             foreach ($after as $job)
                 $jobs[] = is_callable($job) ? $job($model) : $job;
 
@@ -80,15 +84,19 @@ class UploadFile extends FileModel
         if ($uploadFile === null)
             abort(404);
 
+        $disk = $attributes['disk'] ?? null;
+        $path = $attributes['path'] ?? null;
+        unset($attributes['disk'], $attributes['path']);
+
         $model->update(array_merge($attributes, [
             'file_id' => $uploadFile->file->id,
         ]));
 
         if (empty($after))
-            MoveUploadFileJob::dispatch($uploadFile, $model);
+            MoveUploadFileJob::dispatch($uploadFile, $model, $disk, $path);
 
         else {
-            $jobs = [new MoveUploadFileJob($uploadFile, $model)];
+            $jobs = [new MoveUploadFileJob($uploadFile, $model, $disk, $path)];
             foreach ($after as $job)
                 $jobs[] = is_callable($job) ? $job($model) : $job;
 
