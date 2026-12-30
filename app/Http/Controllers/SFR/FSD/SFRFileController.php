@@ -40,8 +40,9 @@ class SFRFileController extends Controller
         return redirect()->route('sfr.fsd.sfr-files.index')->with('success', 'Запись успешно создана');
     }
 
-    public function destroy(SFRFile $SFRFile){
-        $SFRFile->delete();
+    public function destroy(SFRFile $sfr_file)
+    {
+        $sfr_file->delete();
 
         return redirect()->route('sfr.fsd.sfr-files.index')->with('success', 'Запись удалена');
     }
